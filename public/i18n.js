@@ -190,6 +190,7 @@
     [/^Mengikuti auth dari (.+?): (.+)\.$/, 'Inherits auth from $1: $2.'],
     [/^Diwarisi — ubah di pengaturan (.+)\.$/, 'Inherited — change it in the $1 settings.'],
     [/^Koleksi "(.+)" dibuat dari template (.+)\.$/, 'Collection "$1" created from template $2.'],
+    [/^▶ Jalankan "(.+)"$/, '▶ Run "$1"'],
     [/^"(.+)"( beserta (\d+) request di dalamnya)? akan dihapus\. Tindakan ini tidak bisa dibatalkan\.$/, (m, a, b, n) => `"${a}"${b ? ` and its ${n} requests` : ''} will be deleted. This cannot be undone.`],
     [/^Status berbeda: (.+) vs (.+)$/, 'Different status: $1 vs $2'],
     [/^(.+) = \(nilai acak saat dikirim\)$/, '$1 = (random value when sent)'],

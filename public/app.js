@@ -61,10 +61,11 @@
     return j;
   }
 
-  function toast(msg, isErr) {
+  function toast(msg, isErr, action) {
     const t = h('div', { class: 'toast' + (isErr ? ' err' : '') }, msg);
+    if (action) t.append(h('button', { class: 'btn sm primary toast-act', onclick: () => { t.remove(); action.onClick(); } }, action.label));
     $('#toasts').append(t);
-    setTimeout(() => t.remove(), isErr ? 7000 : 3500);
+    setTimeout(() => t.remove(), action ? 12000 : isErr ? 7000 : 3500);
   }
 
   const fmtSize = (n) => (n == null ? '' : n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`);
@@ -434,19 +435,25 @@
   function authVarPreview(getAuth) {
     const box = h('div', { class: 'auth-prev' });
     const revealed = new Set();
+    let lastSig = null;
     const refresh = () => {
-      box.replaceChildren();
       const a = getAuth();
-      if (!a || a.type === 'none') return;
-      const texts = [a.token, a.username, a.password, a.key, a.value];
+      const texts = a && a.type !== 'none' ? [a.token, a.username, a.password, a.key, a.value] : [];
       const names = [...new Set(texts.flatMap((t) => [...String(t || '').matchAll(VAR_RE)].map((m) => m[1])))];
-      if (!names.length) return;
       const ctx = varContext();
-      box.append(h('div', { class: 'help' }, 'Nilai variabel saat ini (env aktif):'));
-      for (const n of names) {
+      const rows = names.map((n) => {
         const st = varStatus(n, ctx);
-        const masked = ctx.secret.has(n) || SECRETY.test(n);
         const raw = st === 'ok' ? (typeof ctx.vars[n] === 'string' ? ctx.vars[n] : JSON.stringify(ctx.vars[n])) : '';
+        return { n, st, raw, masked: ctx.secret.has(n) || SECRETY.test(n) };
+      });
+      // Only redraw when something changed, so a click on "Tampilkan" is never lost to a re-render.
+      const sig = JSON.stringify([rows, [...revealed]]);
+      if (sig === lastSig) return;
+      lastSig = sig;
+      box.replaceChildren();
+      if (!rows.length) return;
+      box.append(h('div', { class: 'help' }, 'Nilai variabel saat ini (env aktif):'));
+      for (const { n, st, raw, masked } of rows) {
         const shown = st === 'dyn' ? '(nilai acak saat dikirim)' : st === 'miss' ? 'belum ada — jalankan request login atau isi di environment' : (masked && !revealed.has(n) ? '••••••' : (raw.length > 120 ? raw.slice(0, 120) + '…' : raw));
         box.append(h('div', { class: 'auth-prev-row' },
           h('code', { class: 'v-' + st }, `{{${n}}}`), h('span', { class: 'auth-prev-val' + (st === 'miss' ? ' v-miss-note' : '') }, shown),
@@ -455,6 +462,8 @@
     };
     refresh();
     box.refresh = refresh;
+    // Variables change when a Login request / script / scenario runs: follow them while the tab is visible.
+    const timer = setInterval(() => { if (!box.isConnected) clearInterval(timer); else refresh(); }, 600);
     return box;
   }
 
@@ -714,8 +723,10 @@
       eachFolder(col.items, (f) => ui.expanded.add(f.id));
       save();
       m.close();
-      select(col.id, (col.scenarios || []).length ? 'scenarios' : 'overview');
-      if (tpl !== 'empty') toast(`Koleksi "${name}" dibuat dari template ${t.label}.`);
+      store.settings.tourDone = true; // pengguna sudah mulai membuat koleksi: tur tidak perlu muncul lagi
+      const scn = (col.scenarios || [])[0];
+      select(col.id, scn ? 'scenarios' : 'overview');
+      if (tpl !== 'empty') toast(`Koleksi "${name}" dibuat dari template ${t.label}.`, false, scn ? { label: `▶ Jalankan "${scn.name}"`, onClick: () => runScenarioUi(col, scn) } : null);
     };
     draw();
     m.body.append(h('label', { class: 'blk' }, 'Nama'), nameInp, h('label', { class: 'blk' }, 'Template'), list);
@@ -740,7 +751,8 @@
     let i = 0;
     const spot = h('div', { class: 'tour-spot' });
     const tip = h('div', { class: 'tour-tip', role: 'dialog' });
-    const root = h('div', { class: 'tour' }, spot, tip);
+    // Klik di area gelap (di luar kartu) menutup tur, jadi tidak pernah menghalangi aplikasi.
+    const root = h('div', { class: 'tour', onmousedown: (e) => { if (!tip.contains(e.target)) end(); } }, spot, tip);
     const end = () => { root.remove(); window.removeEventListener('resize', place); document.removeEventListener('keydown', onKey); store.settings.tourDone = true; save(); };
     const onKey = (e) => { if (e.key === 'Escape') end(); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); };
     const go = (d) => { i += d; if (i >= steps.length) return end(); i = Math.max(0, i); place(); };
@@ -3306,7 +3318,8 @@
     $('#verBtn').onclick = () => openChangelog();
     showWhatsNew();
     setTimeout(() => checkUpdates(), 4000);
-    if (!store.settings.tourDone) setTimeout(() => { if (!document.querySelector('.overlay')) startTour(); }, 900);
+    // Tur hanya untuk pengguna baru: lewati jika sudah punya koleksi sendiri (selain contoh bawaan).
+    if (!store.settings.tourDone && store.collections.length <= 1) setTimeout(() => { if (!document.querySelector('.overlay')) startTour(); }, 900);
     setInterval(() => checkUpdates(), 6 * 60 * 60 * 1000);
     if (!store.collections.length) ui.sel = null;
     if (ui.sel && !locate(ui.sel)) ui.sel = null;
