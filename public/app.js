@@ -61,10 +61,11 @@
     return j;
   }
 
-  function toast(msg, isErr) {
+  function toast(msg, isErr, action) {
     const t = h('div', { class: 'toast' + (isErr ? ' err' : '') }, msg);
+    if (action) t.append(h('button', { class: 'btn sm primary toast-act', onclick: () => { t.remove(); action.onClick(); } }, action.label));
     $('#toasts').append(t);
-    setTimeout(() => t.remove(), isErr ? 7000 : 3500);
+    setTimeout(() => t.remove(), action ? 12000 : isErr ? 7000 : 3500);
   }
 
   const fmtSize = (n) => (n == null ? '' : n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`);
@@ -391,11 +392,24 @@
     const ta = h('textarea', {
       class: 'code' + (opts.grow ? ' grow' : ''), spellcheck: 'false', placeholder: opts.placeholder || '', wrap: 'off', value: value || '',
       style: opts.minHeight ? { minHeight: opts.minHeight } : null,
-      oninput: (e) => onInput(e.target.value),
+      oninput: (e) => { onInput(e.target.value); if (ta.hlSync) ta.hlSync(); },
       onkeydown: (e) => {
         if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey) { e.preventDefault(); document.execCommand('insertText', false, '  '); }
       },
     });
+    if (opts.json) {
+      // Warna JSON langsung saat mengetik: lapisan <pre> berwarna di belakang textarea yang transparan.
+      const layer = h('pre', { class: 'hl-layer', 'aria-hidden': 'true' });
+      ta.classList.add('hl');
+      ta.hlWrap = h('div', { class: 'hl-wrap' + (opts.grow ? ' grow' : '') }, layer, ta);
+      ta.hlSync = () => {
+        const v = ta.value;
+        if (v.length < 1e6) layer.innerHTML = highlightJson(v) + '\n'; else layer.textContent = v + '\n';
+        layer.scrollTop = ta.scrollTop; layer.scrollLeft = ta.scrollLeft;
+      };
+      ta.addEventListener('scroll', () => { layer.scrollTop = ta.scrollTop; layer.scrollLeft = ta.scrollLeft; });
+      ta.hlSync();
+    }
     return ta;
   }
   function field(label, el, hint) { return h('label', { class: 'field' }, h('span', null, label), el, hint && h('small', null, hint)); }
@@ -406,8 +420,158 @@
     return h('div', { class: 'tabs' }, tabs.map(([id, label, badge]) => h('button', { class: 'tab' + (id === active ? ' active' : ''), onclick: () => onPick(id) }, label, badge ? h('sup', null, badge) : null)));
   }
 
+  /** Collection setting: on 401, run a login request and retry the original request once. */
+  function refreshEditor(col) {
+    const box = h('div', { class: 'auth-refresh' });
+    const draw = () => {
+      box.replaceChildren();
+      const rf = col.authRefresh = Object.assign({ enabled: false, reqId: '', status: '401' }, col.authRefresh || {});
+      const reqs = [];
+      eachRequest(col.items, (r) => reqs.push(r));
+      box.append(h('div', { class: 'section-title' }, 'Auto-refresh token'),
+        h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !!rf.enabled, onchange: (e) => { rf.enabled = e.target.checked; save(); draw(); } }), ' Jika request ditolak (mis. 401), jalankan request login lalu ulangi request tadi'),
+        h('p', { class: 'help' }, 'Berlaku untuk request yang memakai auth (bukan "No Auth"), termasuk di Runner, skenario, dan CLI. Request login harus menyimpan token baru lewat script atau ekstraksi, mis. ', h('code', null, 'bru.setVar("accessToken", res.body.accessToken)'), '. Request diulang maksimal sekali.'));
+      if (rf.enabled) {
+        box.append(
+          field('Request login', h('select', { onchange: (e) => { rf.reqId = e.target.value; save(); } },
+            h('option', { value: '', selected: !rf.reqId }, '— pilih request —'),
+            reqs.map((r) => h('option', { value: r.id, selected: r.id === rf.reqId }, `${r.method} ${r.name}`)))),
+          field('Status pemicu', h('input', { class: 'inp', value: rf.status, placeholder: '401', spellcheck: 'false', oninput: (e) => { rf.status = e.target.value; save(); } }), 'Pisahkan dengan koma, mis. 401,403'));
+        if (!rf.reqId) box.append(h('p', { class: 'help v-miss-note' }, 'Pilih request login agar auto-refresh aktif.'));
+      }
+    };
+    draw();
+    return box;
+  }
+
+  /** Live preview of the {{variables}} used by an auth config: value (masked, with reveal) or "belum ada". */
+  function authVarPreview(getAuth) {
+    const box = h('div', { class: 'auth-prev' });
+    const revealed = new Set();
+    let lastSig = null;
+    const refresh = () => {
+      const a = getAuth();
+      const texts = a && a.type !== 'none' ? [a.token, a.username, a.password, a.key, a.value] : [];
+      const names = [...new Set(texts.flatMap((t) => [...String(t || '').matchAll(VAR_RE)].map((m) => m[1])))];
+      const ctx = varContext();
+      const rows = names.map((n) => {
+        const st = varStatus(n, ctx);
+        const raw = st === 'ok' ? (typeof ctx.vars[n] === 'string' ? ctx.vars[n] : JSON.stringify(ctx.vars[n])) : '';
+        return { n, st, raw, masked: ctx.secret.has(n) || SECRETY.test(n) };
+      });
+      // Only redraw when something changed, so a click on "Tampilkan" is never lost to a re-render.
+      const sig = JSON.stringify([rows, [...revealed]]);
+      if (sig === lastSig) return;
+      lastSig = sig;
+      box.replaceChildren();
+      if (!rows.length) return;
+      box.append(h('div', { class: 'help' }, 'Nilai variabel saat ini (env aktif):'));
+      for (const { n, st, raw, masked } of rows) {
+        const shown = st === 'dyn' ? '(nilai acak saat dikirim)' : st === 'miss' ? 'belum ada — jalankan request login atau isi di environment' : (masked && !revealed.has(n) ? '••••••' : (raw.length > 120 ? raw.slice(0, 120) + '…' : raw));
+        box.append(h('div', { class: 'auth-prev-row' },
+          h('code', { class: 'v-' + st }, `{{${n}}}`), h('span', { class: 'auth-prev-val' + (st === 'miss' ? ' v-miss-note' : '') }, shown),
+          st === 'ok' && masked && raw ? h('button', { class: 'btn sm', onclick: () => { revealed.has(n) ? revealed.delete(n) : revealed.add(n); refresh(); } }, revealed.has(n) ? 'Sembunyikan' : 'Tampilkan') : null));
+      }
+    };
+    refresh();
+    box.refresh = refresh;
+    // Variables change when a Login request / script / scenario runs: follow them while the tab is visible.
+    const timer = setInterval(() => { if (!box.isConnected) clearInterval(timer); else refresh(); }, 600);
+    return box;
+  }
+
+  /** Request login koleksi: yang dipilih di auto-refresh, atau tebakan dari namanya (POST login/masuk/token). */
+  function findLoginRequest(col) {
+    const rf = col.authRefresh;
+    let found = null;
+    if (rf && rf.reqId) eachRequest(col.items, (r) => { if (r.id === rf.reqId) found = r; });
+    if (found) return found;
+    eachRequest(col.items, (r) => { if (!found && r.method === 'POST' && /login|masuk|sign.?in|token/i.test(r.name)) found = r; });
+    return found;
+  }
+  async function runLogin(col, login) {
+    let anc = [];
+    eachRequest(col.items, (r, a) => { if (r.id === login.id) anc = a; });
+    try {
+      const r = await execute(login, col, anc);
+      results[login.id] = r;
+      toast(r.response ? `${login.name}: ${r.response.status}` : `${login.name}: ${r.error || 'gagal'}`, !resultOk(r));
+    } catch (err) { toast(err.message, true); }
+    renderSidebar();
+  }
+  function hintAction(a, loc) {
+    if (a.kind === 'tab') { ui.reqTab = a.tab; persistUi(); if (cur.loc === loc) renderReqPane(); }
+    else if (a.kind === 'url') { if (cur.urlInput) { cur.urlInput.focus(); cur.urlInput.select(); } }
+    else if (a.kind === 'settings') openSettings();
+    else if (a.kind === 'login') { const l = findLoginRequest(loc.col); if (l) runLogin(loc.col, l); }
+  }
+
+  // ---- #2 status token di atas request
+  function jwtExpiry(token) {
+    const m = String(token || '').match(/^[\w-]+\.([\w-]+)\.[\w-]+$/);
+    if (!m) return null;
+    try {
+      const json = decodeURIComponent(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')).split('').map((c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join(''));
+      const exp = JSON.parse(json).exp;
+      return typeof exp === 'number' ? exp * 1000 : null;
+    } catch { return null; }
+  }
+  const fmtLeft = (ms) => { const s = Math.round(Math.abs(ms) / 1000); return s < 90 ? `${s} dtk` : s < 5400 ? `${Math.round(s / 60)} mnt` : s < 129600 ? `${Math.round(s / 3600)} jam` : `${Math.round(s / 86400)} hari`; };
+  /** Satu baris di bawah URL: auth apa yang dipakai request ini dan apakah token/nilainya sudah ada atau kedaluwarsa. */
+  function authChip(loc) {
+    const box = h('div', { class: 'auth-chip' });
+    let lastSig = null;
+    const paint = () => {
+      const { item, col, ancestors } = loc;
+      const auth = resolveAuth(item, ancestors, col);
+      const ctx = varContext(loc);
+      let state = 'none', label = '', detail = '';
+      if (auth.type === 'none') { state = 'none'; label = 'No Auth'; }
+      else {
+        const src = auth.from ? ` (dari ${auth.from})` : '';
+        const raw = auth.type === 'bearer' ? auth.token : auth.type === 'apikey' ? auth.value : auth.type === 'basic' ? auth.password : '';
+        const names = [...String(raw || '').matchAll(VAR_RE)].map((m) => m[1]);
+        const missing = names.filter((n) => varStatus(n, ctx) === 'miss');
+        const value = String(raw || '').replace(VAR_RE, (m, n) => (Object.prototype.hasOwnProperty.call(ctx.vars, n) ? String(ctx.vars[n]) : m));
+        const kind = AUTH_LABEL[auth.type] || auth.type;
+        label = kind + src;
+        if (!String(raw || '').trim() && auth.type !== 'basic') { state = 'bad'; detail = 'belum diisi'; }
+        else if (missing.length) { state = 'bad'; detail = `{{${missing[0]}}} belum ada`; }
+        else {
+          const exp = auth.type === 'bearer' ? jwtExpiry(value) : null;
+          if (exp && exp < Date.now()) { state = 'bad'; detail = `kedaluwarsa ${fmtLeft(Date.now() - exp)} lalu`; }
+          else if (exp) { state = exp - Date.now() < 120000 ? 'warn' : 'ok'; detail = `berlaku ${fmtLeft(exp - Date.now())} lagi`; }
+          else { state = 'ok'; detail = 'terisi'; }
+        }
+      }
+      const rf = col.authRefresh;
+      let login = null;
+      if (rf && rf.reqId) eachRequest(col.items, (r) => { if (r.id === rf.reqId) login = r; });
+      const sig = JSON.stringify([state, label, detail, login && login.name]);
+      if (sig === lastSig) return;
+      lastSig = sig;
+      box.replaceChildren();
+      if (state === 'none') { box.style.display = 'none'; return; }
+      box.style.display = '';
+      box.className = 'auth-chip ' + state;
+      box.append(h('button', { class: 'chip-main', title: 'Buka tab Auth', onclick: () => { ui.reqTab = 'auth'; persistUi(); if (cur.loc === loc) renderReqPane(); } },
+        h('span', { class: 'chip-dot' }), h('b', null, label), h('span', null, '· ' + detail)));
+      if ((state === 'bad' || state === 'warn') && login && login.id !== loc.item.id) {
+        box.append(h('button', { class: 'btn sm', onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          await runLogin(col, login);
+          paint();
+        } }, `▶ Jalankan "${login.name}"`));
+      }
+    };
+    paint();
+    const timer = setInterval(() => { if (!box.isConnected) clearInterval(timer); else paint(); }, 1000);
+    return box;
+  }
+
   function authEditor(auth, { allowInherit, inheritedFrom, onChange }) {
     const box = h('div');
+    const prev = authVarPreview(() => (auth.type === 'inherit' ? (inheritedFrom ? inheritedFrom() : null) : auth));
     const draw = () => {
       box.replaceChildren();
       const types = AUTH_TYPES.filter(([t]) => allowInherit || t !== 'inherit');
@@ -423,14 +587,24 @@
       if (auth.type === 'inherit') {
         const inh = inheritedFrom ? inheritedFrom() : null;
         box.append(h('p', { class: 'help' }, inh ? `Mengikuti auth dari ${inh.from}: ${AUTH_LABEL[inh.type] || inh.type}.` : 'Mengikuti auth dari parent.'));
+        // Tampilkan nilai auth yang diwarisi (read-only) agar token koleksi bisa dibaca di sini.
+        if (inh) {
+          const ro = (label, value, type = 'text') => field(label, h('input', { class: 'inp', type, value: value ?? '', readonly: true, spellcheck: 'false', autocomplete: 'off' }), 'Diwarisi — ubah di pengaturan ' + inh.from + '.');
+          if (inh.type === 'bearer') box.append(ro('Token', inh.token));
+          if (inh.type === 'basic') box.append(ro('Username', inh.username), ro('Password', inh.password, 'password'));
+          if (inh.type === 'apikey') box.append(ro('Key', inh.key), ro('Value', inh.value), ro('Dikirim di', inh.in === 'query' ? 'Query param' : 'Header'));
+        }
       }
-      if (auth.type === 'bearer') box.append(field('Token', textInput(auth, 'token', '{{token}}'), 'Dikirim sebagai header Authorization: Bearer <token>'));
-      if (auth.type === 'basic') box.append(field('Username', textInput(auth, 'username', 'username')), field('Password', textInput(auth, 'password', 'password', 'password')));
+      const ti = (k, ph, type) => textInput(auth, k, ph, type, prev.refresh);
+      if (auth.type === 'bearer') box.append(field('Token', ti('token', '{{token}}'), 'Dikirim sebagai header Authorization: Bearer <token>'));
+      if (auth.type === 'basic') box.append(field('Username', ti('username', 'username')), field('Password', ti('password', 'password', 'password')));
       if (auth.type === 'apikey') {
-        box.append(field('Key', textInput(auth, 'key', 'X-API-Key')), field('Value', textInput(auth, 'value', '{{apiKey}}')),
+        box.append(field('Key', ti('key', 'X-API-Key')), field('Value', ti('value', '{{apiKey}}')),
           field('Dikirim di', h('select', { onchange: (e) => { auth.in = e.target.value; save(); } }, h('option', { value: 'header', selected: auth.in !== 'query' }, 'Header'), h('option', { value: 'query', selected: auth.in === 'query' }, 'Query param'))));
       }
       if (auth.type !== 'none' && auth.type !== 'inherit') box.append(h('p', { class: 'help' }, 'Tip: gunakan variabel seperti ', h('code', null, '{{token}}'), ' supaya nilai rahasia disimpan di environment.'));
+      prev.refresh();
+      box.append(prev);
     };
     draw();
     return box;
@@ -612,6 +786,7 @@
         const noAuth = normRequest({ name: 'Tanpa token (harus ditolak)', method: 'GET', url: '{{baseUrl}}/auth/me', auth: { type: 'none' }, asserts: [asrt('res.status', 'in 401,403')] });
         return {
           name, environments: [env], activeEnvId: env.id, items: [login, me, noAuth],
+          authRefresh: { enabled: true, reqId: login.id, status: '401' },
           auth: { type: 'bearer', token: '{{accessToken}}' },
           docs: 'Auth koleksi = Bearer `{{accessToken}}`. Jalankan **Login** dulu, atau jalankan skenario "Login lalu profil".',
           scenarios: [{ id: uid(), name: 'Login lalu profil', stopOnFail: true, steps: [
@@ -650,8 +825,10 @@
       eachFolder(col.items, (f) => ui.expanded.add(f.id));
       save();
       m.close();
-      select(col.id, (col.scenarios || []).length ? 'scenarios' : 'overview');
-      if (tpl !== 'empty') toast(`Koleksi "${name}" dibuat dari template ${t.label}.`);
+      store.settings.tourDone = true; // pengguna sudah mulai membuat koleksi: tur tidak perlu muncul lagi
+      const scn = (col.scenarios || [])[0];
+      select(col.id, scn ? 'scenarios' : 'overview');
+      if (tpl !== 'empty') toast(`Koleksi "${name}" dibuat dari template ${t.label}.`, false, scn ? { label: `▶ Jalankan "${scn.name}"`, onClick: () => runScenarioUi(col, scn) } : null);
     };
     draw();
     m.body.append(h('label', { class: 'blk' }, 'Nama'), nameInp, h('label', { class: 'blk' }, 'Template'), list);
@@ -676,7 +853,8 @@
     let i = 0;
     const spot = h('div', { class: 'tour-spot' });
     const tip = h('div', { class: 'tour-tip', role: 'dialog' });
-    const root = h('div', { class: 'tour' }, spot, tip);
+    // Klik di area gelap (di luar kartu) menutup tur, jadi tidak pernah menghalangi aplikasi.
+    const root = h('div', { class: 'tour', onmousedown: (e) => { if (!tip.contains(e.target)) end(); } }, spot, tip);
     const end = () => { root.remove(); window.removeEventListener('resize', place); document.removeEventListener('keydown', onKey); store.settings.tourDone = true; save(); };
     const onKey = (e) => { if (e.key === 'Escape') end(); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); };
     const go = (d) => { i += d; if (i >= steps.length) return end(); i = Math.max(0, i); place(); };
@@ -1108,6 +1286,7 @@
       h('div', { class: 'topbar' }, h('div', { class: 'title' }, crumbs, nameIn), envPicker(col)),
       h('div', { class: 'urlbar' }, methodSel, uf.wrap, cur.sendBtn),
       uf.preview,
+      authChip(loc),
       h('div', { class: 'workspace' }, cur.reqPane, cur.resPane));
     renderReqPane();
     renderResPane();
@@ -1212,7 +1391,7 @@
           if (m !== 'json' || !item.body.content.trim()) { warn.textContent = ''; return; }
           try { JSON.parse(item.body.content.replace(/\{\{[^{}]+\}\}/g, '0')); warn.textContent = ''; } catch (e) { warn.textContent = 'JSON tidak valid: ' + e.message; }
         };
-        const ta = codeArea(item.body.content, (v) => { item.body.content = v; save(); check(); }, { grow: true, placeholder: m === 'json' ? '{\n  "key": "{{variable}}"\n}' : '' });
+        const ta = codeArea(item.body.content, (v) => { item.body.content = v; save(); check(); }, { grow: true, json: m === 'json', placeholder: m === 'json' ? '{\n  "key": "{{variable}}"\n}' : '' });
         if (m === 'json') {
           tools.append(h('span', { class: 'spacer' }), h('button', {
             class: 'btn sm', onclick: () => {
@@ -1221,12 +1400,13 @@
                 const src = item.body.content.replace(/"?\{\{[^{}]+\}\}"?/g, (x) => { holders.push(x); return `"__RINGAN_${holders.length - 1}__"`; });
                 item.body.content = JSON.stringify(JSON.parse(src), null, 2).replace(/"__RINGAN_(\d+)__"/g, (_, i) => holders[i]);
                 ta.value = item.body.content;
+                if (ta.hlSync) ta.hlSync();
                 save(); check();
               } catch (e) { toast('JSON tidak valid: ' + e.message, true); }
             },
           }, 'Rapikan JSON'));
         }
-        body.append(ta, warn);
+        body.append(ta.hlWrap || ta, warn);
         check();
       } else if (m === 'form') {
         body.append(kvTable(item.body.form, {}));
@@ -1284,11 +1464,11 @@
           save();
           updateBadges();
         } catch (e) { warn.textContent = 'Belum disimpan, JSON tidak valid: ' + e.message; }
-      }, { grow: true, placeholder: '{\n  "200": {\n    "type": "object",\n    "required": ["id", "name"],\n    "properties": {\n      "id": { "type": "integer" },\n      "name": { "type": "string" }\n    }\n  }\n}' });
+      }, { grow: true, json: true, placeholder: '{\n  "200": {\n    "type": "object",\n    "required": ["id", "name"],\n    "properties": {\n      "id": { "type": "integer" },\n      "name": { "type": "string" }\n    }\n  }\n}' });
       const refs = col.openapi && col.openapi.components && Object.keys(col.openapi.components.schemas || {}).length + Object.keys(col.openapi.definitions || {}).length;
       body.append(
         h('label', { class: 'row', style: { marginBottom: '8px' } }, chk, 'Validasi response terhadap schema setiap kali request dikirim'),
-        ta, warn,
+        ta.hlWrap, warn,
         h('p', { class: 'help' }, 'Format: kunci = status code (', h('code', null, '200'), ', ', h('code', null, '4XX'), ', ', h('code', null, 'default'), '), nilai = JSON Schema / OpenAPI schema. Diisi otomatis saat import OpenAPI (JSON/YAML). ',
           refs ? `Referensi $ref ke ${refs} schema komponen dari spec ikut dipakai.` : 'Mendukung type, required, properties, items, enum, nullable, oneOf/anyOf/allOf, format, min/max, pattern, additionalProperties.'),
         h('p', { class: 'help' }, 'Hasil validasi muncul di tab Tests pada response, juga di Runner dan CLI.'));
@@ -1314,10 +1494,10 @@
       p.append(h('div', { class: 'res-empty' }, h('div', { class: 'big' }, '⏎'), h('div', null, 'Tekan ', h('kbd', null, 'Ctrl'), ' + ', h('kbd', null, 'Enter'), ' atau klik Send.')));
       return;
     }
-    renderResult(p, r, renderResPane);
+    renderResult(p, r, renderResPane, cur.loc);
   }
   /** Renders a request result (status, body, headers, tests, timeline) into a container. */
-  function renderResult(p, r, rerender) {
+  function renderResult(p, r, rerender, loc) {
     p.replaceChildren();
     const resp = r.response;
     const total = (r.tests || []).length;
@@ -1329,6 +1509,17 @@
     } else meta.append(h('span', { class: 'status serr' }, r.skipped ? 'Dilewati' : 'Error'));
     if (total) meta.append(h('span', { class: 'pill ' + (passed === total ? 'pass' : 'fail') }, `Tests ${passed}/${total}`));
     meta.append(h('span', { class: 'spacer' }), h('span', { class: 'muted' }, new Date(r.at || Date.now()).toLocaleTimeString()));
+    // Ringkasan hasil: satu kalimat berwarna yang menjawab "berhasil atau tidak, dan kenapa".
+    const failedTests = (r.tests || []).filter((t) => !t.passed);
+    const hints = loc && loc.item.type === 'request' ? E.diagnose(r, { item: loc.item, col: loc.col, ancestors: loc.ancestors, hasLogin: !!findLoginRequest(loc.col) }) : [];
+    let verdict = null;
+    if (r.error || r.scriptError) verdict = ['bad', r.phase === 'pre-request' ? 'Gagal sebelum request dikirim' : r.error ? 'Request gagal terkirim' : 'Script error', r.error && !r.phase ? '' : String(r.error || r.scriptError).split('\n')[0], null];
+    else if (resp && failedTests.length) verdict = ['bad', `${failedTests.length} dari ${total} test gagal`, failedTests[0].name + (failedTests[0].error ? `: ${failedTests[0].error}` : ''), 'tests'];
+    else if (resp && resp.status >= 400 && !total) verdict = ['warn', `Server membalas ${resp.status}`, hints.length ? '' : 'Cek request dan response di bawah.', null];
+    else if (resp) verdict = ['ok', total ? `Semua ${total} test lulus` : `Berhasil (${resp.status})`, total ? '' : 'Belum ada test. Tambahkan di tab Assert atau Tests.', null];
+    const verdictEl = verdict ? h(verdict[3] ? 'button' : 'div', { class: 'res-verdict ' + verdict[0], onclick: verdict[3] ? () => { ui.resTab = verdict[3]; persistUi(); rerender(); } : null },
+      h('b', null, (verdict[0] === 'ok' ? '✓ ' : verdict[0] === 'warn' ? '! ' : '✗ ') + verdict[1]), verdict[2] ? h('span', null, ' — ' + verdict[2]) : null,
+      r.refreshed ? h('span', { class: 'muted' }, ' · token diperbarui otomatis') : null) : null;
     const tabs = [
       ['body', 'Body'],
       ['headers', 'Headers', resp ? resp.headerList.length : ''],
@@ -1337,12 +1528,15 @@
     ];
     if (!tabs.some(([id]) => id === ui.resTab)) ui.resTab = 'body';
     const body = h('div', { class: 'tab-body' });
-    p.append(meta, tabsBar(tabs, ui.resTab, (id) => { ui.resTab = id; persistUi(); rerender(); }), body);
+    // Saran perbaikan: langkah konkret berikutnya, lengkap dengan tombol aksi.
+    const hintsEl = hints.length && verdict && verdict[0] !== 'ok' ? h('div', { class: 'res-hints' }, h('b', null, 'Saran perbaikan'),
+      h('ul', null, hints.map((hi) => h('li', null, h('span', null, hi.text), hi.action ? h('button', { class: 'btn sm', onclick: () => hintAction(hi.action, loc) }, hi.action.label) : null)))) : null;
+    p.append(meta, ...(verdictEl ? [verdictEl] : []), ...(hintsEl ? [hintsEl] : []), tabsBar(tabs, ui.resTab, (id) => { ui.resTab = id; persistUi(); rerender(); }), body);
 
     const errs = [];
     if (r.error) errs.push(h('div', { class: 'errbox' }, (r.phase === 'pre-request' ? 'Gagal di pre-request script:\n' : '') + r.error));
     if (r.scriptError) errs.push(h('div', { class: 'errbox' }, r.scriptError));
-    if (r.unresolved && r.unresolved.length) errs.push(h('div', { class: 'warnbox' }, `Variabel tidak ditemukan: ${r.unresolved.map((x) => `{{${x}}}`).join(', ')}. Cek environment yang aktif.`));
+    if (r.unresolved && r.unresolved.length && !hints.length) errs.push(h('div', { class: 'warnbox' }, `Variabel tidak ditemukan: ${r.unresolved.map((x) => `{{${x}}}`).join(', ')}. Cek environment yang aktif.`));
 
     if (ui.resTab === 'body') {
       body.append(...errs);
@@ -1365,9 +1559,11 @@
   }
   function highlightJson(text) {
     const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return esc.replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")(\s*:)?|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (m, str, colon, bool) => {
-      if (str) return colon ? `<span class="j-key">${str}</span>${colon}` : `<span class="j-str">${str}</span>`;
+    return esc.replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")(\s*:)?|(\{\{[^{}\n]+\}\})|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|([{}\[\],])/g, (m, str, colon, variable, bool, punc) => {
+      if (str) return colon ? `<span class="j-key">${str}</span><span class="j-punc">${colon}</span>` : `<span class="j-str">${str}</span>`;
+      if (variable) return `<span class="j-var">${m}</span>`;
       if (bool) return `<span class="j-bool">${m}</span>`;
+      if (punc) return `<span class="j-punc">${m}</span>`;
       if (m === 'null') return `<span class="j-null">${m}</span>`;
       return `<span class="j-num">${m}</span>`;
     });
@@ -1564,7 +1760,10 @@
       }
       let text = resp.bodyText;
       if (isXml && ui.resMode === 'pretty') { try { text = prettyXml(text); } catch {} }
-      out.append(h('pre', { class: 'body' }, text.length > 5e6 ? text.slice(0, 5e6) + '\n… (dipotong)' : text));
+      const rawPre = h('pre', { class: 'body' });
+      if (r.isJson && text.length < 1.5e6) rawPre.innerHTML = highlightJson(text); // Raw tetap apa adanya, hanya diberi warna
+      else rawPre.textContent = text.length > 5e6 ? text.slice(0, 5e6) + '\n… (dipotong)' : text;
+      out.append(rawPre);
     };
     const segs = h('div', { class: 'seg' }, modes.map(([m, l]) => h('button', { class: ui.resMode === m ? 'on' : '', onclick: () => { ui.resMode = m; rerender(); } }, l)));
     wrap.append(h('div', { class: 'res-tools' }, segs, filter, extra,
@@ -2837,6 +3036,7 @@
     } else if (tab === 'auth') {
       body.append(h('p', { class: 'help' }, `Request dengan auth "Inherit" memakai pengaturan ini.`),
         authEditor(it.auth, { allowInherit: !isCol, inheritedFrom: () => resolveAuth({ auth: { type: 'inherit' } }, loc.ancestors, col) }));
+      if (isCol) body.append(refreshEditor(it));
     } else if (tab === 'vars') {
       body.append(h('p', { class: 'help' }, 'Variabel koleksi berlaku di semua environment. Nilai environment menimpa variabel koleksi dengan nama sama.'), kvTable(it.vars, { keyPh: 'nama', valPh: 'nilai' }));
     } else if (tab === 'scenarios') {
@@ -3241,7 +3441,8 @@
     $('#verBtn').onclick = () => openChangelog();
     showWhatsNew();
     setTimeout(() => checkUpdates(), 4000);
-    if (!store.settings.tourDone) setTimeout(() => { if (!document.querySelector('.overlay')) startTour(); }, 900);
+    // Tur hanya untuk pengguna baru: lewati jika sudah punya koleksi sendiri (selain contoh bawaan).
+    if (!store.settings.tourDone && store.collections.length <= 1) setTimeout(() => { if (!document.querySelector('.overlay')) startTour(); }, 900);
     setInterval(() => checkUpdates(), 6 * 60 * 60 * 1000);
     if (!store.collections.length) ui.sel = null;
     if (ui.sel && !locate(ui.sel)) ui.sel = null;

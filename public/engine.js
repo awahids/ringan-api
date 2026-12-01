@@ -193,7 +193,7 @@
    * Runs one request: pre-request scripts -> send -> post-response scripts, tests, assertions, schema.
    * ctx: { send(payload, signal) -> response, sandbox(job) -> result, settings, runtime (map colId -> vars), onDirty(), signal }
    */
-  async function execute(item, col, ancestors, ctx) {
+  async function executeOnce(item, col, ancestors, ctx) {
     const env = activeEnv(col);
     const runtime = ctx.runtime;
     const result = { at: Date.now(), logs: [], tests: [], unresolved: [] };
@@ -247,6 +247,80 @@
       if (r.nextRequest !== undefined) result.nextRequest = r.nextRequest;
     }
     return result;
+  }
+
+  /**
+   * Like executeOnce, plus auto-refresh of the auth token: when the collection has `authRefresh`
+   * ({ enabled, reqId, status }) and the response is 401, run the login request once and retry.
+   */
+  async function execute(item, col, ancestors, ctx) {
+    const result = await executeOnce(item, col, ancestors, ctx);
+    const rf = col.authRefresh;
+    if (!rf || !rf.enabled || !rf.reqId || item.id === rf.reqId) return result;
+    const wanted = String(rf.status || '401').split(',').map((x) => x.trim()).filter(Boolean);
+    if (!result.response || !wanted.includes(String(result.response.status))) return result;
+    if (resolveAuth(item, ancestors, col).type === 'none') return result;
+    let login = null;
+    eachRequest(col.items, (it, anc) => { if (it.id === rf.reqId) login = { item: it, anc }; });
+    const note = (level, msg) => result.logs.push({ level, msg });
+    if (!login) { note('warn', 'Auto-refresh token: request login tidak ditemukan (dihapus?). Pilih ulang di pengaturan koleksi.'); return result; }
+    const lr = await executeOnce(login.item, col, login.anc, ctx);
+    const st = lr.response ? lr.response.status : null;
+    if (lr.error || st == null || st < 200 || st >= 300) {
+      note('warn', `Auto-refresh token: login "${login.item.name}" gagal (${lr.error || st}). Request tidak diulang.`);
+      return result;
+    }
+    const retry = await executeOnce(item, col, ancestors, ctx);
+    retry.logs = [{ level: 'info', msg: `Auto-refresh token: dapat ${result.response.status}, login "${login.item.name}" dijalankan (${st}), request diulang.` }, ...(retry.logs || [])];
+    retry.refreshed = true;
+    return retry;
+  }
+
+  /**
+   * Turns a result into short, actionable hints ("what to do next").
+   * o: { item, col, ancestors, hasLogin }. Each hint: { text, action? } with action { kind: 'tab'|'login'|'settings'|'url', tab?, label }.
+   */
+  function diagnose(r, o = {}) {
+    const { item, col, ancestors = [], hasLogin = false } = o;
+    const hints = [];
+    const add = (text, action) => hints.push(action ? { text, action } : { text });
+    const err = String(r.error || '');
+    const resp = r.response;
+    const hdr = (n) => { const h = resp && (resp.headerList || []).find(([k]) => k.toLowerCase() === n); return h ? h[1] : ''; };
+    const tab = (t, label) => ({ kind: 'tab', tab: t, label });
+    if (r.phase === 'pre-request') add('Pre-request script error. Perbaiki di tab Script, atau nonaktifkan scriptnya.', tab('script', 'Buka tab Script'));
+    else if (r.error) {
+      if (/Koneksi ditolak/.test(err)) add('Server tidak berjalan atau port salah. Nyalakan API Anda dan cek host/port di URL.', { kind: 'url', label: 'Edit URL' });
+      else if (/tidak ditemukan \(DNS\)/.test(err)) add('Nama host tidak dikenal. Cek ejaan URL atau {{baseUrl}} di environment, dan pastikan ada koneksi internet.', { kind: 'url', label: 'Edit URL' });
+      else if (/timeout|melebihi batas waktu/i.test(err)) add('Server terlalu lama menjawab. Cek apakah server sehat, atau naikkan batas waktu di Pengaturan.', { kind: 'settings', label: 'Buka Pengaturan' });
+      else if (/diputus/.test(err)) add('Server memutus koneksi. Cek log server, dan pastikan http/https di URL sudah benar.', { kind: 'url', label: 'Edit URL' });
+      else if (/TLS|[Ss]ertifikat/.test(err)) add('Sertifikat server tidak dipercaya. Untuk server lokal/testing, matikan "Verifikasi TLS" di Pengaturan.', { kind: 'settings', label: 'Buka Pengaturan' });
+      else if (/Invalid URL|URL tidak valid|Invalid protocol/i.test(err)) add('URL tidak valid. Awali dengan http:// atau https://, atau gunakan {{baseUrl}}.', { kind: 'url', label: 'Edit URL' });
+    }
+    if (r.scriptError) add('Script atau test error. Lihat pesannya, lalu perbaiki di tab Script / Tests.', tab('tests', 'Buka tab Tests'));
+    const missing = r.unresolved || [];
+    const tokenish = missing.filter((n) => /token|jwt|bearer|auth/i.test(n));
+    for (const n of missing) {
+      if (tokenish.includes(n) && hasLogin) add(`{{${n}}} belum ada. Jalankan request login untuk mengisinya.`, { kind: 'login', label: 'Jalankan login' });
+      else add(`Variabel {{${n}}} belum ada. Isi di environment aktif, atau jalankan request yang mengisinya.`);
+    }
+    if (missing.length && col && !activeEnv(col) && (col.environments || []).length) add('Belum ada environment yang dipilih. Pilih di pojok kanan atas.');
+    if (resp) {
+      const st = resp.status;
+      const auth = item ? resolveAuth(item, ancestors, col || { auth: { type: 'none' } }) : null;
+      if (st === 401 && !tokenish.length) {
+        if (auth && auth.type === 'none') add('Request ini tidak mengirim auth (No Auth). Pilih Bearer atau Basic di tab Auth.', tab('auth', 'Buka tab Auth'));
+        else if (hasLogin) add('Token ditolak atau kedaluwarsa. Jalankan request login untuk mengambil yang baru.', { kind: 'login', label: 'Jalankan login' });
+        else add('Token ditolak atau kedaluwarsa. Ambil token baru lalu simpan di variabelnya, atau cek tab Auth.', tab('auth', 'Buka tab Auth'));
+      } else if (st === 403) add('Akses ditolak. Token valid tapi tidak berhak: cek role/scope token atau header yang dikirim.', tab('auth', 'Buka tab Auth'));
+      else if (st === 404) add('Endpoint tidak ditemukan. Cek path di URL dan {{baseUrl}} (mungkin kurang prefix seperti /api/v1).', { kind: 'url', label: 'Edit URL' });
+      else if (st === 405) add(`Method ${item ? item.method : ''} tidak diizinkan di endpoint ini.${hdr('allow') ? ` Server mengizinkan: ${hdr('allow')}.` : ''}`.replace('Method  ', 'Method '));
+      else if (st === 415) add('Server menolak format isi request. Cek mode Body (JSON/Form) dan header Content-Type.', tab('body', 'Buka tab Body'));
+      else if (st === 400 || st === 422) add('Server menolak isi request. Cek body dan parameter, lalu baca pesan error di response.', tab('body', 'Buka tab Body'));
+      else if (st === 429) add(`Terlalu banyak request.${hdr('retry-after') ? ` Coba lagi setelah ${hdr('retry-after')} detik.` : ' Coba lagi sebentar lagi.'}`);
+      else if (st >= 500) add('Error di sisi server, bukan di request Anda. Cek log server atau coba lagi.');
+    }
+    return hints;
   }
 
   const resultOk = (r) => !!(r && !r.error && !r.scriptError && r.response && (r.tests || []).every((t) => t.passed));
@@ -379,6 +453,6 @@
     getPath, statusMatches, runScenario,
     uid, clone, kv, on, kvObj, eachRequest, activeEnv, mergedVars, varState, resolveAuth, mergedHeaders,
     splitUrl, syncPathParams, syncParamsFromUrl, syncUrlFromParams, interpolate, finalizeUrl, scriptBody,
-    buildWire, applyVarChanges, execute, resultOk, runList, runAll,
+    buildWire, applyVarChanges, execute, diagnose, resultOk, runList, runAll,
   };
 });

@@ -7,6 +7,7 @@
 (function () {
   'use strict';
 
+  const UNIT = { dtk: 's', mnt: 'min', jam: 'h', hari: 'd' };
   // Exact strings (trimmed) -> English.
   const EN = {
     // generic
@@ -25,6 +26,37 @@
     // kv tables / auth
     'Hapus baris': 'Delete row', 'File maksimal 20 MB': 'Max file size 20 MB', 'Pilih file': 'Choose file', 'Sembunyikan nilai': 'Hide value',
     'Mengikuti auth dari parent.': 'Inherits auth from parent.', 'Dikirim sebagai header Authorization: Bearer <token>': 'Sent as header Authorization: Bearer <token>',
+    'Nilai variabel saat ini (env aktif):': 'Current variable values (active env):', 'Tampilkan': 'Show', 'Sembunyikan': 'Hide',
+    'belum ada — jalankan request login atau isi di environment': 'not set yet — run the login request or set it in the environment', '(nilai acak saat dikirim)': '(random value when sent)',
+    'Auto-refresh token': 'Auto-refresh token', 'Jika request ditolak (mis. 401), jalankan request login lalu ulangi request tadi': 'If a request is rejected (e.g. 401), run the login request and retry it',
+    'Berlaku untuk request yang memakai auth (bukan "No Auth"), termasuk di Runner, skenario, dan CLI. Request login harus menyimpan token baru lewat script atau ekstraksi, mis.': 'Applies to requests that use auth (not "No Auth"), including the Runner, scenarios, and the CLI. The login request must store the new token via a script or extraction, e.g.',
+    'Request diulang maksimal sekali.': 'A request is retried at most once.', 'Request login': 'Login request', 'Status pemicu': 'Trigger status', 'Pisahkan dengan koma, mis. 401,403': 'Separate with commas, e.g. 401,403',
+    '— pilih request —': '— choose a request —', 'Pilih request login agar auto-refresh aktif.': 'Choose a login request to enable auto-refresh.',
+    'Buka tab Auth': 'Open the Auth tab', '· terisi': '· set', '· belum diisi': '· not filled in', '· token diperbarui otomatis': '· token refreshed automatically',
+    '✗ Request gagal terkirim': '✗ Request failed to send', '✗ Gagal sebelum request dikirim': '✗ Failed before the request was sent', '✗ Script error': '✗ Script error',
+    'Token ditolak atau kedaluwarsa. Cek tab Auth atau jalankan request login.': 'Token rejected or expired. Check the Auth tab or run the login request.',
+    'Akses ditolak. Cek hak akses token atau header yang dikirim.': 'Access denied. Check the token permissions or the headers sent.',
+    'Endpoint tidak ditemukan. Cek URL dan variabel di atasnya.': 'Endpoint not found. Check the URL and its variables.',
+    'Terlalu banyak request. Coba lagi sebentar lagi.': 'Too many requests. Try again shortly.', 'Error di sisi server.': 'Server-side error.',
+    'Cek request dan response di bawah.': 'Check the request and response below.', 'Belum ada test. Tambahkan di tab Assert atau Tests.': 'No tests yet. Add some in the Assert or Tests tab.',
+    'Saran perbaikan': 'Suggested fixes', 'Buka tab Script': 'Open the Script tab', 'Buka tab Tests': 'Open the Tests tab', 'Buka tab Body': 'Open the Body tab', 'Edit URL': 'Edit URL', 'Buka Pengaturan': 'Open Settings', 'Jalankan login': 'Run login',
+    'Pre-request script error. Perbaiki di tab Script, atau nonaktifkan scriptnya.': 'Pre-request script error. Fix it in the Script tab, or disable the script.',
+    'Server tidak berjalan atau port salah. Nyalakan API Anda dan cek host/port di URL.': 'The server is not running or the port is wrong. Start your API and check the host/port in the URL.',
+    'Nama host tidak dikenal. Cek ejaan URL atau {{baseUrl}} di environment, dan pastikan ada koneksi internet.': 'Unknown host name. Check the URL spelling or {{baseUrl}} in the environment, and make sure you are online.',
+    'Server terlalu lama menjawab. Cek apakah server sehat, atau naikkan batas waktu di Pengaturan.': 'The server took too long to respond. Check that it is healthy, or raise the timeout in Settings.',
+    'Server memutus koneksi. Cek log server, dan pastikan http/https di URL sudah benar.': 'The server closed the connection. Check its logs, and make sure http/https in the URL is right.',
+    'Sertifikat server tidak dipercaya. Untuk server lokal/testing, matikan "Verifikasi TLS" di Pengaturan.': 'The server certificate is not trusted. For local/test servers, turn off "Verify TLS" in Settings.',
+    'URL tidak valid. Awali dengan http:// atau https://, atau gunakan {{baseUrl}}.': 'Invalid URL. Start it with http:// or https://, or use {{baseUrl}}.',
+    'Script atau test error. Lihat pesannya, lalu perbaiki di tab Script / Tests.': 'Script or test error. Read the message, then fix it in the Script / Tests tab.',
+    'Belum ada environment yang dipilih. Pilih di pojok kanan atas.': 'No environment is selected. Pick one in the top-right corner.',
+    'Request ini tidak mengirim auth (No Auth). Pilih Bearer atau Basic di tab Auth.': 'This request sends no auth (No Auth). Choose Bearer or Basic in the Auth tab.',
+    'Token ditolak atau kedaluwarsa. Jalankan request login untuk mengambil yang baru.': 'Token rejected or expired. Run the login request to get a new one.',
+    'Token ditolak atau kedaluwarsa. Ambil token baru lalu simpan di variabelnya, atau cek tab Auth.': 'Token rejected or expired. Get a new token and store it in its variable, or check the Auth tab.',
+    'Akses ditolak. Token valid tapi tidak berhak: cek role/scope token atau header yang dikirim.': 'Access denied. The token is valid but not allowed: check its role/scope or the headers sent.',
+    'Endpoint tidak ditemukan. Cek path di URL dan {{baseUrl}} (mungkin kurang prefix seperti /api/v1).': 'Endpoint not found. Check the path in the URL and {{baseUrl}} (a prefix like /api/v1 may be missing).',
+    'Server menolak format isi request. Cek mode Body (JSON/Form) dan header Content-Type.': 'The server rejected the request format. Check the Body mode (JSON/Form) and the Content-Type header.',
+    'Server menolak isi request. Cek body dan parameter, lalu baca pesan error di response.': 'The server rejected the request content. Check the body and parameters, then read the error message in the response.',
+    'Error di sisi server, bukan di request Anda. Cek log server atau coba lagi.': 'Server-side error, not a problem with your request. Check the server logs or try again.',
     'Dikirim di': 'Sent in', 'Tip: gunakan variabel seperti': 'Tip: use a variable like', 'supaya nilai rahasia disimpan di environment.': 'so secret values stay in the environment.',
     // sidebar / tabs
     'Cari di history…': 'Search history…', 'Cari request…': 'Search requests…', 'Belum ada koleksi.': 'No collections yet.', 'Terakhir: lulus': 'Last run: passed', 'Terakhir: gagal': 'Last run: failed',
@@ -182,7 +214,20 @@
   const PATTERNS = [
     [/^Request selesai: (.+)$/, 'Request finished: $1'],
     [/^Mengikuti auth dari (.+?): (.+)\.$/, 'Inherits auth from $1: $2.'],
+    [/^Diwarisi — ubah di pengaturan (.+)\.$/, 'Inherited — change it in the $1 settings.'],
     [/^Koleksi "(.+)" dibuat dari template (.+)\.$/, 'Collection "$1" created from template $2.'],
+    [/^▶ Jalankan "(.+)"$/, '▶ Run "$1"'],
+    [/^(.+) \(dari (.+)\)$/, '$1 (from $2)'],
+    [/^· (\{\{.+\}\}) belum ada$/, '· $1 not set'],
+    [/^· berlaku (\d+) (dtk|mnt|jam|hari) lagi$/, (m, n, u) => `· valid for ${n} ${UNIT[u]} more`],
+    [/^· kedaluwarsa (\d+) (dtk|mnt|jam|hari) lalu$/, (m, n, u) => `· expired ${n} ${UNIT[u]} ago`],
+    [/^✓ Semua (\d+) test lulus$/, '✓ All $1 tests passed'], [/^✓ Berhasil \((\d+)\)$/, '✓ Success ($1)'],
+    [/^✗ (\d+) dari (\d+) test gagal$/, '✗ $1 of $2 tests failed'], [/^! Server membalas (\d+)$/, '! Server replied $1'],
+    [/^— (.+)$/, (m, rest) => '— ' + translate(rest)],
+    [/^\{\{(.+?)\}\} belum ada\. Jalankan request login untuk mengisinya\.$/, '{{$1}} is not set. Run the login request to fill it.'],
+    [/^Variabel \{\{(.+?)\}\} belum ada\. Isi di environment aktif, atau jalankan request yang mengisinya\.$/, 'Variable {{$1}} is not set. Fill it in the active environment, or run the request that sets it.'],
+    [/^Method (\w*) ?tidak diizinkan di endpoint ini\.(?: Server mengizinkan: (.+)\.)?$/, (m, me, allow) => `Method ${me} is not allowed on this endpoint.${allow ? ` The server allows: ${allow}.` : ''}`],
+    [/^Terlalu banyak request\. Coba lagi setelah (\d+) detik\.$/, 'Too many requests. Try again after $1 seconds.'],
     [/^"(.+)"( beserta (\d+) request di dalamnya)? akan dihapus\. Tindakan ini tidak bisa dibatalkan\.$/, (m, a, b, n) => `"${a}"${b ? ` and its ${n} requests` : ''} will be deleted. This cannot be undone.`],
     [/^Status berbeda: (.+) vs (.+)$/, 'Different status: $1 vs $2'],
     [/^(.+) = \(nilai acak saat dikirim\)$/, '$1 = (random value when sent)'],
