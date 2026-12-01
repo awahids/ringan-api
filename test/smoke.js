@@ -516,5 +516,37 @@ const ok = (name, fn) => Promise.resolve().then(fn).then(
     }
   });
 
+  await ok('auto-refresh token: 401 -> login -> retry once', async () => {
+    const E = require('../public/engine');
+    const mk = (id, name, url, extra = {}) => Object.assign({ id, type: 'request', name, method: 'GET', url, params: [], pathParams: [], headers: [], vars: [], asserts: [], body: { mode: 'none', content: '', form: [] }, auth: { type: 'inherit' }, preScript: '', postScript: '', tests: '', docs: '' }, extra);
+    const login = mk('L', 'Login', 'http://x/login', { method: 'POST' });
+    const me = mk('M', 'Me', 'http://x/me');
+    const col = { id: 'c', name: 'c', items: [login, me], headers: [], auth: { type: 'bearer', token: '{{tok}}' }, vars: [{ key: 'tok', value: 'old', enabled: true }], environments: [], preScript: '', postScript: '', tests: '', docs: '', authRefresh: { enabled: true, reqId: 'L', status: '401' } };
+    const sent = [];
+    const mkCtx = (loginStatus) => ({
+      settings: {}, runtime: {}, onDirty() {},
+      send: async (p) => {
+        const auth = (p.headers.find(([k]) => k === 'Authorization') || [])[1];
+        sent.push(p.method + ' ' + p.url + ' ' + auth);
+        if (p.url.endsWith('/login')) return { status: loginStatus, headers: {}, bodyText: '{}', timeMs: 1, size: 2 };
+        return { status: auth === 'Bearer new' ? 200 : 401, headers: {}, bodyText: '{}', timeMs: 1, size: 2 };
+      },
+      sandbox: async (job) => ({ logs: [], tests: [], vars: job.reqName === 'Login' ? { runtime: { tok: 'new' } } : undefined }),
+    });
+    login.postScript = 'bru.setVar("tok","new")';
+    let r = await E.execute(me, col, [], mkCtx(200));
+    assert.strictEqual(r.response.status, 200);
+    assert.ok(r.refreshed);
+    assert.deepStrictEqual(sent, ['GET http://x/me Bearer old', 'POST http://x/login Bearer old', 'GET http://x/me Bearer new']);
+    sent.length = 0;
+    r = await E.execute(me, col, [], mkCtx(500)); // login fails: no retry
+    assert.strictEqual(r.response.status, 401);
+    assert.strictEqual(sent.length, 2);
+    sent.length = 0;
+    col.authRefresh.enabled = false;
+    r = await E.execute(me, col, [], mkCtx(200));
+    assert.strictEqual(sent.length, 1, 'disabled: no login');
+  });
+
   console.log(`\n${n} checks passed${process.exitCode ? ' (with failures)' : ''}`);
 })();

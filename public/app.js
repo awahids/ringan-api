@@ -406,8 +406,61 @@
     return h('div', { class: 'tabs' }, tabs.map(([id, label, badge]) => h('button', { class: 'tab' + (id === active ? ' active' : ''), onclick: () => onPick(id) }, label, badge ? h('sup', null, badge) : null)));
   }
 
+  /** Collection setting: on 401, run a login request and retry the original request once. */
+  function refreshEditor(col) {
+    const box = h('div', { class: 'auth-refresh' });
+    const draw = () => {
+      box.replaceChildren();
+      const rf = col.authRefresh = Object.assign({ enabled: false, reqId: '', status: '401' }, col.authRefresh || {});
+      const reqs = [];
+      eachRequest(col.items, (r) => reqs.push(r));
+      box.append(h('div', { class: 'section-title' }, 'Auto-refresh token'),
+        h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !!rf.enabled, onchange: (e) => { rf.enabled = e.target.checked; save(); draw(); } }), ' Jika request ditolak (mis. 401), jalankan request login lalu ulangi request tadi'),
+        h('p', { class: 'help' }, 'Berlaku untuk request yang memakai auth (bukan "No Auth"), termasuk di Runner, skenario, dan CLI. Request login harus menyimpan token baru lewat script atau ekstraksi, mis. ', h('code', null, 'bru.setVar("accessToken", res.body.accessToken)'), '. Request diulang maksimal sekali.'));
+      if (rf.enabled) {
+        box.append(
+          field('Request login', h('select', { onchange: (e) => { rf.reqId = e.target.value; save(); } },
+            h('option', { value: '', selected: !rf.reqId }, '— pilih request —'),
+            reqs.map((r) => h('option', { value: r.id, selected: r.id === rf.reqId }, `${r.method} ${r.name}`)))),
+          field('Status pemicu', h('input', { class: 'inp', value: rf.status, placeholder: '401', spellcheck: 'false', oninput: (e) => { rf.status = e.target.value; save(); } }), 'Pisahkan dengan koma, mis. 401,403'));
+        if (!rf.reqId) box.append(h('p', { class: 'help v-miss-note' }, 'Pilih request login agar auto-refresh aktif.'));
+      }
+    };
+    draw();
+    return box;
+  }
+
+  /** Live preview of the {{variables}} used by an auth config: value (masked, with reveal) or "belum ada". */
+  function authVarPreview(getAuth) {
+    const box = h('div', { class: 'auth-prev' });
+    const revealed = new Set();
+    const refresh = () => {
+      box.replaceChildren();
+      const a = getAuth();
+      if (!a || a.type === 'none') return;
+      const texts = [a.token, a.username, a.password, a.key, a.value];
+      const names = [...new Set(texts.flatMap((t) => [...String(t || '').matchAll(VAR_RE)].map((m) => m[1])))];
+      if (!names.length) return;
+      const ctx = varContext();
+      box.append(h('div', { class: 'help' }, 'Nilai variabel saat ini (env aktif):'));
+      for (const n of names) {
+        const st = varStatus(n, ctx);
+        const masked = ctx.secret.has(n) || SECRETY.test(n);
+        const raw = st === 'ok' ? (typeof ctx.vars[n] === 'string' ? ctx.vars[n] : JSON.stringify(ctx.vars[n])) : '';
+        const shown = st === 'dyn' ? '(nilai acak saat dikirim)' : st === 'miss' ? 'belum ada — jalankan request login atau isi di environment' : (masked && !revealed.has(n) ? '••••••' : (raw.length > 120 ? raw.slice(0, 120) + '…' : raw));
+        box.append(h('div', { class: 'auth-prev-row' },
+          h('code', { class: 'v-' + st }, `{{${n}}}`), h('span', { class: 'auth-prev-val' + (st === 'miss' ? ' v-miss-note' : '') }, shown),
+          st === 'ok' && masked && raw ? h('button', { class: 'btn sm', onclick: () => { revealed.has(n) ? revealed.delete(n) : revealed.add(n); refresh(); } }, revealed.has(n) ? 'Sembunyikan' : 'Tampilkan') : null));
+      }
+    };
+    refresh();
+    box.refresh = refresh;
+    return box;
+  }
+
   function authEditor(auth, { allowInherit, inheritedFrom, onChange }) {
     const box = h('div');
+    const prev = authVarPreview(() => (auth.type === 'inherit' ? (inheritedFrom ? inheritedFrom() : null) : auth));
     const draw = () => {
       box.replaceChildren();
       const types = AUTH_TYPES.filter(([t]) => allowInherit || t !== 'inherit');
@@ -431,13 +484,16 @@
           if (inh.type === 'apikey') box.append(ro('Key', inh.key), ro('Value', inh.value), ro('Dikirim di', inh.in === 'query' ? 'Query param' : 'Header'));
         }
       }
-      if (auth.type === 'bearer') box.append(field('Token', textInput(auth, 'token', '{{token}}'), 'Dikirim sebagai header Authorization: Bearer <token>'));
-      if (auth.type === 'basic') box.append(field('Username', textInput(auth, 'username', 'username')), field('Password', textInput(auth, 'password', 'password', 'password')));
+      const ti = (k, ph, type) => textInput(auth, k, ph, type, prev.refresh);
+      if (auth.type === 'bearer') box.append(field('Token', ti('token', '{{token}}'), 'Dikirim sebagai header Authorization: Bearer <token>'));
+      if (auth.type === 'basic') box.append(field('Username', ti('username', 'username')), field('Password', ti('password', 'password', 'password')));
       if (auth.type === 'apikey') {
-        box.append(field('Key', textInput(auth, 'key', 'X-API-Key')), field('Value', textInput(auth, 'value', '{{apiKey}}')),
+        box.append(field('Key', ti('key', 'X-API-Key')), field('Value', ti('value', '{{apiKey}}')),
           field('Dikirim di', h('select', { onchange: (e) => { auth.in = e.target.value; save(); } }, h('option', { value: 'header', selected: auth.in !== 'query' }, 'Header'), h('option', { value: 'query', selected: auth.in === 'query' }, 'Query param'))));
       }
       if (auth.type !== 'none' && auth.type !== 'inherit') box.append(h('p', { class: 'help' }, 'Tip: gunakan variabel seperti ', h('code', null, '{{token}}'), ' supaya nilai rahasia disimpan di environment.'));
+      prev.refresh();
+      box.append(prev);
     };
     draw();
     return box;
@@ -619,6 +675,7 @@
         const noAuth = normRequest({ name: 'Tanpa token (harus ditolak)', method: 'GET', url: '{{baseUrl}}/auth/me', auth: { type: 'none' }, asserts: [asrt('res.status', 'in 401,403')] });
         return {
           name, environments: [env], activeEnvId: env.id, items: [login, me, noAuth],
+          authRefresh: { enabled: true, reqId: login.id, status: '401' },
           auth: { type: 'bearer', token: '{{accessToken}}' },
           docs: 'Auth koleksi = Bearer `{{accessToken}}`. Jalankan **Login** dulu, atau jalankan skenario "Login lalu profil".',
           scenarios: [{ id: uid(), name: 'Login lalu profil', stopOnFail: true, steps: [
@@ -2844,6 +2901,7 @@
     } else if (tab === 'auth') {
       body.append(h('p', { class: 'help' }, `Request dengan auth "Inherit" memakai pengaturan ini.`),
         authEditor(it.auth, { allowInherit: !isCol, inheritedFrom: () => resolveAuth({ auth: { type: 'inherit' } }, loc.ancestors, col) }));
+      if (isCol) body.append(refreshEditor(it));
     } else if (tab === 'vars') {
       body.append(h('p', { class: 'help' }, 'Variabel koleksi berlaku di semua environment. Nilai environment menimpa variabel koleksi dengan nama sama.'), kvTable(it.vars, { keyPh: 'nama', valPh: 'nilai' }));
     } else if (tab === 'scenarios') {

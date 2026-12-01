@@ -7,6 +7,11 @@ Bagian **[Unreleased]** berisi perubahan yang sudah ada di kode tapi belum diril
 
 ## [Unreleased]
 
+### Ditambahkan
+- **Tab Auth menampilkan auth yang diwarisi**: saat auth request = Inherit, token/kredensial dari koleksi atau folder tampil (read-only) di tab Auth request.
+- **Pratinjau nilai variabel di tab Auth**: `{{accessToken}}` dkk. tampil dengan nilainya saat ini (disamarkan, ada tombol Tampilkan) atau "belum ada" jika belum terisi.
+- **Auto-refresh token**: di pengaturan koleksi (tab Auth) pilih request login; jika request lain ditolak (default 401), login dijalankan otomatis lalu request diulang sekali. Berlaku di aplikasi, Runner, skenario, dan CLI. Template "Login → token" mengaktifkannya secara default.
+
 ## [1.2.0] - 2026-11-26
 
 ### Ditambahkan

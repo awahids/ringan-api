@@ -25,6 +25,12 @@
     // kv tables / auth
     'Hapus baris': 'Delete row', 'File maksimal 20 MB': 'Max file size 20 MB', 'Pilih file': 'Choose file', 'Sembunyikan nilai': 'Hide value',
     'Mengikuti auth dari parent.': 'Inherits auth from parent.', 'Dikirim sebagai header Authorization: Bearer <token>': 'Sent as header Authorization: Bearer <token>',
+    'Nilai variabel saat ini (env aktif):': 'Current variable values (active env):', 'Tampilkan': 'Show', 'Sembunyikan': 'Hide',
+    'belum ada — jalankan request login atau isi di environment': 'not set yet — run the login request or set it in the environment', '(nilai acak saat dikirim)': '(random value when sent)',
+    'Auto-refresh token': 'Auto-refresh token', 'Jika request ditolak (mis. 401), jalankan request login lalu ulangi request tadi': 'If a request is rejected (e.g. 401), run the login request and retry it',
+    'Berlaku untuk request yang memakai auth (bukan "No Auth"), termasuk di Runner, skenario, dan CLI. Request login harus menyimpan token baru lewat script atau ekstraksi, mis.': 'Applies to requests that use auth (not "No Auth"), including the Runner, scenarios, and the CLI. The login request must store the new token via a script or extraction, e.g.',
+    'Request diulang maksimal sekali.': 'A request is retried at most once.', 'Request login': 'Login request', 'Status pemicu': 'Trigger status', 'Pisahkan dengan koma, mis. 401,403': 'Separate with commas, e.g. 401,403',
+    '— pilih request —': '— choose a request —', 'Pilih request login agar auto-refresh aktif.': 'Choose a login request to enable auto-refresh.',
     'Dikirim di': 'Sent in', 'Tip: gunakan variabel seperti': 'Tip: use a variable like', 'supaya nilai rahasia disimpan di environment.': 'so secret values stay in the environment.',
     // sidebar / tabs
     'Cari di history…': 'Search history…', 'Cari request…': 'Search requests…', 'Belum ada koleksi.': 'No collections yet.', 'Terakhir: lulus': 'Last run: passed', 'Terakhir: gagal': 'Last run: failed',
@@ -182,6 +188,7 @@
   const PATTERNS = [
     [/^Request selesai: (.+)$/, 'Request finished: $1'],
     [/^Mengikuti auth dari (.+?): (.+)\.$/, 'Inherits auth from $1: $2.'],
+    [/^Diwarisi — ubah di pengaturan (.+)\.$/, 'Inherited — change it in the $1 settings.'],
     [/^Koleksi "(.+)" dibuat dari template (.+)\.$/, 'Collection "$1" created from template $2.'],
     [/^"(.+)"( beserta (\d+) request di dalamnya)? akan dihapus\. Tindakan ini tidak bisa dibatalkan\.$/, (m, a, b, n) => `"${a}"${b ? ` and its ${n} requests` : ''} will be deleted. This cannot be undone.`],
     [/^Status berbeda: (.+) vs (.+)$/, 'Different status: $1 vs $2'],

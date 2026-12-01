@@ -193,7 +193,7 @@
    * Runs one request: pre-request scripts -> send -> post-response scripts, tests, assertions, schema.
    * ctx: { send(payload, signal) -> response, sandbox(job) -> result, settings, runtime (map colId -> vars), onDirty(), signal }
    */
-  async function execute(item, col, ancestors, ctx) {
+  async function executeOnce(item, col, ancestors, ctx) {
     const env = activeEnv(col);
     const runtime = ctx.runtime;
     const result = { at: Date.now(), logs: [], tests: [], unresolved: [] };
@@ -247,6 +247,33 @@
       if (r.nextRequest !== undefined) result.nextRequest = r.nextRequest;
     }
     return result;
+  }
+
+  /**
+   * Like executeOnce, plus auto-refresh of the auth token: when the collection has `authRefresh`
+   * ({ enabled, reqId, status }) and the response is 401, run the login request once and retry.
+   */
+  async function execute(item, col, ancestors, ctx) {
+    const result = await executeOnce(item, col, ancestors, ctx);
+    const rf = col.authRefresh;
+    if (!rf || !rf.enabled || !rf.reqId || item.id === rf.reqId) return result;
+    const wanted = String(rf.status || '401').split(',').map((x) => x.trim()).filter(Boolean);
+    if (!result.response || !wanted.includes(String(result.response.status))) return result;
+    if (resolveAuth(item, ancestors, col).type === 'none') return result;
+    let login = null;
+    eachRequest(col.items, (it, anc) => { if (it.id === rf.reqId) login = { item: it, anc }; });
+    const note = (level, msg) => result.logs.push({ level, msg });
+    if (!login) { note('warn', 'Auto-refresh token: request login tidak ditemukan (dihapus?). Pilih ulang di pengaturan koleksi.'); return result; }
+    const lr = await executeOnce(login.item, col, login.anc, ctx);
+    const st = lr.response ? lr.response.status : null;
+    if (lr.error || st == null || st < 200 || st >= 300) {
+      note('warn', `Auto-refresh token: login "${login.item.name}" gagal (${lr.error || st}). Request tidak diulang.`);
+      return result;
+    }
+    const retry = await executeOnce(item, col, ancestors, ctx);
+    retry.logs = [{ level: 'info', msg: `Auto-refresh token: dapat ${result.response.status}, login "${login.item.name}" dijalankan (${st}), request diulang.` }, ...(retry.logs || [])];
+    retry.refreshed = true;
+    return retry;
   }
 
   const resultOk = (r) => !!(r && !r.error && !r.scriptError && r.response && (r.tests || []).every((t) => t.passed));

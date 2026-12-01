@@ -489,3 +489,10 @@ input.cell.var-miss { box-shadow: inset 0 -2px 0 var(--danger); }
 .tour-tip { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 12px 14px; transition: top .18s ease, left .18s ease; }
 .tour-tip p { margin: 6px 0 10px; color: var(--muted); }
 .tour-count { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+
+/* auth: variable preview & auto-refresh */
+.auth-prev { margin-top: 10px; }
+.auth-prev-row { display: flex; align-items: center; gap: 10px; margin: 4px 0; font-size: 12px; }
+.auth-prev-row code { background: var(--bg-2); padding: 1px 5px; border-radius: 3px; }
+.auth-prev-val { font-family: ui-monospace, monospace; word-break: break-all; flex: 1; min-width: 0; }
+.auth-refresh { margin-top: 18px; }
