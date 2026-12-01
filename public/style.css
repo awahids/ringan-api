@@ -225,7 +225,7 @@ textarea.code { width: 100%; min-height: 160px; resize: vertical; background: va
 .res-tools { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
 .res-tools .filter { flex: 1; min-width: 140px; max-width: 320px; }
 pre.body { margin: 0; white-space: pre-wrap; word-break: break-word; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-height: 60px; }
-.j-key { color: var(--j-key); } .j-str { color: var(--j-str); } .j-num { color: var(--j-num); } .j-bool { color: var(--j-bool); } .j-null { color: var(--j-null); }
+.j-var { color: var(--accent); font-weight: 600; } .j-punc { color: var(--muted); } .j-key { color: var(--j-key); } .j-str { color: var(--j-str); } .j-num { color: var(--j-num); } .j-bool { color: var(--j-bool); } .j-null { color: var(--j-null); }
 .hdr-table { width: 100%; border-collapse: collapse; }
 .hdr-table td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-all; font-family: Consolas, monospace; font-size: 12.5px; }
 .hdr-table td:first-child { color: var(--muted); width: 32%; }
@@ -497,3 +497,28 @@ input.cell.var-miss { box-shadow: inset 0 -2px 0 var(--danger); }
 .auth-prev-val { font-family: ui-monospace, monospace; word-break: break-all; flex: 1; min-width: 0; }
 .auth-refresh { margin-top: 18px; }
 .toast-act { display: block; margin-top: 8px; }
+
+/* editor JSON berwarna: lapisan berwarna di belakang textarea transparan */
+.hl-wrap { position: relative; }
+.fill .hl-wrap.grow { flex: 1; min-height: 120px; display: flex; flex-direction: column; }
+.hl-wrap .hl-layer { position: absolute; inset: 0; margin: 0; padding: 5px 8px; border: 1px solid transparent; border-radius: 6px; overflow: hidden; pointer-events: none;
+  background: var(--code-bg); color: var(--text); white-space: pre; line-height: 1.5; tab-size: 2; }
+.hl-wrap textarea.code.hl { position: relative; background: transparent; color: transparent; caret-color: var(--text); z-index: 1; display: block; }
+.hl-wrap textarea.code.hl::placeholder { color: var(--muted); }
+.hl-wrap textarea.code.hl::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.fill .hl-wrap.grow textarea.code.hl { flex: 1; }
+
+/* status token di atas request */
+.auth-chip { display: flex; align-items: center; gap: 8px; padding: 0 16px 8px; font-size: 12px; flex-wrap: wrap; }
+.auth-chip .chip-main { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--bg-2); border-radius: 999px; padding: 2px 10px; cursor: pointer; color: var(--text); }
+.auth-chip .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.auth-chip.ok .chip-dot { background: var(--ok); } .auth-chip.warn .chip-dot { background: var(--warn); } .auth-chip.bad .chip-dot { background: var(--danger); }
+.auth-chip.bad .chip-main { border-color: color-mix(in srgb, var(--danger) 45%, var(--line)); }
+.auth-chip.warn .chip-main { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+/* ringkasan hasil di atas response */
+.res-verdict { display: block; width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--line); padding: 8px 16px; font-size: 13px; background: var(--bg-2); color: var(--text); flex: none; }
+button.res-verdict { cursor: pointer; }
+.res-verdict.ok { background: color-mix(in srgb, var(--ok) 12%, var(--panel)); color: var(--ok); }
+.res-verdict.warn { background: color-mix(in srgb, var(--warn) 14%, var(--panel)); color: var(--warn); }
+.res-verdict.bad { background: color-mix(in srgb, var(--danger) 12%, var(--panel)); color: var(--danger); }
+.res-verdict span:not(.muted) { color: var(--text); }

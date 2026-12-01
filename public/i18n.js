@@ -7,6 +7,7 @@
 (function () {
   'use strict';
 
+  const UNIT = { dtk: 's', mnt: 'min', jam: 'h', hari: 'd' };
   // Exact strings (trimmed) -> English.
   const EN = {
     // generic
@@ -31,6 +32,13 @@
     'Berlaku untuk request yang memakai auth (bukan "No Auth"), termasuk di Runner, skenario, dan CLI. Request login harus menyimpan token baru lewat script atau ekstraksi, mis.': 'Applies to requests that use auth (not "No Auth"), including the Runner, scenarios, and the CLI. The login request must store the new token via a script or extraction, e.g.',
     'Request diulang maksimal sekali.': 'A request is retried at most once.', 'Request login': 'Login request', 'Status pemicu': 'Trigger status', 'Pisahkan dengan koma, mis. 401,403': 'Separate with commas, e.g. 401,403',
     '— pilih request —': '— choose a request —', 'Pilih request login agar auto-refresh aktif.': 'Choose a login request to enable auto-refresh.',
+    'Buka tab Auth': 'Open the Auth tab', '· terisi': '· set', '· belum diisi': '· not filled in', '· token diperbarui otomatis': '· token refreshed automatically',
+    '✗ Request gagal terkirim': '✗ Request failed to send', '✗ Gagal sebelum request dikirim': '✗ Failed before the request was sent', '✗ Script error': '✗ Script error',
+    'Token ditolak atau kedaluwarsa. Cek tab Auth atau jalankan request login.': 'Token rejected or expired. Check the Auth tab or run the login request.',
+    'Akses ditolak. Cek hak akses token atau header yang dikirim.': 'Access denied. Check the token permissions or the headers sent.',
+    'Endpoint tidak ditemukan. Cek URL dan variabel di atasnya.': 'Endpoint not found. Check the URL and its variables.',
+    'Terlalu banyak request. Coba lagi sebentar lagi.': 'Too many requests. Try again shortly.', 'Error di sisi server.': 'Server-side error.',
+    'Cek request dan response di bawah.': 'Check the request and response below.', 'Belum ada test. Tambahkan di tab Assert atau Tests.': 'No tests yet. Add some in the Assert or Tests tab.',
     'Dikirim di': 'Sent in', 'Tip: gunakan variabel seperti': 'Tip: use a variable like', 'supaya nilai rahasia disimpan di environment.': 'so secret values stay in the environment.',
     // sidebar / tabs
     'Cari di history…': 'Search history…', 'Cari request…': 'Search requests…', 'Belum ada koleksi.': 'No collections yet.', 'Terakhir: lulus': 'Last run: passed', 'Terakhir: gagal': 'Last run: failed',
@@ -191,6 +199,13 @@
     [/^Diwarisi — ubah di pengaturan (.+)\.$/, 'Inherited — change it in the $1 settings.'],
     [/^Koleksi "(.+)" dibuat dari template (.+)\.$/, 'Collection "$1" created from template $2.'],
     [/^▶ Jalankan "(.+)"$/, '▶ Run "$1"'],
+    [/^(.+) \(dari (.+)\)$/, '$1 (from $2)'],
+    [/^· (\{\{.+\}\}) belum ada$/, '· $1 not set'],
+    [/^· berlaku (\d+) (dtk|mnt|jam|hari) lagi$/, (m, n, u) => `· valid for ${n} ${UNIT[u]} more`],
+    [/^· kedaluwarsa (\d+) (dtk|mnt|jam|hari) lalu$/, (m, n, u) => `· expired ${n} ${UNIT[u]} ago`],
+    [/^✓ Semua (\d+) test lulus$/, '✓ All $1 tests passed'], [/^✓ Berhasil \((\d+)\)$/, '✓ Success ($1)'],
+    [/^✗ (\d+) dari (\d+) test gagal$/, '✗ $1 of $2 tests failed'], [/^! Server membalas (\d+)$/, '! Server replied $1'],
+    [/^— (.+)$/, (m, rest) => '— ' + translate(rest)],
     [/^"(.+)"( beserta (\d+) request di dalamnya)? akan dihapus\. Tindakan ini tidak bisa dibatalkan\.$/, (m, a, b, n) => `"${a}"${b ? ` and its ${n} requests` : ''} will be deleted. This cannot be undone.`],
     [/^Status berbeda: (.+) vs (.+)$/, 'Different status: $1 vs $2'],
     [/^(.+) = \(nilai acak saat dikirim\)$/, '$1 = (random value when sent)'],

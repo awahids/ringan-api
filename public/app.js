@@ -392,11 +392,24 @@
     const ta = h('textarea', {
       class: 'code' + (opts.grow ? ' grow' : ''), spellcheck: 'false', placeholder: opts.placeholder || '', wrap: 'off', value: value || '',
       style: opts.minHeight ? { minHeight: opts.minHeight } : null,
-      oninput: (e) => onInput(e.target.value),
+      oninput: (e) => { onInput(e.target.value); if (ta.hlSync) ta.hlSync(); },
       onkeydown: (e) => {
         if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey) { e.preventDefault(); document.execCommand('insertText', false, '  '); }
       },
     });
+    if (opts.json) {
+      // Warna JSON langsung saat mengetik: lapisan <pre> berwarna di belakang textarea yang transparan.
+      const layer = h('pre', { class: 'hl-layer', 'aria-hidden': 'true' });
+      ta.classList.add('hl');
+      ta.hlWrap = h('div', { class: 'hl-wrap' + (opts.grow ? ' grow' : '') }, layer, ta);
+      ta.hlSync = () => {
+        const v = ta.value;
+        if (v.length < 1e6) layer.innerHTML = highlightJson(v) + '\n'; else layer.textContent = v + '\n';
+        layer.scrollTop = ta.scrollTop; layer.scrollLeft = ta.scrollLeft;
+      };
+      ta.addEventListener('scroll', () => { layer.scrollTop = ta.scrollTop; layer.scrollLeft = ta.scrollLeft; });
+      ta.hlSync();
+    }
     return ta;
   }
   function field(label, el, hint) { return h('label', { class: 'field' }, h('span', null, label), el, hint && h('small', null, hint)); }
@@ -464,6 +477,75 @@
     box.refresh = refresh;
     // Variables change when a Login request / script / scenario runs: follow them while the tab is visible.
     const timer = setInterval(() => { if (!box.isConnected) clearInterval(timer); else refresh(); }, 600);
+    return box;
+  }
+
+  // ---- #2 status token di atas request
+  function jwtExpiry(token) {
+    const m = String(token || '').match(/^[\w-]+\.([\w-]+)\.[\w-]+$/);
+    if (!m) return null;
+    try {
+      const json = decodeURIComponent(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')).split('').map((c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join(''));
+      const exp = JSON.parse(json).exp;
+      return typeof exp === 'number' ? exp * 1000 : null;
+    } catch { return null; }
+  }
+  const fmtLeft = (ms) => { const s = Math.round(Math.abs(ms) / 1000); return s < 90 ? `${s} dtk` : s < 5400 ? `${Math.round(s / 60)} mnt` : s < 129600 ? `${Math.round(s / 3600)} jam` : `${Math.round(s / 86400)} hari`; };
+  /** Satu baris di bawah URL: auth apa yang dipakai request ini dan apakah token/nilainya sudah ada atau kedaluwarsa. */
+  function authChip(loc) {
+    const box = h('div', { class: 'auth-chip' });
+    let lastSig = null;
+    const paint = () => {
+      const { item, col, ancestors } = loc;
+      const auth = resolveAuth(item, ancestors, col);
+      const ctx = varContext(loc);
+      let state = 'none', label = '', detail = '';
+      if (auth.type === 'none') { state = 'none'; label = 'No Auth'; }
+      else {
+        const src = auth.from ? ` (dari ${auth.from})` : '';
+        const raw = auth.type === 'bearer' ? auth.token : auth.type === 'apikey' ? auth.value : auth.type === 'basic' ? auth.password : '';
+        const names = [...String(raw || '').matchAll(VAR_RE)].map((m) => m[1]);
+        const missing = names.filter((n) => varStatus(n, ctx) === 'miss');
+        const value = String(raw || '').replace(VAR_RE, (m, n) => (Object.prototype.hasOwnProperty.call(ctx.vars, n) ? String(ctx.vars[n]) : m));
+        const kind = AUTH_LABEL[auth.type] || auth.type;
+        label = kind + src;
+        if (!String(raw || '').trim() && auth.type !== 'basic') { state = 'bad'; detail = 'belum diisi'; }
+        else if (missing.length) { state = 'bad'; detail = `{{${missing[0]}}} belum ada`; }
+        else {
+          const exp = auth.type === 'bearer' ? jwtExpiry(value) : null;
+          if (exp && exp < Date.now()) { state = 'bad'; detail = `kedaluwarsa ${fmtLeft(Date.now() - exp)} lalu`; }
+          else if (exp) { state = exp - Date.now() < 120000 ? 'warn' : 'ok'; detail = `berlaku ${fmtLeft(exp - Date.now())} lagi`; }
+          else { state = 'ok'; detail = 'terisi'; }
+        }
+      }
+      const rf = col.authRefresh;
+      let login = null;
+      if (rf && rf.reqId) eachRequest(col.items, (r) => { if (r.id === rf.reqId) login = r; });
+      const sig = JSON.stringify([state, label, detail, login && login.name]);
+      if (sig === lastSig) return;
+      lastSig = sig;
+      box.replaceChildren();
+      if (state === 'none') { box.style.display = 'none'; return; }
+      box.style.display = '';
+      box.className = 'auth-chip ' + state;
+      box.append(h('button', { class: 'chip-main', title: 'Buka tab Auth', onclick: () => { ui.reqTab = 'auth'; persistUi(); if (cur.loc === loc) renderReqPane(); } },
+        h('span', { class: 'chip-dot' }), h('b', null, label), h('span', null, '· ' + detail)));
+      if ((state === 'bad' || state === 'warn') && login && login.id !== loc.item.id) {
+        box.append(h('button', { class: 'btn sm', onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          let anc = [];
+          eachRequest(col.items, (r, a) => { if (r.id === login.id) anc = a; });
+          try {
+            const r = await execute(login, col, anc);
+            results[login.id] = r;
+            toast(r.response ? `${login.name}: ${r.response.status}` : `${login.name}: ${r.error || 'gagal'}`, !resultOk(r));
+          } catch (err) { toast(err.message, true); }
+          renderSidebar(); paint();
+        } }, `▶ Jalankan "${login.name}"`));
+      }
+    };
+    paint();
+    const timer = setInterval(() => { if (!box.isConnected) clearInterval(timer); else paint(); }, 1000);
     return box;
   }
 
@@ -1184,6 +1266,7 @@
       h('div', { class: 'topbar' }, h('div', { class: 'title' }, crumbs, nameIn), envPicker(col)),
       h('div', { class: 'urlbar' }, methodSel, uf.wrap, cur.sendBtn),
       uf.preview,
+      authChip(loc),
       h('div', { class: 'workspace' }, cur.reqPane, cur.resPane));
     renderReqPane();
     renderResPane();
@@ -1288,7 +1371,7 @@
           if (m !== 'json' || !item.body.content.trim()) { warn.textContent = ''; return; }
           try { JSON.parse(item.body.content.replace(/\{\{[^{}]+\}\}/g, '0')); warn.textContent = ''; } catch (e) { warn.textContent = 'JSON tidak valid: ' + e.message; }
         };
-        const ta = codeArea(item.body.content, (v) => { item.body.content = v; save(); check(); }, { grow: true, placeholder: m === 'json' ? '{\n  "key": "{{variable}}"\n}' : '' });
+        const ta = codeArea(item.body.content, (v) => { item.body.content = v; save(); check(); }, { grow: true, json: m === 'json', placeholder: m === 'json' ? '{\n  "key": "{{variable}}"\n}' : '' });
         if (m === 'json') {
           tools.append(h('span', { class: 'spacer' }), h('button', {
             class: 'btn sm', onclick: () => {
@@ -1297,12 +1380,13 @@
                 const src = item.body.content.replace(/"?\{\{[^{}]+\}\}"?/g, (x) => { holders.push(x); return `"__RINGAN_${holders.length - 1}__"`; });
                 item.body.content = JSON.stringify(JSON.parse(src), null, 2).replace(/"__RINGAN_(\d+)__"/g, (_, i) => holders[i]);
                 ta.value = item.body.content;
+                if (ta.hlSync) ta.hlSync();
                 save(); check();
               } catch (e) { toast('JSON tidak valid: ' + e.message, true); }
             },
           }, 'Rapikan JSON'));
         }
-        body.append(ta, warn);
+        body.append(ta.hlWrap || ta, warn);
         check();
       } else if (m === 'form') {
         body.append(kvTable(item.body.form, {}));
@@ -1360,11 +1444,11 @@
           save();
           updateBadges();
         } catch (e) { warn.textContent = 'Belum disimpan, JSON tidak valid: ' + e.message; }
-      }, { grow: true, placeholder: '{\n  "200": {\n    "type": "object",\n    "required": ["id", "name"],\n    "properties": {\n      "id": { "type": "integer" },\n      "name": { "type": "string" }\n    }\n  }\n}' });
+      }, { grow: true, json: true, placeholder: '{\n  "200": {\n    "type": "object",\n    "required": ["id", "name"],\n    "properties": {\n      "id": { "type": "integer" },\n      "name": { "type": "string" }\n    }\n  }\n}' });
       const refs = col.openapi && col.openapi.components && Object.keys(col.openapi.components.schemas || {}).length + Object.keys(col.openapi.definitions || {}).length;
       body.append(
         h('label', { class: 'row', style: { marginBottom: '8px' } }, chk, 'Validasi response terhadap schema setiap kali request dikirim'),
-        ta, warn,
+        ta.hlWrap, warn,
         h('p', { class: 'help' }, 'Format: kunci = status code (', h('code', null, '200'), ', ', h('code', null, '4XX'), ', ', h('code', null, 'default'), '), nilai = JSON Schema / OpenAPI schema. Diisi otomatis saat import OpenAPI (JSON/YAML). ',
           refs ? `Referensi $ref ke ${refs} schema komponen dari spec ikut dipakai.` : 'Mendukung type, required, properties, items, enum, nullable, oneOf/anyOf/allOf, format, min/max, pattern, additionalProperties.'),
         h('p', { class: 'help' }, 'Hasil validasi muncul di tab Tests pada response, juga di Runner dan CLI.'));
@@ -1405,6 +1489,17 @@
     } else meta.append(h('span', { class: 'status serr' }, r.skipped ? 'Dilewati' : 'Error'));
     if (total) meta.append(h('span', { class: 'pill ' + (passed === total ? 'pass' : 'fail') }, `Tests ${passed}/${total}`));
     meta.append(h('span', { class: 'spacer' }), h('span', { class: 'muted' }, new Date(r.at || Date.now()).toLocaleTimeString()));
+    // Ringkasan hasil: satu kalimat berwarna yang menjawab "berhasil atau tidak, dan kenapa".
+    const failedTests = (r.tests || []).filter((t) => !t.passed);
+    const HINT = { 401: 'Token ditolak atau kedaluwarsa. Cek tab Auth atau jalankan request login.', 403: 'Akses ditolak. Cek hak akses token atau header yang dikirim.', 404: 'Endpoint tidak ditemukan. Cek URL dan variabel di atasnya.', 429: 'Terlalu banyak request. Coba lagi sebentar lagi.' };
+    let verdict = null;
+    if (r.error || r.scriptError) verdict = ['bad', r.phase === 'pre-request' ? 'Gagal sebelum request dikirim' : r.error ? 'Request gagal terkirim' : 'Script error', String(r.error || r.scriptError).split('\n')[0], null];
+    else if (resp && failedTests.length) verdict = ['bad', `${failedTests.length} dari ${total} test gagal`, HINT[resp.status] || (failedTests[0].name + (failedTests[0].error ? `: ${failedTests[0].error}` : '')), 'tests'];
+    else if (resp && resp.status >= 400 && !total) verdict = ['warn', `Server membalas ${resp.status}`, HINT[resp.status] || (resp.status >= 500 ? 'Error di sisi server.' : 'Cek request dan response di bawah.'), null];
+    else if (resp) verdict = ['ok', total ? `Semua ${total} test lulus` : `Berhasil (${resp.status})`, total ? '' : 'Belum ada test. Tambahkan di tab Assert atau Tests.', null];
+    const verdictEl = verdict ? h(verdict[3] ? 'button' : 'div', { class: 'res-verdict ' + verdict[0], onclick: verdict[3] ? () => { ui.resTab = verdict[3]; persistUi(); rerender(); } : null },
+      h('b', null, (verdict[0] === 'ok' ? '✓ ' : verdict[0] === 'warn' ? '! ' : '✗ ') + verdict[1]), verdict[2] ? h('span', null, ' — ' + verdict[2]) : null,
+      r.refreshed ? h('span', { class: 'muted' }, ' · token diperbarui otomatis') : null) : null;
     const tabs = [
       ['body', 'Body'],
       ['headers', 'Headers', resp ? resp.headerList.length : ''],
@@ -1413,7 +1508,7 @@
     ];
     if (!tabs.some(([id]) => id === ui.resTab)) ui.resTab = 'body';
     const body = h('div', { class: 'tab-body' });
-    p.append(meta, tabsBar(tabs, ui.resTab, (id) => { ui.resTab = id; persistUi(); rerender(); }), body);
+    p.append(meta, ...(verdictEl ? [verdictEl] : []), tabsBar(tabs, ui.resTab, (id) => { ui.resTab = id; persistUi(); rerender(); }), body);
 
     const errs = [];
     if (r.error) errs.push(h('div', { class: 'errbox' }, (r.phase === 'pre-request' ? 'Gagal di pre-request script:\n' : '') + r.error));
@@ -1441,9 +1536,11 @@
   }
   function highlightJson(text) {
     const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return esc.replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")(\s*:)?|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (m, str, colon, bool) => {
-      if (str) return colon ? `<span class="j-key">${str}</span>${colon}` : `<span class="j-str">${str}</span>`;
+    return esc.replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")(\s*:)?|(\{\{[^{}\n]+\}\})|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|([{}\[\],])/g, (m, str, colon, variable, bool, punc) => {
+      if (str) return colon ? `<span class="j-key">${str}</span><span class="j-punc">${colon}</span>` : `<span class="j-str">${str}</span>`;
+      if (variable) return `<span class="j-var">${m}</span>`;
       if (bool) return `<span class="j-bool">${m}</span>`;
+      if (punc) return `<span class="j-punc">${m}</span>`;
       if (m === 'null') return `<span class="j-null">${m}</span>`;
       return `<span class="j-num">${m}</span>`;
     });
@@ -1640,7 +1737,10 @@
       }
       let text = resp.bodyText;
       if (isXml && ui.resMode === 'pretty') { try { text = prettyXml(text); } catch {} }
-      out.append(h('pre', { class: 'body' }, text.length > 5e6 ? text.slice(0, 5e6) + '\n… (dipotong)' : text));
+      const rawPre = h('pre', { class: 'body' });
+      if (r.isJson && text.length < 1.5e6) rawPre.innerHTML = highlightJson(text); // Raw tetap apa adanya, hanya diberi warna
+      else rawPre.textContent = text.length > 5e6 ? text.slice(0, 5e6) + '\n… (dipotong)' : text;
+      out.append(rawPre);
     };
     const segs = h('div', { class: 'seg' }, modes.map(([m, l]) => h('button', { class: ui.resMode === m ? 'on' : '', onclick: () => { ui.resMode = m; rerender(); } }, l)));
     wrap.append(h('div', { class: 'res-tools' }, segs, filter, extra,
