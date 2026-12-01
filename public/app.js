@@ -423,6 +423,13 @@
       if (auth.type === 'inherit') {
         const inh = inheritedFrom ? inheritedFrom() : null;
         box.append(h('p', { class: 'help' }, inh ? `Mengikuti auth dari ${inh.from}: ${AUTH_LABEL[inh.type] || inh.type}.` : 'Mengikuti auth dari parent.'));
+        // Tampilkan nilai auth yang diwarisi (read-only) agar token koleksi bisa dibaca di sini.
+        if (inh) {
+          const ro = (label, value, type = 'text') => field(label, h('input', { class: 'inp', type, value: value ?? '', readonly: true, spellcheck: 'false', autocomplete: 'off' }), 'Diwarisi — ubah di pengaturan ' + inh.from + '.');
+          if (inh.type === 'bearer') box.append(ro('Token', inh.token));
+          if (inh.type === 'basic') box.append(ro('Username', inh.username), ro('Password', inh.password, 'password'));
+          if (inh.type === 'apikey') box.append(ro('Key', inh.key), ro('Value', inh.value), ro('Dikirim di', inh.in === 'query' ? 'Query param' : 'Header'));
+        }
       }
       if (auth.type === 'bearer') box.append(field('Token', textInput(auth, 'token', '{{token}}'), 'Dikirim sebagai header Authorization: Bearer <token>'));
       if (auth.type === 'basic') box.append(field('Username', textInput(auth, 'username', 'username')), field('Password', textInput(auth, 'password', 'password', 'password')));
