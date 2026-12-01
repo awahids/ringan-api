@@ -7,6 +7,8 @@ Bagian **[Unreleased]** berisi perubahan yang sudah ada di kode tapi belum diril
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-01
+
 ### Ditambahkan
 - **Tab Auth menampilkan auth yang diwarisi**: saat auth request = Inherit, token/kredensial dari koleksi atau folder tampil (read-only) di tab Auth request.
 - **Pratinjau nilai variabel di tab Auth**: `{{accessToken}}` dkk. tampil dengan nilainya saat ini (disamarkan, ada tombol Tampilkan) atau "belum ada" jika belum terisi.
@@ -82,7 +84,8 @@ Rilis pertama.
 - CLI runner (`ringan run`, `ringan export`) dengan laporan JUnit/HTML/JSON untuk CI.
 - Aplikasi desktop Electron untuk Windows dan macOS; API key AI dienkripsi dengan keychain OS.
 
-[Unreleased]: https://github.com/awahids/ringan-api/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/awahids/ringan-api/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/awahids/ringan-api/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/awahids/ringan-api/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/awahids/ringan-api/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/awahids/ringan-api/compare/v1.0.0...v1.1.0
