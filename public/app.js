@@ -480,6 +480,32 @@
     return box;
   }
 
+  /** Request login koleksi: yang dipilih di auto-refresh, atau tebakan dari namanya (POST login/masuk/token). */
+  function findLoginRequest(col) {
+    const rf = col.authRefresh;
+    let found = null;
+    if (rf && rf.reqId) eachRequest(col.items, (r) => { if (r.id === rf.reqId) found = r; });
+    if (found) return found;
+    eachRequest(col.items, (r) => { if (!found && r.method === 'POST' && /login|masuk|sign.?in|token/i.test(r.name)) found = r; });
+    return found;
+  }
+  async function runLogin(col, login) {
+    let anc = [];
+    eachRequest(col.items, (r, a) => { if (r.id === login.id) anc = a; });
+    try {
+      const r = await execute(login, col, anc);
+      results[login.id] = r;
+      toast(r.response ? `${login.name}: ${r.response.status}` : `${login.name}: ${r.error || 'gagal'}`, !resultOk(r));
+    } catch (err) { toast(err.message, true); }
+    renderSidebar();
+  }
+  function hintAction(a, loc) {
+    if (a.kind === 'tab') { ui.reqTab = a.tab; persistUi(); if (cur.loc === loc) renderReqPane(); }
+    else if (a.kind === 'url') { if (cur.urlInput) { cur.urlInput.focus(); cur.urlInput.select(); } }
+    else if (a.kind === 'settings') openSettings();
+    else if (a.kind === 'login') { const l = findLoginRequest(loc.col); if (l) runLogin(loc.col, l); }
+  }
+
   // ---- #2 status token di atas request
   function jwtExpiry(token) {
     const m = String(token || '').match(/^[\w-]+\.([\w-]+)\.[\w-]+$/);
@@ -533,14 +559,8 @@
       if ((state === 'bad' || state === 'warn') && login && login.id !== loc.item.id) {
         box.append(h('button', { class: 'btn sm', onclick: async (e) => {
           e.currentTarget.disabled = true;
-          let anc = [];
-          eachRequest(col.items, (r, a) => { if (r.id === login.id) anc = a; });
-          try {
-            const r = await execute(login, col, anc);
-            results[login.id] = r;
-            toast(r.response ? `${login.name}: ${r.response.status}` : `${login.name}: ${r.error || 'gagal'}`, !resultOk(r));
-          } catch (err) { toast(err.message, true); }
-          renderSidebar(); paint();
+          await runLogin(col, login);
+          paint();
         } }, `▶ Jalankan "${login.name}"`));
       }
     };
@@ -1474,10 +1494,10 @@
       p.append(h('div', { class: 'res-empty' }, h('div', { class: 'big' }, '⏎'), h('div', null, 'Tekan ', h('kbd', null, 'Ctrl'), ' + ', h('kbd', null, 'Enter'), ' atau klik Send.')));
       return;
     }
-    renderResult(p, r, renderResPane);
+    renderResult(p, r, renderResPane, cur.loc);
   }
   /** Renders a request result (status, body, headers, tests, timeline) into a container. */
-  function renderResult(p, r, rerender) {
+  function renderResult(p, r, rerender, loc) {
     p.replaceChildren();
     const resp = r.response;
     const total = (r.tests || []).length;
@@ -1491,11 +1511,11 @@
     meta.append(h('span', { class: 'spacer' }), h('span', { class: 'muted' }, new Date(r.at || Date.now()).toLocaleTimeString()));
     // Ringkasan hasil: satu kalimat berwarna yang menjawab "berhasil atau tidak, dan kenapa".
     const failedTests = (r.tests || []).filter((t) => !t.passed);
-    const HINT = { 401: 'Token ditolak atau kedaluwarsa. Cek tab Auth atau jalankan request login.', 403: 'Akses ditolak. Cek hak akses token atau header yang dikirim.', 404: 'Endpoint tidak ditemukan. Cek URL dan variabel di atasnya.', 429: 'Terlalu banyak request. Coba lagi sebentar lagi.' };
+    const hints = loc && loc.item.type === 'request' ? E.diagnose(r, { item: loc.item, col: loc.col, ancestors: loc.ancestors, hasLogin: !!findLoginRequest(loc.col) }) : [];
     let verdict = null;
-    if (r.error || r.scriptError) verdict = ['bad', r.phase === 'pre-request' ? 'Gagal sebelum request dikirim' : r.error ? 'Request gagal terkirim' : 'Script error', String(r.error || r.scriptError).split('\n')[0], null];
-    else if (resp && failedTests.length) verdict = ['bad', `${failedTests.length} dari ${total} test gagal`, HINT[resp.status] || (failedTests[0].name + (failedTests[0].error ? `: ${failedTests[0].error}` : '')), 'tests'];
-    else if (resp && resp.status >= 400 && !total) verdict = ['warn', `Server membalas ${resp.status}`, HINT[resp.status] || (resp.status >= 500 ? 'Error di sisi server.' : 'Cek request dan response di bawah.'), null];
+    if (r.error || r.scriptError) verdict = ['bad', r.phase === 'pre-request' ? 'Gagal sebelum request dikirim' : r.error ? 'Request gagal terkirim' : 'Script error', r.error && !r.phase ? '' : String(r.error || r.scriptError).split('\n')[0], null];
+    else if (resp && failedTests.length) verdict = ['bad', `${failedTests.length} dari ${total} test gagal`, failedTests[0].name + (failedTests[0].error ? `: ${failedTests[0].error}` : ''), 'tests'];
+    else if (resp && resp.status >= 400 && !total) verdict = ['warn', `Server membalas ${resp.status}`, hints.length ? '' : 'Cek request dan response di bawah.', null];
     else if (resp) verdict = ['ok', total ? `Semua ${total} test lulus` : `Berhasil (${resp.status})`, total ? '' : 'Belum ada test. Tambahkan di tab Assert atau Tests.', null];
     const verdictEl = verdict ? h(verdict[3] ? 'button' : 'div', { class: 'res-verdict ' + verdict[0], onclick: verdict[3] ? () => { ui.resTab = verdict[3]; persistUi(); rerender(); } : null },
       h('b', null, (verdict[0] === 'ok' ? '✓ ' : verdict[0] === 'warn' ? '! ' : '✗ ') + verdict[1]), verdict[2] ? h('span', null, ' — ' + verdict[2]) : null,
@@ -1508,12 +1528,15 @@
     ];
     if (!tabs.some(([id]) => id === ui.resTab)) ui.resTab = 'body';
     const body = h('div', { class: 'tab-body' });
-    p.append(meta, ...(verdictEl ? [verdictEl] : []), tabsBar(tabs, ui.resTab, (id) => { ui.resTab = id; persistUi(); rerender(); }), body);
+    // Saran perbaikan: langkah konkret berikutnya, lengkap dengan tombol aksi.
+    const hintsEl = hints.length && verdict && verdict[0] !== 'ok' ? h('div', { class: 'res-hints' }, h('b', null, 'Saran perbaikan'),
+      h('ul', null, hints.map((hi) => h('li', null, h('span', null, hi.text), hi.action ? h('button', { class: 'btn sm', onclick: () => hintAction(hi.action, loc) }, hi.action.label) : null)))) : null;
+    p.append(meta, ...(verdictEl ? [verdictEl] : []), ...(hintsEl ? [hintsEl] : []), tabsBar(tabs, ui.resTab, (id) => { ui.resTab = id; persistUi(); rerender(); }), body);
 
     const errs = [];
     if (r.error) errs.push(h('div', { class: 'errbox' }, (r.phase === 'pre-request' ? 'Gagal di pre-request script:\n' : '') + r.error));
     if (r.scriptError) errs.push(h('div', { class: 'errbox' }, r.scriptError));
-    if (r.unresolved && r.unresolved.length) errs.push(h('div', { class: 'warnbox' }, `Variabel tidak ditemukan: ${r.unresolved.map((x) => `{{${x}}}`).join(', ')}. Cek environment yang aktif.`));
+    if (r.unresolved && r.unresolved.length && !hints.length) errs.push(h('div', { class: 'warnbox' }, `Variabel tidak ditemukan: ${r.unresolved.map((x) => `{{${x}}}`).join(', ')}. Cek environment yang aktif.`));
 
     if (ui.resTab === 'body') {
       body.append(...errs);

@@ -548,5 +548,25 @@ const ok = (name, fn) => Promise.resolve().then(fn).then(
     assert.strictEqual(sent.length, 1, 'disabled: no login');
   });
 
+  await ok('diagnose: hints point at the next step', () => {
+    const E = require('../public/engine');
+    const item = { method: 'GET', auth: { type: 'inherit' } };
+    const col = { auth: { type: 'none' }, environments: [{ id: 'e', name: 'dev', vars: [] }], activeEnvId: null };
+    const txt = (r, o) => E.diagnose(r, Object.assign({ item, col, ancestors: [] }, o)).map((h) => h.text).join(' | ');
+    assert.match(txt({ error: 'Koneksi ditolak oleh localhost:3000. Server tidak berjalan atau port salah.' }), /port salah/);
+    assert.match(txt({ error: 'Host x tidak ditemukan (DNS).' }), /Nama host/);
+    assert.match(txt({ error: 'Sertifikat TLS self-signed.' }), /Verifikasi TLS/);
+    assert.match(txt({ response: { status: 401, headerList: [] } }), /No Auth/); // tidak mengirim auth
+    const withAuth = { auth: { type: 'bearer', token: 'x' } };
+    const h401 = E.diagnose({ response: { status: 401, headerList: [] } }, { item: withAuth, col, ancestors: [], hasLogin: true });
+    assert.strictEqual(h401[0].action.kind, 'login');
+    const hv = E.diagnose({ unresolved: ['accessToken'], response: { status: 401, headerList: [] } }, { item: withAuth, col, ancestors: [], hasLogin: true });
+    assert.ok(hv.some((x) => /accessToken/.test(x.text) && x.action && x.action.kind === 'login'), 'token variable -> run login');
+    assert.ok(hv.some((x) => /environment yang dipilih/.test(x.text)), 'no env selected');
+    assert.match(txt({ response: { status: 405, headerList: [['Allow', 'GET, POST']] } }), /GET, POST/);
+    assert.match(txt({ response: { status: 429, headerList: [['Retry-After', '30']] } }), /30 detik/);
+    assert.strictEqual(E.diagnose({ response: { status: 200, headerList: [] } }, { item, col, ancestors: [] }).length, 0);
+  });
+
   console.log(`\n${n} checks passed${process.exitCode ? ' (with failures)' : ''}`);
 })();

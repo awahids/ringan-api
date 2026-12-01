@@ -16,6 +16,7 @@ Bagian **[Unreleased]** berisi perubahan yang sudah ada di kode tapi belum diril
 - **Status token di atas request**: satu baris di bawah URL menunjukkan auth yang dipakai dan apakah token terisi, belum ada, atau kedaluwarsa (membaca `exp` pada JWT), lengkap dengan tombol untuk menjalankan request login. Klik untuk membuka tab Auth.
 - **Ringkasan hasil di atas response**: satu kalimat berwarna (hijau/kuning/merah) yang menjawab berhasil atau tidak dan kenapa, mis. "2 dari 5 test gagal" atau "Server membalas 401 — token ditolak…". Klik untuk membuka tab Tests.
 - **JSON berwarna** di editor body request (langsung saat mengetik, termasuk `{{variabel}}`), editor Schema, dan tampilan Raw response.
+- **Saran perbaikan di bawah ringkasan hasil**: setiap error atau respons 4xx/5xx diterjemahkan menjadi langkah konkret dengan tombol aksi, mis. koneksi ditolak → "Edit URL", token kosong atau 401 → "Jalankan login", TLS self-signed → "Buka Pengaturan", 405 menyebut method yang diizinkan, 429 menyebut waktu tunggu, 415/400 → buka tab Body.
 ### Diubah
 - **Tur pengantar tidak lagi menghalangi**: klik di area gelap menutupnya, tidak muncul otomatis jika sudah punya koleksi sendiri, dan tidak muncul lagi setelah koleksi pertama dibuat.
 

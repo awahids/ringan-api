@@ -522,3 +522,9 @@ button.res-verdict { cursor: pointer; }
 .res-verdict.warn { background: color-mix(in srgb, var(--warn) 14%, var(--panel)); color: var(--warn); }
 .res-verdict.bad { background: color-mix(in srgb, var(--danger) 12%, var(--panel)); color: var(--danger); }
 .res-verdict span:not(.muted) { color: var(--text); }
+
+.res-hints { padding: 8px 16px 10px; border-bottom: 1px solid var(--line); font-size: 12.5px; flex: none; }
+.res-hints ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.res-hints li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.res-hints li > span { flex: 1; min-width: 0; }
+.res-hints li > span::before { content: '→ '; color: var(--muted); }
