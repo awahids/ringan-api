@@ -360,8 +360,17 @@ const ok = (name, fn) => Promise.resolve().then(fn).then(
 
   // ---- sandbox worker, executed in Node with a fake `self`
   const src = fs.readFileSync(path.join(__dirname, '../public/sandbox-worker.js'), 'utf8');
-  const runJob = (job) => new Promise((resolve) => {
-    const self = { postMessage: resolve };
+  // hostSend answers pm.sendRequest the way the app/CLI host does (send -> sendResult).
+  const runJob = (job, hostSend) => new Promise((resolve) => {
+    const self = {
+      postMessage: (m) => {
+        if (m && m.t === 'send') {
+          Promise.resolve(hostSend ? hostSend(m.req) : { error: 'no host' }).then((res) => self.onmessage({ data: { t: 'sendResult', sid: m.sid, res } }));
+          return;
+        }
+        resolve(m);
+      },
+    };
     new Function('self', src)(self);
     self.onmessage({ data: Object.assign({ id: 1 }, job) });
   });
@@ -418,6 +427,142 @@ const ok = (name, fn) => Promise.resolve().then(fn).then(
     assert.deepStrictEqual(out.req.body, { k: 'http://x' });
     const bad = await runJob({ scripts: [{ label: 'Pre-request script', code: 'nope();' }], req: { method: 'GET', url: 'u', headers: {} }, vars: vars() });
     assert.ok(/Pre-request script: nope is not defined/.test(bad.error), bad.error);
+  });
+
+  await ok('sandbox: Postman API (pm.*, legacy postman/tests[], CryptoJS)', async () => {
+    const r2 = Object.assign({}, res, { headers: Object.assign({ 'set-cookie': ['sid=abc; Path=/; HttpOnly', 'theme=dark'] }, res.headers) });
+    const out = await runJob({
+      phase: 'post', reqName: 'Get item',
+      scripts: [{ label: 'post', code: [
+        'pm.environment.set("token", pm.response.json().token);',
+        'pm.collectionVariables.set("cv", 1);',
+        'postman.setEnvironmentVariable("legacy", responseCode.code);',
+        'tests["legacy status"] = responseCode.code === 200;',
+        'tests["legacy body"] = JSON.parse(responseBody).name === "nope";',
+        'pm.test("success", () => { pm.response.to.be.success; pm.response.to.be.json; });',
+        'pm.test("jsonBody", () => pm.response.to.have.jsonBody("items[2]", 3));',
+        'pm.test("header", () => pm.response.to.have.header("Content-Type"));',
+        'pm.test("cookie", () => pm.expect(pm.cookies.get("sid")).to.equal("abc"));',
+        'pm.test("event", () => pm.expect(pm.info.eventName).to.equal("test"));',
+        'pm.test("hmac", () => pm.expect(CryptoJS.HmacSHA256("abc", "key").toString()).to.equal("9c196e32dc0175f86f4b1cb89289d6619de6bee699e4c378e68309ed97a1a6ab"));',
+        'pm.test("crypto-js", () => pm.expect(require("crypto-js").enc.Base64.stringify(CryptoJS.enc.Utf8.parse("u:p"))).to.equal("dTpw"));',
+      ].join('\n') }],
+      res: r2, vars: vars(),
+    });
+    assert.strictEqual(out.error, null, out.error);
+    const t = Object.fromEntries(out.tests.map((x) => [x.name, x.passed]));
+    assert.deepStrictEqual(t, { 'legacy status': true, 'legacy body': false, success: true, jsonBody: true, header: true, cookie: true, event: true, hmac: true, 'crypto-js': true });
+    assert.strictEqual(out.vars.envSet.token, 'T');
+    assert.strictEqual(out.vars.envSet.legacy, 200);
+    assert.strictEqual(out.vars.colSet.cv, 1);
+
+    const pre = await runJob({
+      phase: 'pre', reqName: 'Get item',
+      scripts: [{ label: 'Pre-request script', code: [
+        'pm.request.headers.upsert({ key: "X-Sig", value: CryptoJS.SHA256("x").toString() });',
+        'pm.request.url.query.add({ key: "page", value: 2 });',
+        'pm.request.url.query.remove("drop");',
+        'pm.request.body.update(JSON.stringify({ ts: pm.variables.replaceIn("{{baseUrl}}") }));',
+        'pm.test("pre path", () => pm.expect(pm.request.url.getPath()).to.equal("/p"));',
+      ].join('\n') }],
+      req: { method: 'POST', url: '{{baseUrl}}/p?drop=1&keep={{v}}', headers: {}, body: { a: 1 } }, vars: vars(),
+    });
+    assert.strictEqual(pre.error, null, pre.error);
+    assert.strictEqual(pre.req.headers['X-Sig'], '2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881');
+    assert.strictEqual(pre.req.url, '{{baseUrl}}/p?keep={{v}}&page=2', 'query edits keep {{vars}}');
+    assert.strictEqual(pre.req.body, '{"ts":"http://x"}');
+    assert.strictEqual(pre.tests[0].passed, true, pre.tests[0].error);
+  });
+
+  await ok('sandbox: pm.sendRequest goes through the host (await and callback)', async () => {
+    const seen = [];
+    const host = (req) => {
+      seen.push(req);
+      if (req.url.endsWith('/login')) return { status: 200, statusText: 'OK', headers: { 'content-type': 'application/json' }, bodyText: '{"token":"TK"}', timeMs: 3, size: 14 };
+      if (req.url.endsWith('/down')) return { error: 'ECONNREFUSED' };
+      return { status: 404, statusText: 'Not Found', headers: {}, bodyText: 'nope', timeMs: 1, size: 4 };
+    };
+    const out = await runJob({
+      phase: 'pre', reqName: 'R',
+      scripts: [{ label: 'Pre-request script', code: [
+        'const r = await pm.sendRequest({ url: "{{baseUrl}}/login", method: "POST", header: { "X-A": "1" }, body: { mode: "raw", raw: { u: "me" } } });',
+        'pm.environment.set("token", r.json().token);',
+        'pm.sendRequest("{{baseUrl}}/missing", (err, res) => {',
+        '  pm.test("callback runs before the request is sent", () => pm.expect(res.code).to.equal(404));',
+        '  pm.variables.set("seen404", res.text());',
+        '});',
+        'pm.sendRequest({ url: "http://x/down" }, (err) => { pm.variables.set("err", err.message); });',
+        'try { await pm.sendRequest("http://x/down"); } catch (e) { pm.variables.set("awaitErr", e.message); }',
+      ].join('\n') }],
+      req: { method: 'GET', url: 'http://x/r', headers: {} }, vars: vars(),
+    }, host);
+    assert.strictEqual(out.error, null, out.error);
+    assert.strictEqual(seen[0].url, 'http://x/login');
+    assert.strictEqual(seen[0].method, 'POST');
+    assert.deepStrictEqual(seen[0].headers, [['X-A', '1'], ['Content-Type', 'application/json']]);
+    assert.deepStrictEqual(seen[0].body, { type: 'text', text: '{"u":"me"}' });
+    assert.strictEqual(out.vars.envSet.token, 'TK');
+    assert.strictEqual(out.vars.runtime.seen404, 'nope');
+    assert.strictEqual(out.vars.runtime.err, 'ECONNREFUSED');
+    assert.strictEqual(out.vars.runtime.awaitErr, 'ECONNREFUSED');
+    assert.deepStrictEqual(out.tests.map((x) => [x.name, x.passed]), [['callback runs before the request is sent', true]]);
+  });
+
+  await ok('scripts: collection -> folder -> request order, sendRequest via engine', async () => {
+    const E = require('../public/engine');
+    const mk = (o) => Object.assign({ id: 'r', type: 'request', name: 'R', method: 'GET', url: 'http://api/r', params: [], pathParams: [], headers: [], body: { mode: 'none', content: '', form: [] }, auth: { type: 'none' }, vars: [], asserts: [], preScript: '', postScript: '', tests: '' }, o);
+    const item = mk({ preScript: 'bru.setVar("order", (bru.getVar("order") || "") + "R");', tests: 'pm.test("order", () => pm.expect(bru.getVar("order")).to.equal("CFRx"));' });
+    const folder = { id: 'f', type: 'folder', name: 'F', items: [item], headers: [], auth: { type: 'inherit' }, preScript: 'bru.setVar("order", (bru.getVar("order") || "") + "F");', postScript: 'bru.setVar("order", bru.getVar("order") + "x");', tests: '' };
+    const col = { id: 'c', name: 'C', items: [folder], headers: [], auth: { type: 'none' }, vars: [], environments: [], preScript: 'bru.setVar("order", "C"); const t = await pm.sendRequest("http://api/token"); req.setHeader("Authorization", "Bearer " + t.json().t);', postScript: '', tests: '' };
+    const sent = [];
+    const ctx = {
+      runtime: {}, settings: { timeoutMs: 5000 },
+      send: async (p) => { sent.push(p); return p.url.endsWith('/token') ? { status: 200, statusText: 'OK', headers: {}, bodyText: '{"t":"Z"}', timeMs: 1, size: 1 } : { status: 200, statusText: 'OK', headers: {}, bodyText: '{}', timeMs: 1, size: 1, url: p.url }; },
+      sandbox: (job, hooks) => runJob(job, hooks && hooks.send),
+    };
+    const r = await E.execute(item, col, [folder], ctx);
+    assert.ok(!r.error && !r.scriptError, r.error || r.scriptError);
+    assert.strictEqual(sent[0].url, 'http://api/token');
+    assert.strictEqual(sent[0].timeoutMs, 5000, 'sendRequest uses the run settings');
+    assert.deepStrictEqual(sent[1].headers, [['Authorization', 'Bearer Z']]);
+    assert.deepStrictEqual(r.tests.map((x) => [x.name, x.passed]), [['order', true]]);
+  });
+
+  await ok('scripts: folder scripts survive .bru, Postman and Bruno JSON round-trips', () => {
+    const { collectionToFiles } = require('../lib/bru-writer');
+    const { exportCollection } = require('../lib/exporters');
+    const col = imp.sampleCollection();
+    const f = imp.newFolder ? imp.newFolder({ name: 'Auth' }) : { id: 'f1', type: 'folder', name: 'Auth', items: [], headers: [], auth: { type: 'inherit' } };
+    Object.assign(f, { preScript: 'pm.variables.set("a", 1);', postScript: 'console.log(1);', tests: 'pm.test("t", () => {});', items: [col.items[0]] });
+    col.items = [f, ...col.items.slice(1)];
+    const files = collectionToFiles(col).files.map((x) => ({ path: 'api/' + x.path, content: x.content }));
+    const back = imp.filesToCollections(files)[0].items.find((x) => x.type === 'folder');
+    assert.strictEqual(back.preScript, f.preScript);
+    assert.strictEqual(back.postScript, f.postScript);
+    assert.strictEqual(back.tests, f.tests);
+    const pmDoc = exportCollection(col, 'postman').content;
+    const pmFolder = JSON.parse(pmDoc).item.find((x) => x.item);
+    assert.ok(pmFolder.event.some((e) => e.listen === 'prerequest' && e.script.exec.join('\n').includes('pm.variables.set("a", 1)')));
+    const bj = JSON.parse(exportCollection(col, 'bruno').content).items.find((x) => x.type === 'folder');
+    assert.strictEqual(bj.root.request.script.req, f.preScript);
+  });
+
+  await ok('variables: names ignore surrounding spaces; missing env var gives a hint', async () => {
+    const E = require('../public/engine');
+    const env = { id: 'e', name: 'dev', vars: [{ key: 'APP_SECRET ', value: 's', enabled: true }] };
+    const col = { id: 'c', vars: [{ key: ' base', value: 'http://x', enabled: true }], environments: [env], activeEnvId: 'e' };
+    const item = { vars: [] };
+    assert.strictEqual(E.mergedVars(col, env, item, {}).APP_SECRET, 's');
+    assert.strictEqual(E.varState(col, env, item, {}).env.APP_SECRET, 's');
+    const out = await runJob({ phase: 'pre', reqName: 'R', scripts: [{ label: 'Pre-request script', code: 'pm.environment.get("APP_KEY").trim();' }], req: { method: 'GET', url: 'u', headers: {} }, vars: { env: { X: '1' }, envName: 'dev', collection: { APP_KEY: 'k' }, request: {}, runtime: {} } });
+    assert.ok(/Petunjuk: Variabel "APP_KEY" tidak ada di environment "dev"\. Variabel itu ada di variabel koleksi/.test(out.error), out.error);
+    const noEnv = await runJob({ phase: 'pre', reqName: 'R', scripts: [{ label: 'Pre-request script', code: 'pm.environment.get("APP_KEY").trim();' }], req: { method: 'GET', url: 'u', headers: {} }, vars: { env: null, collection: {}, request: {}, runtime: {} } });
+    assert.ok(/Tidak ada environment aktif/.test(noEnv.error), noEnv.error);
+  });
+
+  await ok('sandbox: pm.response.json() on a non-JSON body explains why', async () => {
+    const out = await runJob({ phase: 'post', reqName: 'R', scripts: [{ label: 'Post-response script', code: 'pm.response.json();' }], res: { status: 500, statusText: '', headers: {}, body: 'Error 500: null\tat io.vertx...', responseTime: 1, size: 1, url: 'u' }, vars: vars() });
+    assert.ok(/Post-response script: response bukan JSON \(status 500\): "Error 500: null/.test(out.error), out.error);
   });
 
   await ok('sandbox: response schema validation', async () => {

@@ -163,6 +163,7 @@
     f.items = (f.items || []).map(normItem);
     f.headers = f.headers || [];
     f.auth = Object.assign({ type: 'inherit' }, f.auth || {});
+    for (const k of ['preScript', 'postScript', 'tests', 'docs']) f[k] = f[k] || '';
     return f;
   }
   const normItem = (it) => (it.type === 'folder' ? normFolder(it) : normRequest(it));
@@ -213,7 +214,23 @@
     w.onmessage = (e) => {
       const d = e.data || {};
       const p = sandbox.pending.get(d.id);
-      if (p) { clearTimeout(p.timer); sandbox.pending.delete(d.id); p.resolve(d); }
+      if (!p) return;
+      if (d.t === 'send') {
+        // pm.sendRequest: the script's time limit pauses while the request is in flight.
+        clearTimeout(p.timer);
+        Promise.resolve()
+          .then(() => (p.hooks && p.hooks.send ? p.hooks.send(d.req) : { error: 'pm.sendRequest tidak tersedia di sini.' }))
+          .catch((err) => ({ error: (err && err.message) || String(err) }))
+          .then((res) => {
+            if (sandbox.pending.get(d.id) !== p || sandbox.worker !== w) return;
+            p.arm();
+            w.postMessage({ t: 'sendResult', sid: d.sid, res: JSON.parse(JSON.stringify(res || {})) });
+          });
+        return;
+      }
+      clearTimeout(p.timer);
+      sandbox.pending.delete(d.id);
+      p.resolve(d);
     };
     w.onerror = (e) => {
       e.preventDefault();
@@ -223,17 +240,22 @@
     sandbox.worker = w;
   }
   function initSandbox() { spawnWorker(); }
-  function runSandbox(job) {
+  function runSandbox(job, hooks) {
     const id = ++sandbox.seq;
     const ms = store.settings.scriptTimeoutMs || 10000;
     return new Promise((resolve) => {
-      const timer = setTimeout(() => {
-        sandbox.pending.delete(id);
-        sandbox.worker.terminate();
-        spawnWorker();
-        resolve({ id, error: `Script dihentikan: melebihi batas waktu ${ms / 1000} detik.`, logs: [], tests: [] });
-      }, ms);
-      sandbox.pending.set(id, { resolve, timer });
+      const entry = { resolve, hooks, timer: null };
+      entry.arm = () => {
+        clearTimeout(entry.timer);
+        entry.timer = setTimeout(() => {
+          sandbox.pending.delete(id);
+          sandbox.worker.terminate();
+          spawnWorker();
+          resolve({ id, error: `Script dihentikan: melebihi batas waktu ${ms / 1000} detik.`, logs: [], tests: [] });
+        }, ms);
+      };
+      entry.arm();
+      sandbox.pending.set(id, entry);
       sandbox.worker.postMessage(JSON.parse(JSON.stringify({ ...job, id })));
     });
   }
@@ -387,16 +409,68 @@
     return h('table', { class: 'kv' }, h('thead', null, head), tbody);
   }
 
+  // ---- syntax highlighting for code editors (JavaScript scripts, JSON bodies/schemas)
+  const JS_KW = new Set('const let var function return if else for of in while do break continue new try catch finally throw await async typeof instanceof class extends switch case default delete void yield this'.split(' '));
+  const JS_LIT = new Set('true false null undefined NaN Infinity'.split(' '));
+  const JS_GLOBAL = new Set('pm bru req res console expect test tests postman CryptoJS JSON Math Date Object Array String Number Boolean Promise crypto require responseBody responseCode responseHeaders responseTime environment globals atob btoa'.split(' '));
+  const HL_RE = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?|`(?:[^`\\]|\\[\s\S])*`?)|(\{\{[^{}\n]+\}\})|(\b0x[0-9a-fA-F]+\b|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|([A-Za-z_$][\w$]*)|(\s+)|([\s\S])/g;
+  function highlightCode(src, lang) {
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const span = (c, s) => `<span class="hl-${c}">${s}</span>`;
+    const withVars = (s) => esc(s).replace(/\{\{[^{}\n]+\}\}/g, (m) => span('var', m));
+    let out = '';
+    let prev = '';
+    HL_RE.lastIndex = 0;
+    let m;
+    while ((m = HL_RE.exec(src))) {
+      const [tok, com, str, tvar, num, id, ws] = m;
+      const end = HL_RE.lastIndex;
+      if (ws) { out += tok; continue; }
+      if (com) out += span('com', esc(tok));
+      else if (str) out += span(lang === 'json' && /^\s*:/.test(src.slice(end, end + 40)) ? 'key' : 'str', withVars(tok));
+      else if (tvar) out += span('var', esc(tok));
+      else if (num) out += span('num', tok);
+      else if (id) {
+        if (JS_LIT.has(id)) out += span('lit', id);
+        else if (lang === 'json') out += esc(id);
+        else if (prev === '.') out += span(/^\s*\(/.test(src.slice(end, end + 20)) ? 'fn' : 'prop', id);
+        else if (JS_KW.has(id)) out += span('kw', id);
+        else if (JS_GLOBAL.has(id)) out += span('glob', id);
+        else if (/^\s*\(/.test(src.slice(end, end + 20))) out += span('fn', id);
+        else out += id;
+      } else out += esc(tok);
+      prev = tok;
+    }
+    return out;
+  }
   function codeArea(value, onInput, opts = {}) {
     const ta = h('textarea', {
-      class: 'code' + (opts.grow ? ' grow' : ''), spellcheck: 'false', placeholder: opts.placeholder || '', wrap: 'off', value: value || '',
+      class: 'code' + (opts.grow ? ' grow' : '') + (opts.lang ? ' hl' : ''), spellcheck: 'false', placeholder: opts.placeholder || '', wrap: 'off', value: value || '',
       style: opts.minHeight ? { minHeight: opts.minHeight } : null,
       oninput: (e) => onInput(e.target.value),
       onkeydown: (e) => {
         if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey) { e.preventDefault(); document.execCommand('insertText', false, '  '); }
       },
     });
-    return ta;
+    if (!opts.lang) return ta;
+    // Highlighted copy behind a transparent textarea: typing, undo, Tab and snippets keep working as before.
+    const pre = h('pre', { class: 'code-hl', 'aria-hidden': 'true', 'data-noi18n': '' });
+    const wrap = h('div', { class: 'code-wrap' + (opts.grow ? ' grow' : '') }, pre, ta);
+    const sync = () => { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; };
+    const paint = () => {
+      const v = ta.value;
+      const big = v.length > 200000;
+      wrap.classList.toggle('plain', big);
+      pre.innerHTML = big ? '' : highlightCode(v, opts.lang) + '\n';
+      sync();
+    };
+    ta.addEventListener('input', paint);
+    ta.addEventListener('scroll', sync);
+    Object.defineProperty(wrap, 'value', { get: () => ta.value, set: (v) => { ta.value = v; paint(); } });
+    wrap.focus = () => ta.focus();
+    wrap.textarea = ta;
+    paint();
+    return wrap;
   }
   function field(label, el, hint) { return h('label', { class: 'field' }, h('span', null, label), el, hint && h('small', null, hint)); }
   function textInput(obj, key, ph, type = 'text', after) {
@@ -1168,17 +1242,36 @@
       ['Field ada', 'test("punya field id", () => {\n  expect(res.body).to.have.property("id");\n});\n'],
       ['Waktu < 1 detik', 'test("response < 1000 ms", () => {\n  expect(res.responseTime).to.be.below(1000);\n});\n'],
       ['Header', 'test("content-type JSON", () => {\n  expect(res.getHeader("content-type")).to.include("application/json");\n});\n'],
+      ['pm: status 200', 'pm.test("status 200", () => {\n  pm.response.to.have.status(200);\n});\n'],
+      ['pm: field ada', 'pm.test("punya field id", () => {\n  pm.expect(pm.response.json()).to.have.property("id");\n});\n'],
     ],
     post: [
       ['Simpan token ke env', 'bru.setEnvVar("token", res.body.token);\n'],
       ['Simpan ke runtime var', 'bru.setVar("id", res.body.id);\n'],
       ['Log response', 'console.log(res.status, res.body);\n'],
+      ['pm: simpan token', 'pm.environment.set("token", pm.response.json().token);\n'],
+      ['pm: test status', 'pm.test("status 2xx", () => {\n  pm.response.to.be.success;\n});\n'],
     ],
     pre: [
       ['Set header', 'req.setHeader("X-Request-Id", crypto.randomUUID());\n'],
       ['Timestamp var', 'bru.setVar("now", new Date().toISOString());\n'],
+      ['pm: ambil token', '// ambil token sebelum request (gaya Postman)\nconst login = await pm.sendRequest({\n  url: pm.variables.replaceIn("{{baseUrl}}/auth/login"),\n  method: "POST",\n  header: { "Content-Type": "application/json" },\n  body: { mode: "raw", raw: JSON.stringify({ username: pm.environment.get("username"), password: pm.environment.get("password") }) },\n});\npm.environment.set("token", login.json().token);\n'],
+      ['pm: set header', 'pm.request.headers.upsert({ key: "X-Request-Id", value: crypto.randomUUID() });\n'],
+      ['HMAC signature', '// tanda tangan HMAC-SHA256\nconst ts = Date.now().toString();\nconst sig = CryptoJS.HmacSHA256(ts + pm.request.method + pm.request.url.getPath(), pm.environment.get("apiSecret")).toString(CryptoJS.enc.Hex);\npm.request.headers.upsert({ key: "X-Timestamp", value: ts });\npm.request.headers.upsert({ key: "X-Signature", value: sig });\n'],
     ],
   };
+  function scriptHelp() {
+    return h('details', { class: 'help script-help' },
+      h('summary', null, 'JavaScript gaya Postman (pm.*) dan Bruno (bru.*, req, res) didukung. Urutan: koleksi → folder → request.'),
+      h('div', { class: 'mono', 'data-noi18n': '' },
+        h('div', null, 'pm.environment / pm.variables / pm.collectionVariables / pm.globals: get, set, unset, has, replaceIn'),
+        h('div', null, 'pm.request: url (getPath, query.add/remove), method, headers.upsert/remove, body.update'),
+        h('div', null, 'pm.response: code, json(), text(), headers.get(), responseTime, to.have.status(200), to.be.success'),
+        h('div', null, 'pm.test(nama, fn), pm.expect(x).to.equal(y), pm.sendRequest(opsi, callback?) atau await pm.sendRequest(opsi)'),
+        h('div', null, 'pm.cookies.get(nama), pm.execution.skipRequest(), pm.execution.setNextRequest(nama), pm.info.eventName'),
+        h('div', null, 'postman.setEnvironmentVariable(k, v), tests["nama"] = kondisi, responseBody, responseCode.code'),
+        h('div', null, 'CryptoJS: SHA256, SHA1, MD5, HmacSHA256, HmacSHA1, HmacMD5, enc.Hex/Base64/Utf8 (juga require("crypto-js"))')));
+  }
   function snippetBar(list, getTa, apply) {
     return h('div', { class: 'snips' }, h('span', { class: 'muted' }, 'Snippet:'), list.map(([label, code]) => h('button', {
       class: 'btn sm', onclick: () => {
@@ -1212,7 +1305,7 @@
           if (m !== 'json' || !item.body.content.trim()) { warn.textContent = ''; return; }
           try { JSON.parse(item.body.content.replace(/\{\{[^{}]+\}\}/g, '0')); warn.textContent = ''; } catch (e) { warn.textContent = 'JSON tidak valid: ' + e.message; }
         };
-        const ta = codeArea(item.body.content, (v) => { item.body.content = v; save(); check(); }, { grow: true, placeholder: m === 'json' ? '{\n  "key": "{{variable}}"\n}' : '' });
+        const ta = codeArea(item.body.content, (v) => { item.body.content = v; save(); check(); }, { grow: true, lang: m === 'json' ? 'json' : null, placeholder: m === 'json' ? '{\n  "key": "{{variable}}"\n}' : '' });
         if (m === 'json') {
           tools.append(h('span', { class: 'spacer' }), h('button', {
             class: 'btn sm', onclick: () => {
@@ -1255,11 +1348,12 @@
       }
     } else if (tab === 'script') {
       let preTa, postTa;
-      preTa = codeArea(item.preScript, (v) => { item.preScript = v; save(); }, { placeholder: '// dijalankan sebelum request dikirim\n// req.setHeader("X-Time", Date.now());', minHeight: '140px' });
-      postTa = codeArea(item.postScript, (v) => { item.postScript = v; save(); }, { placeholder: '// dijalankan setelah response diterima\n// bru.setEnvVar("token", res.body.token);', minHeight: '140px' });
-      body.append(h('div', { class: 'section-title' }, 'Pre-request'), snippetBar(SNIPPETS.pre, () => preTa, (v) => { item.preScript = v; save(); }), preTa,
+      preTa = codeArea(item.preScript, (v) => { item.preScript = v; save(); }, { lang: 'js', placeholder: '// dijalankan sebelum request dikirim\n// req.setHeader("X-Time", Date.now());', minHeight: '140px' });
+      postTa = codeArea(item.postScript, (v) => { item.postScript = v; save(); }, { lang: 'js', placeholder: '// dijalankan setelah response diterima\n// bru.setEnvVar("token", res.body.token);', minHeight: '140px' });
+      body.append(scriptHelp(),
+        h('div', { class: 'section-title' }, 'Pre-request'), snippetBar(SNIPPETS.pre, () => preTa, (v) => { item.preScript = v; save(); }), preTa,
         h('div', { class: 'section-title' }, 'Post-response'), snippetBar(SNIPPETS.post, () => postTa, (v) => { item.postScript = v; save(); }), postTa,
-        h('p', { class: 'help' }, 'API tersedia: ', h('code', null, 'req'), ' ', h('code', null, 'res'), ' ', h('code', null, 'bru'), ' ', h('code', null, 'test()'), ' ', h('code', null, 'expect()'), ' ', h('code', null, 'console'), ' dan ', h('code', null, 'pm.*'), ' (kompatibel Postman dasar). Script berjalan terisolasi tanpa akses jaringan.'));
+        h('p', { class: 'help' }, 'API tersedia: ', h('code', null, 'req'), ' ', h('code', null, 'res'), ' ', h('code', null, 'bru'), ' ', h('code', null, 'test()'), ' ', h('code', null, 'expect()'), ' ', h('code', null, 'console'), ' dan ', h('code', null, 'pm.*'), ' (kompatibel Postman). Script berjalan terisolasi; request tambahan hanya lewat pm.sendRequest.'));
     } else if (tab === 'assert') {
       body.append(kvTable(item.asserts, { keyLabel: 'Ekspresi', valLabel: 'Operator & nilai', keyPh: 'res.status', valPh: 'eq 200', onChange: updateBadges }),
         h('p', { class: 'help' }, 'Contoh: ', h('code', null, 'res.status'), ' → ', h('code', null, 'eq 200'), ';  ', h('code', null, 'res.body.data'), ' → ', h('code', null, 'isArray'), ';  ', h('code', null, 'res.body.items.length'), ' → ', h('code', null, 'gt 0'), ';  ', h('code', null, 'res.headers.content-type'), ' → ', h('code', null, 'contains json'), ';  ', h('code', null, 'res.responseTime'), ' → ', h('code', null, 'lt 1000')),
@@ -1267,7 +1361,7 @@
     } else if (tab === 'tests') {
       body.classList.add('fill');
       let ta;
-      ta = codeArea(item.tests, (v) => { item.tests = v; save(); updateBadges(); }, { grow: true, placeholder: 'test("status 200", () => {\n  expect(res.status).to.equal(200);\n});' });
+      ta = codeArea(item.tests, (v) => { item.tests = v; save(); updateBadges(); }, { grow: true, lang: 'js', placeholder: 'test("status 200", () => {\n  expect(res.status).to.equal(200);\n});' });
       body.append(snippetBar(SNIPPETS.tests, () => ta, (v) => { item.tests = v; save(); updateBadges(); }), ta);
     } else if (tab === 'schema') {
       body.classList.add('fill');
@@ -1284,7 +1378,7 @@
           save();
           updateBadges();
         } catch (e) { warn.textContent = 'Belum disimpan, JSON tidak valid: ' + e.message; }
-      }, { grow: true, placeholder: '{\n  "200": {\n    "type": "object",\n    "required": ["id", "name"],\n    "properties": {\n      "id": { "type": "integer" },\n      "name": { "type": "string" }\n    }\n  }\n}' });
+      }, { grow: true, lang: 'json', placeholder: '{\n  "200": {\n    "type": "object",\n    "required": ["id", "name"],\n    "properties": {\n      "id": { "type": "integer" },\n      "name": { "type": "string" }\n    }\n  }\n}' });
       const refs = col.openapi && col.openapi.components && Object.keys(col.openapi.components.schemas || {}).length + Object.keys(col.openapi.definitions || {}).length;
       body.append(
         h('label', { class: 'row', style: { marginBottom: '8px' } }, chk, 'Validasi response terhadap schema setiap kali request dikirim'),
@@ -1315,6 +1409,14 @@
       return;
     }
     renderResult(p, r, renderResPane);
+    const failedTests = (r.tests || []).filter((t) => !t.passed).length;
+    const status = r.response ? r.response.status : 0;
+    if (!r.skipped && (r.error || r.scriptError || status >= 400 || failedTests)) {
+      const what = r.error ? 'Request gagal' : r.scriptError ? 'Script error' : status >= 400 ? `Status ${status}` : `${failedTests} test gagal`;
+      const bar = h('div', { class: 'fix-bar' }, h('span', null, what), h('span', { class: 'spacer' }),
+        h('button', { class: 'btn sm primary', title: 'AI menganalisis error dan mengusulkan perubahan yang bisa langsung diterapkan', onclick: () => aiFix(cur.loc) }, '✦ Perbaiki dengan AI'));
+      p.insertBefore(bar, p.children[1] || null);
+    }
   }
   /** Renders a request result (status, body, headers, tests, timeline) into a container. */
   function renderResult(p, r, rerender) {
@@ -2048,6 +2150,8 @@
     '  Operator: eq, neq, gt, gte, lt, lte, in, notIn, contains, notContains, length, matches, notMatches, startsWith, endsWith, between, isEmpty, isNotEmpty, isNull, isUndefined, isDefined, isTruthy, isFalsy, isJson, isNumber, isString, isBoolean, isArray. Operator is* ditulis tanpa nilai (mis. "isArray").',
     '- Tests JavaScript: test("nama", () => { expect(res.status).to.equal(200); }); gaya Chai: to.equal, to.eql, to.be.a("string"), to.be.an("array"), to.have.property("id"), to.include, to.be.above, to.be.below, to.have.lengthOf, to.be.true.',
     '  Objek tersedia: res.status, res.body, res.getHeader(nama), res.responseTime, req, bru.setVar(k, v), bru.getVar(k), bru.setEnvVar(k, v), bru.getEnvVar(k).',
+    '- Saat memperbaiki request, ingat: GET tidak mengirim body; banyak server membalas 500 jika POST/PUT dikirim tanpa body padahal server mengharapkan JSON. pm.variables.set hanya menyimpan sementara (runtime), pm.environment.set menyimpan ke environment.',
+    '  Gaya Postman juga didukung: pm.test, pm.expect, pm.response.json(), pm.response.to.have.status(200), pm.environment.get/set, pm.variables.get/set, pm.request.headers.upsert, await pm.sendRequest({...}), CryptoJS. Ikuti gaya yang sudah dipakai di request ini.',
     '- Variabel ditulis {{nama}}. Path param ditulis /:nama di URL.',
     'Jangan mengarang field yang tidak ada di data. Nilai sensitif sudah disamarkan sebagai *** dan jangan ditebak.',
     'Batasan konteks (WAJIB): kamu HANYA menjawab hal yang berkaitan langsung dengan konteks yang diberikan di bawah, yaitu request/koleksi ini (method, URL, header, body, auth, variabel, dokumentasi, schema), response terakhirnya, assertion dan tests-nya, serta cara menguji, men-debug, atau memakai Ringan API untuk request/koleksi ini.',
@@ -2098,12 +2202,26 @@
     if (item.responseSchemas && Object.keys(item.responseSchemas).length) lines.push(`Schema response (OpenAPI):\n${cut(JSON.stringify(item.responseSchemas), 4000)}`);
     if (item.asserts.filter(on).length) lines.push(`Assertion yang sudah ada:\n${item.asserts.filter(on).map((a) => `${a.key}: ${a.value}`).join('\n')}`);
     if (item.tests.trim()) lines.push(`Tests yang sudah ada:\n${cut(item.tests, 3000)}`);
+    const maskCode = (c) => String(c).replace(/((?:password|passwd|secret|token|api[-_]?key)\w*["']?\s*[:=]\s*)(["'`])[^"'`\n]*\2/gi, '$1$2***$2');
+    if (item.preScript.trim()) lines.push(`Pre-request script request ini:\n${cut(maskCode(item.preScript), 4000)}`);
+    if (item.postScript.trim()) lines.push(`Post-response script request ini:\n${cut(maskCode(item.postScript), 4000)}`);
+    for (const f of loc.ancestors || []) {
+      if ((f.preScript || '').trim()) lines.push(`Pre-request script folder "${f.name}" (hanya dibaca):\n${cut(maskCode(f.preScript), 2000)}`);
+      if ((f.postScript || '').trim()) lines.push(`Post-response script folder "${f.name}" (hanya dibaca):\n${cut(maskCode(f.postScript), 2000)}`);
+    }
+    if ((col.preScript || '').trim()) lines.push(`Pre-request script koleksi (hanya dibaca):\n${cut(maskCode(col.preScript), 2000)}`);
+    if ((col.postScript || '').trim()) lines.push(`Post-response script koleksi (hanya dibaca):\n${cut(maskCode(col.postScript), 2000)}`);
     if (result && result.response) {
       const r = result.response;
       const hdr = (r.headerList || []).filter(([k]) => /^(content-type|location|www-authenticate|retry-after|x-request-id|allow)$/i.test(k)).map(([k, v]) => `${k}: ${v}`).join('\n');
       lines.push(`Response terakhir: ${r.status} ${r.statusText || ''}, ${Math.round(r.timeMs)} ms, ${r.size} byte${hdr ? `\n${hdr}` : ''}`);
       lines.push(`Body response:\n${r.bodyText == null ? '(biner)' : cut(maskText(r.bodyText), 12000)}`);
-    } else if (result && result.error) lines.push(`Request terakhir gagal sebelum ada response: ${result.error}`);
+    } else if (result && result.error) lines.push(`Request terakhir gagal sebelum ada response${result.phase ? ` (tahap ${result.phase})` : ''}: ${result.error}`);
+    if (result && result.request) lines.push(`Request yang benar-benar dikirim: ${result.request.method} ${String(result.request.url).replace(/([?&](?:[^=&]*(?:token|secret|sign|key|pass)[^=&]*)=)[^&]*/gi, '$1***')}`);
+    if (result && result.scriptError) lines.push(`Error script setelah response: ${result.scriptError}`);
+    if (result && (result.unresolved || []).length) lines.push(`Variabel tidak ditemukan saat request dikirim: ${result.unresolved.join(', ')}`);
+    const warnLogs = ((result && result.logs) || []).filter((l) => l.level === 'warn' || l.level === 'error').slice(-8);
+    if (warnLogs.length) lines.push(`Peringatan dari script:\n${warnLogs.map((l) => `${l.level}: ${cut(l.msg, 300)}`).join('\n')}`);
     if (result && (result.tests || []).length) lines.push(`Hasil test terakhir:\n${result.tests.map((t) => `${t.passed ? 'LULUS' : 'GAGAL'} ${t.name}${t.error ? ' — ' + t.error : ''}`).join('\n')}`);
     return lines.join('\n\n');
   }
@@ -2252,6 +2370,16 @@
       needsResult: true,
       prompt: 'Jelaskan response terakhir request ini: apakah sesuai harapan, arti status/error, kemungkinan penyebab, dan langkah perbaikan yang konkret (di sisi request maupun server). Gunakan poin-poin singkat.',
     },
+    fix: {
+      label: 'Perbaiki dengan AI',
+      needsResult: true,
+      prompt: [
+        'Perbaiki request ini. Lihat konteks: error, status response, test yang gagal, script, dan request yang benar-benar dikirim.',
+        'Cari penyebab paling mungkin, lalu usulkan perubahan yang bisa langsung diterapkan pada request ini (method, URL, header, body, auth, script pre-request/post-response, tests, assertion).',
+        'Aturan: hanya sertakan field yang memang perlu diubah. Untuk script dan tests tulis versi LENGKAP setelah diperbaiki, pertahankan gaya penulisan yang sudah ada (pm.* atau bru.*). Jangan pernah menulis nilai rahasia atau *** ; pakai {{variabel}}. Script folder/koleksi hanya dibaca, jangan diubah di sini. Jika masalahnya di sisi server atau di nilai environment, jelaskan di "catatan" dan kosongkan "perubahan".',
+        'Balas HANYA dengan satu blok ```json berisi {"penyebab":"<1-2 kalimat>","langkah":["<langkah singkat>"],"perubahan":{"method":"GET","url":"...","headers":[{"key":"...","value":"..."}],"removeHeaders":["..."],"body":{"mode":"none|json|text|xml|form","content":"...","form":[{"key":"...","value":"..."}]},"auth":{"type":"inherit|none|bearer|basic|apikey","token":"{{...}}"},"preScript":"...","postScript":"...","tests":"...","asserts":[{"key":"res.status","value":"eq 200"}]},"catatan":"<opsional>"}.',
+      ].join('\n'),
+    },
     data: {
       label: 'Buat data uji',
       prompt: 'Buat 5-8 variasi input untuk menguji endpoint ini: 1-2 valid, sisanya kasus negatif/edge (field wajib hilang, tipe salah, nilai batas, string kosong atau sangat panjang, karakter khusus). Untuk request tanpa body, variasikan query param. Untuk tiap variasi tebak status yang diharapkan. Balas HANYA dengan satu blok ```json berisi {"variants":[{"name":"...","expectStatus":201,"body":{...},"query":{"param":"nilai"}}]} (body dan query opsional).',
@@ -2262,10 +2390,129 @@
     },
   };
 
+  // ---- "Perbaiki dengan AI": proposed changes, line diff, apply / undo
+  const FIX_FIELDS = [['method', 'Method'], ['url', 'URL'], ['headers', 'Headers'], ['body', 'Body'], ['auth', 'Auth'], ['preScript', 'Pre-request script'], ['postScript', 'Post-response script'], ['tests', 'Tests'], ['asserts', 'Assertion']];
+  const hasMask = (v) => /\*\*\*/.test(typeof v === 'string' ? v : JSON.stringify(v ?? ''));
+  const fixView = (item, key) => {
+    switch (key) {
+      case 'headers': return item.headers.filter((x) => x.key).map((x) => `${x.enabled === false ? '# ' : ''}${x.key}: ${x.value}`).join('\n');
+      case 'body': return item.body.mode === 'none' ? '(tanpa body)' : item.body.mode === 'form' || item.body.mode === 'multipart' ? `[${item.body.mode}]\n` + item.body.form.map((f) => `${f.key}=${f.value}`).join('\n') : `[${item.body.mode}]\n${item.body.content}`;
+      case 'auth': return JSON.stringify(item.auth);
+      case 'asserts': return item.asserts.map((a) => `${a.key}: ${a.value}`).join('\n');
+      default: return String(item[key] ?? '');
+    }
+  };
+  /** Applies an AI fix to a copy of the request; returns { next, skipped } without touching the original. */
+  function buildFix(item, ch) {
+    const next = clone(item);
+    const skipped = [];
+    const take = (key, fn) => { if (ch[key] === undefined || ch[key] === null) return; if (hasMask(ch[key])) { skipped.push(key); return; } fn(ch[key]); };
+    take('method', (m) => { m = String(m).toUpperCase(); if (METHODS.includes(m)) next.method = m; });
+    take('url', (u) => { if (String(u).trim()) { next.url = String(u).trim(); syncParamsFromUrl(next); } });
+    if (Array.isArray(ch.removeHeaders)) next.headers = next.headers.filter((x) => !ch.removeHeaders.some((k) => String(k).toLowerCase() === String(x.key).toLowerCase()));
+    if (Array.isArray(ch.headers)) {
+      for (const x of ch.headers) {
+        if (!x || !x.key) continue;
+        if (hasMask(x.value)) { skipped.push(`header ${x.key}`); continue; }
+        const row = next.headers.find((y) => y.key.toLowerCase() === String(x.key).toLowerCase());
+        if (row) { row.value = String(x.value ?? ''); row.enabled = true; } else next.headers.push(kv(String(x.key), String(x.value ?? '')));
+      }
+    }
+    take('body', (b) => {
+      const mode = ['none', 'json', 'text', 'xml', 'form'].includes(b.mode) ? b.mode : null;
+      if (!mode) return;
+      const content = b.content === undefined ? '' : typeof b.content === 'string' ? b.content : JSON.stringify(b.content, null, 2);
+      next.body = { ...next.body, mode, content: mode === 'form' || mode === 'none' ? next.body.content : content, form: mode === 'form' && Array.isArray(b.form) ? b.form.filter((f) => f && f.key).map((f) => kv(String(f.key), String(f.value ?? ''))) : next.body.form };
+    });
+    take('auth', (a) => { if (a && AUTH_TYPES.some(([t]) => t === a.type)) next.auth = Object.assign({}, a); });
+    for (const k of ['preScript', 'postScript', 'tests']) take(k, (v) => { next[k] = String(v).replace(/\s*$/, '\n'); });
+    take('asserts', (list) => { if (Array.isArray(list)) next.asserts = list.filter((a) => a && a.key).map((a) => kv(String(a.key), String(a.value ?? ''))); });
+    return { next, skipped };
+  }
+  /** Small line diff (LCS) for the before/after preview. */
+  function lineDiff(a, b) {
+    const A = String(a).split('\n'), B = String(b).split('\n');
+    if (A.length * B.length > 250000) return [...A.map((l) => ['-', l]), ...B.map((l) => ['+', l])];
+    const L = Array.from({ length: A.length + 1 }, () => new Uint16Array(B.length + 1));
+    for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const out = [];
+    let i = 0, j = 0;
+    while (i < A.length && j < B.length) {
+      if (A[i] === B[j]) { out.push([' ', A[i]]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) out.push(['-', A[i++]]); else out.push(['+', B[j++]]);
+    }
+    while (i < A.length) out.push(['-', A[i++]]);
+    while (j < B.length) out.push(['+', B[j++]]);
+    return out;
+  }
+  function diffBlock(before, after) {
+    const rows = lineDiff(before, after);
+    // Long unchanged stretches are folded so the change stays visible.
+    const keep = rows.map((r, i) => r[0] !== ' ' || rows.slice(Math.max(0, i - 2), i + 3).some((x) => x[0] !== ' '));
+    const out = [];
+    let gap = 0;
+    rows.forEach((r, i) => {
+      if (!keep[i]) { gap++; return; }
+      if (gap) { out.push(h('div', { class: 'dl gap' }, `… ${gap} baris sama`)); gap = 0; }
+      out.push(h('div', { class: 'dl ' + (r[0] === '+' ? 'add' : r[0] === '-' ? 'del' : '') }, (r[0] === ' ' ? '  ' : r[0] + ' ') + r[1]));
+    });
+    if (gap) out.push(h('div', { class: 'dl gap' }, `… ${gap} baris sama`));
+    return h('div', { class: 'fix-diff', 'data-noi18n': '' }, out);
+  }
+  function renderFix(loc, msg, data) {
+    const { item } = loc;
+    const box = h('div', { class: 'ai-fix' });
+    if (data.penyebab) box.append(h('div', { class: 'section-title' }, 'Penyebab'), md(String(data.penyebab)));
+    if (Array.isArray(data.langkah) && data.langkah.length) box.append(md(data.langkah.map((x) => `- ${x}`).join('\n')));
+    const base = msg.fixState && msg.fixState.before ? msg.fixState.before : item;
+    const { next, skipped } = buildFix(base, data.perubahan || {});
+    const changed = FIX_FIELDS.filter(([k]) => fixView(base, k) !== fixView(next, k));
+    if (changed.length) {
+      box.append(h('div', { class: 'section-title' }, `Usulan perubahan (${changed.length})`));
+      for (const [k, label] of changed) box.append(h('div', { class: 'fix-field' }, label), diffBlock(fixView(base, k), fixView(next, k)));
+    } else if (!data.catatan) box.append(h('p', { class: 'help' }, 'Tidak ada perubahan yang diusulkan untuk request ini.'));
+    if (skipped.length) box.append(h('div', { class: 'warnbox' }, `Tidak diterapkan karena berisi nilai tersamar (***): ${skipped.join(', ')}.`));
+    if (data.catatan) box.append(h('div', { class: 'section-title' }, 'Catatan'), md(String(data.catatan)));
+    if (!changed.length) return box;
+    const applyNow = () => {
+      msg.fixState = { before: clone(item), applied: true };
+      for (const [k] of FIX_FIELDS) item[k] = clone(next[k]);
+      item.params = clone(next.params);
+      item.pathParams = clone(next.pathParams);
+      save();
+      renderMain();
+    };
+    const undo = () => {
+      const b = msg.fixState.before;
+      for (const k of [...FIX_FIELDS.map(([x]) => x), 'params', 'pathParams']) item[k] = clone(b[k]);
+      msg.fixState = null;
+      save();
+      renderMain();
+      toast('Perubahan dari AI dibatalkan.');
+    };
+    const row = h('div', { class: 'row', style: { marginTop: '8px' } });
+    if (msg.fixState && msg.fixState.applied) {
+      row.append(h('span', { class: 'pill pass' }, 'Sudah diterapkan'), h('button', { class: 'btn sm', onclick: undo }, 'Urungkan'), h('button', { class: 'btn sm primary', onclick: () => send() }, 'Kirim ulang'));
+    } else {
+      row.append(
+        h('button', { class: 'btn sm primary', onclick: () => { applyNow(); toast('Perubahan diterapkan. Klik Send untuk mencoba.'); } }, 'Terapkan'),
+        h('button', { class: 'btn sm', onclick: () => { applyNow(); send(); } }, 'Terapkan & kirim ulang'));
+    }
+    box.append(row);
+    return box;
+  }
+  /** Opens the AI tab and asks for a fix for the current request. */
+  function aiFix(loc) {
+    ui.reqTab = 'ai';
+    persistUi();
+    renderMain();
+    aiAsk(loc, AI_ACTIONS.fix.prompt, { action: 'fix', label: AI_ACTIONS.fix.label });
+  }
+
   function renderAiAction(loc, msg) {
     const { item } = loc;
     const box = h('div');
     const data = extractJson(msg.content || '');
+    if (msg.action === 'fix' && data && (data.perubahan || data.penyebab || data.catatan)) return renderFix(loc, msg, data);
     if (msg.action === 'tests' && data && (Array.isArray(data.asserts) || data.tests)) {
       const asserts = (data.asserts || []).filter((a) => a && a.key);
       if (data.catatan) box.append(md(data.catatan));
@@ -2801,7 +3048,7 @@
     const col = loc.col;
     const tabs = isCol
       ? [['overview', 'Overview'], ['headers', 'Headers', it.headers.filter(on).length || ''], ['auth', 'Auth', it.auth.type !== 'none' ? '•' : ''], ['vars', 'Variabel', it.vars.filter(on).length || ''], ['environments', 'Environment', it.environments.length || ''], ['scenarios', 'Skenario', (it.scenarios || []).length || ''], ['scripts', 'Script & Tests', it.preScript.trim() || it.postScript.trim() || it.tests.trim() ? '•' : '']]
-      : [['overview', 'Overview'], ['headers', 'Headers', it.headers.filter(on).length || ''], ['auth', 'Auth', it.auth.type !== 'inherit' ? '•' : '']];
+      : [['overview', 'Overview'], ['headers', 'Headers', it.headers.filter(on).length || ''], ['auth', 'Auth', it.auth.type !== 'inherit' ? '•' : ''], ['scripts', 'Script & Tests', it.preScript.trim() || it.postScript.trim() || it.tests.trim() ? '•' : '']];
     if (!tabs.some(([id]) => id === ui.colTab)) ui.colTab = 'overview';
     const body = h('div', { class: 'tab-body' });
     const nameIn = h('input', { class: 'req-name', value: it.name, spellcheck: 'false', oninput: (e) => { it.name = e.target.value; save(); renderSidebar(); const t = document.querySelector('.rtab.active .tname'); if (t) t.textContent = it.name; } });
@@ -2844,9 +3091,14 @@
     } else if (tab === 'environments') {
       body.append(envEditor(it));
     } else if (tab === 'scripts') {
-      body.append(h('div', { class: 'section-title' }, 'Pre-request (sebelum setiap request)'), codeArea(it.preScript, (v) => { it.preScript = v; save(); }, { minHeight: '120px' }),
-        h('div', { class: 'section-title' }, 'Post-response (setelah setiap response)'), codeArea(it.postScript, (v) => { it.postScript = v; save(); }, { minHeight: '120px' }),
-        h('div', { class: 'section-title' }, 'Tests (untuk setiap request)'), codeArea(it.tests, (v) => { it.tests = v; save(); }, { minHeight: '120px' }));
+      const preTa = codeArea(it.preScript, (v) => { it.preScript = v; save(); }, { lang: 'js', minHeight: '120px' });
+      const postTa = codeArea(it.postScript, (v) => { it.postScript = v; save(); }, { lang: 'js', minHeight: '120px' });
+      const testTa = codeArea(it.tests, (v) => { it.tests = v; save(); }, { lang: 'js', minHeight: '120px' });
+      body.append(h('p', { class: 'help' }, isCol ? 'Script ini berjalan untuk setiap request di koleksi, sebelum script folder dan script request.' : 'Script ini berjalan untuk setiap request di folder ini, setelah script koleksi dan sebelum script request.'),
+        scriptHelp(),
+        h('div', { class: 'section-title' }, 'Pre-request (sebelum setiap request)'), snippetBar(SNIPPETS.pre, () => preTa, (v) => { it.preScript = v; save(); }), preTa,
+        h('div', { class: 'section-title' }, 'Post-response (setelah setiap response)'), snippetBar(SNIPPETS.post, () => postTa, (v) => { it.postScript = v; save(); }), postTa,
+        h('div', { class: 'section-title' }, 'Tests (untuk setiap request)'), snippetBar(SNIPPETS.tests, () => testTa, (v) => { it.tests = v; save(); }), testTa);
     }
     return view;
   }
@@ -2991,7 +3243,7 @@
   function countScripts(cols) {
     let n = 0;
     const chk = (x) => { if ((x.preScript || '').trim() || (x.postScript || '').trim() || (x.tests || '').trim()) n++; };
-    for (const c of cols) { chk(c); eachRequest(c.items, chk); }
+    for (const c of cols) { chk(c); eachFolder(c.items, chk); eachRequest(c.items, chk); }
     return n;
   }
   function addImported(cols, targetId, sourceUrl) {
@@ -3026,7 +3278,7 @@
     else renderSidebar();
     const nReq = cols.reduce((n, c) => n + countReq(c.items), 0);
     const nScripts = countScripts(cols);
-    toast(`Import berhasil: ${cols.length} koleksi, ${nReq} request.` + (nScripts ? `\n${nScripts} bagian berisi script; script dijalankan terisolasi tanpa akses jaringan.` : ''));
+    toast(`Import berhasil: ${cols.length} koleksi, ${nReq} request.` + (nScripts ? `\n${nScripts} bagian berisi script; script dijalankan terisolasi (request tambahan hanya lewat pm.sendRequest). Import hanya koleksi yang Anda percayai.` : ''));
   }
 
   function openImport(targetId) {

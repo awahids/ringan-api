@@ -7,6 +7,22 @@ Bagian **[Unreleased]** berisi perubahan yang sudah ada di kode tapi belum diril
 
 ## [Unreleased]
 
+### Ditambahkan
+- **Script gaya Postman** (pre-request & post-response JavaScript) jauh lebih lengkap:
+  - `pm.sendRequest` (dengan `await` atau callback), mis. ambil token sebelum request. Request dikirim lewat jalur yang sama dengan request biasa dan memakai pengaturan timeout/TLS yang sama.
+  - `pm.request.url` (query, path), `pm.request.body.update`, `pm.response.to.be.*` / `to.have.jsonBody`, `pm.cookies`, `pm.info.eventName`, `pm.execution`, dan `toObject()` di semua scope variabel.
+  - API lama Postman: `postman.setEnvironmentVariable`, `tests["..."] = ...`, `responseBody`, `responseCode`.
+  - `CryptoJS` (SHA256, SHA1, MD5, HMAC, Base64/Hex/Utf8) untuk tanda tangan request, juga lewat `require("crypto-js")`.
+  - Snippet siap pakai (ambil token, set header, HMAC, `pm.test`) dan ringkasan API di editor script.
+- **Perbaiki dengan AI**: saat request gagal (error, status 4xx/5xx, script error, atau test gagal) muncul tombol "✦ Perbaiki dengan AI". AI membaca error, response, script, dan request yang terkirim, lalu mengusulkan perubahan (method, URL, header, body, auth, script, tests, assertion) yang ditampilkan sebagai diff. Klik **Terapkan** atau **Terapkan & kirim ulang**, dan **Urungkan** untuk membatalkan. Nilai rahasia tetap disamarkan dan usulan yang berisi `***` tidak diterapkan.
+- `pm.response.json()` pada response yang bukan JSON kini menjelaskan status dan awal isi response.
+- **Warna sintaks** di editor script, tests, body JSON, dan schema: keyword, string, angka, komentar, fungsi, objek `pm`/`bru`, dan `{{variabel}}` diberi warna berbeda (tema terang & gelap).
+- **Script per folder**: pre-request, post-response, dan tests di tingkat folder (urutan koleksi → folder → request). Ikut tersimpan di `folder.bru`, dan ikut saat import/export Postman dan Bruno JSON.
+
+### Diperbaiki
+- Nama variabel yang tidak sengaja diberi spasi di awal/akhir (mis. `"APP_SECRET "`) kini tetap ditemukan oleh `{{APP_SECRET}}` dan `pm.environment.get("APP_SECRET")`.
+- Pesan error yang lebih jelas saat `pm.environment.get` tidak menemukan variabel: menyebut environment aktif, atau memberi tahu jika belum ada environment yang dipilih.
+
 ## [1.2.0] - 2026-11-26
 
 ### Ditambahkan

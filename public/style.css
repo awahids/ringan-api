@@ -18,6 +18,7 @@
   --shadow: 0 10px 30px rgba(15, 23, 42, .14), 0 2px 6px rgba(15, 23, 42, .08);
   --m-get: #15803d; --m-post: #b45309; --m-put: #1d4ed8; --m-patch: #7c3aed; --m-delete: #dc2626; --m-other: #475569;
   --j-key: #0f5d8c; --j-str: #15803d; --j-num: #b45309; --j-bool: #7c3aed; --j-null: #6b7280;
+  --hl-kw: #9333ea; --hl-fn: #1d4ed8; --hl-glob: #0f766e; --hl-prop: #0f5d8c; --hl-com: #6b7280; --hl-var: #c2410c;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -25,7 +26,7 @@
   --accent: #2dd4bf; --accent-2: #5eead4; --accent-soft: #134e4a; --danger: #f87171; --ok: #4ade80; --warn: #fbbf24;
   --input: #111318; --code-bg: #111318; --sel: #1f3b39; --shadow: 0 10px 30px rgba(0, 0, 0, .5);
   --m-get: #4ade80; --m-post: #fbbf24; --m-put: #60a5fa; --m-patch: #c084fc; --m-delete: #f87171; --m-other: #94a3b8;
-  --j-key: #7dd3fc; --j-str: #86efac; --j-num: #fcd34d; --j-bool: #d8b4fe; --j-null: #9ca3af;
+  --j-key: #7dd3fc; --j-str: #86efac; --j-num: #fcd34d; --j-bool: #d8b4fe; --j-null: #9ca3af; --hl-kw: #c4b5fd; --hl-fn: #93c5fd; --hl-glob: #5eead4; --hl-prop: #7dd3fc; --hl-com: #7c8594; --hl-var: #fdba74;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -34,7 +35,7 @@
     --accent: #2dd4bf; --accent-2: #5eead4; --accent-soft: #134e4a; --danger: #f87171; --ok: #4ade80; --warn: #fbbf24;
     --input: #111318; --code-bg: #111318; --sel: #1f3b39; --shadow: 0 10px 30px rgba(0, 0, 0, .5);
     --m-get: #4ade80; --m-post: #fbbf24; --m-put: #60a5fa; --m-patch: #c084fc; --m-delete: #f87171; --m-other: #94a3b8;
-    --j-key: #7dd3fc; --j-str: #86efac; --j-num: #fcd34d; --j-bool: #d8b4fe; --j-null: #9ca3af;
+    --j-key: #7dd3fc; --j-str: #86efac; --j-num: #fcd34d; --j-bool: #d8b4fe; --j-null: #9ca3af; --hl-kw: #c4b5fd; --hl-fn: #93c5fd; --hl-glob: #5eead4; --hl-prop: #7dd3fc; --hl-com: #7c8594; --hl-var: #fdba74;
     color-scheme: dark;
   }
 }
@@ -489,3 +490,42 @@ input.cell.var-miss { box-shadow: inset 0 -2px 0 var(--danger); }
 .tour-tip { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 12px 14px; transition: top .18s ease, left .18s ease; }
 .tour-tip p { margin: 6px 0 10px; color: var(--muted); }
 .tour-count { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+
+/* script editor: API cheat sheet */
+.script-help { margin: 0 0 10px; }
+.script-help summary { cursor: pointer; }
+.script-help .mono { margin-top: 6px; font-size: 12px; line-height: 1.6; opacity: .85; white-space: normal; }
+
+/* code editor syntax highlighting: coloured copy behind a transparent textarea */
+.code-wrap { position: relative; width: 100%; background: var(--code-bg); border-radius: 6px; }
+.code-wrap.grow { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.code-wrap .code-hl {
+  position: absolute; inset: 0; margin: 0; padding: 5px 8px; border: 1px solid transparent; border-radius: 6px;
+  overflow: hidden; pointer-events: none; white-space: pre; line-height: 1.5; tab-size: 2; color: var(--text); background: none;
+  font-family: "Cascadia Code", Consolas, "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px;
+}
+.code-wrap textarea.code.hl { display: block; position: relative; z-index: 1; background: transparent; color: transparent; caret-color: var(--text); }
+.code-wrap.grow textarea.code.hl { flex: 1; }
+.code-wrap textarea.code.hl::placeholder { color: var(--muted); }
+.code-wrap textarea.code.hl::selection { background: rgba(45, 212, 191, .28); color: transparent; }
+.code-wrap.plain textarea.code.hl { color: var(--text); }
+.code-wrap.plain .code-hl { display: none; }
+.hl-kw { color: var(--hl-kw); }
+.hl-fn { color: var(--hl-fn); }
+.hl-glob { color: var(--hl-glob); font-weight: 600; }
+.hl-prop { color: var(--hl-prop); }
+.hl-str { color: var(--j-str); }
+.hl-num { color: var(--j-num); }
+.hl-lit { color: var(--j-bool); }
+.hl-key { color: var(--j-key); }
+.hl-com { color: var(--hl-com); font-style: italic; }
+.hl-var { color: var(--hl-var); font-weight: 600; }
+
+/* AI fix: failure bar, proposal diff */
+.fix-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; margin: 6px 0; border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); background: color-mix(in srgb, var(--danger) 7%, transparent); color: var(--danger); border-radius: 6px; font-size: 12.5px; }
+.ai-fix .fix-field { font-size: 12px; font-weight: 600; color: var(--muted); margin: 8px 0 3px; }
+.fix-diff { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-size: 12px; line-height: 1.45; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 0; overflow-x: auto; max-height: 320px; overflow-y: auto; }
+.fix-diff .dl { white-space: pre; padding: 0 8px; }
+.fix-diff .dl.add { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.fix-diff .dl.del { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--danger) 50%, transparent); }
+.fix-diff .dl.gap { color: var(--muted); font-style: italic; }

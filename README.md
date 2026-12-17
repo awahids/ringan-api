@@ -87,7 +87,19 @@ Build belum ditandatangani: di macOS buka pertama kali lewat klik kanan → *Ope
 - **Testing**:
   - *Assert* tanpa kode: `res.status` → `eq 200`, `res.body.items.length` → `gt 0`, `res.headers.content-type` → `contains json`, dll.
   - *Tests* JavaScript: `test()` + `expect()` gaya Chai, plus `pm.test` / `pm.expect` / `pm.response` untuk koleksi Postman.
-  - *Script* pre-request & post-response (`req`, `res`, `bru`), mis. simpan token: `bru.setEnvVar("token", res.body.token)`.
+  - *Script* pre-request & post-response dalam JavaScript, di tingkat koleksi, folder, dan request (urutan: koleksi → folder → request). Bisa gaya Bruno (`req`, `res`, `bru`) atau gaya **Postman**:
+    - `pm.environment` / `pm.variables` / `pm.collectionVariables` / `pm.globals` (`get`, `set`, `unset`, `has`, `replaceIn`)
+    - `pm.request` (`url.query.add/remove`, `url.getPath()`, `headers.upsert/remove`, `body.update`) dan `pm.response` (`json()`, `text()`, `code`, `headers.get()`, `to.have.status(200)`, `to.be.success`, `to.have.jsonBody(...)`)
+    - `pm.test`, `pm.expect`, `pm.cookies`, `pm.info`, `pm.execution.skipRequest()` / `setNextRequest()`
+    - `pm.sendRequest(...)`, dengan `await` atau callback, mis. ambil token sebelum request:
+      ```js
+      const r = await pm.sendRequest({ url: pm.variables.replaceIn("{{baseUrl}}/login"), method: "POST",
+        header: { "Content-Type": "application/json" }, body: { mode: "raw", raw: JSON.stringify({ user: "a", pass: "b" }) } });
+      pm.environment.set("token", r.json().token);
+      ```
+    - gaya lama Postman: `postman.setEnvironmentVariable`, `tests["nama"] = kondisi`, `responseBody`, `responseCode.code`
+    - `CryptoJS` (SHA256, SHA1, MD5, HmacSHA256/SHA1/MD5, `enc.Hex/Base64/Utf8`, juga `require("crypto-js")`) untuk tanda tangan request.
+    - Belum didukung: library lain lewat `require` (lodash, moment, dll.), `pm.vault`, `pm.visualizer`, SHA512/AES.
 - **Tab request**: buka banyak request/koleksi sekaligus seperti tab browser. `Ctrl+W` tutup tab, `Ctrl+Tab` pindah tab, klik tengah untuk menutup, klik kanan untuk "Tutup tab lain".
 - **History**: setiap request yang dikirim tercatat (300 terakhir, di `data/history.json`) lengkap dengan request yang terkirim, response, dan hasil test. Buka dari sidebar **History**, lalu "Buka request asal" atau "Simpan sebagai request baru".
 - **Simpan ke folder `.bru` (Git)**: di Overview koleksi pilih **Simpan ke folder…**, atau **+ → Buka folder koleksi** untuk folder Bruno yang sudah ada. Setiap perubahan langsung ditulis sebagai file `.bru` (format Bruno, bisa dibuka di Bruno). Commit ke Git untuk berbagi dengan tim; hasil `git pull` terbaca saat aplikasi dibuka atau lewat **Muat ulang dari folder**. Nilai *secret* tidak pernah ditulis ke file.
@@ -160,7 +172,7 @@ Catatan: script koleksi di CLI berjalan di vm terpisah tanpa `require`/akses fil
 ## Keamanan
 
 - Server hanya listen di `127.0.0.1`, dan API-nya hanya menerima panggilan dari halaman aplikasi (token per sesi, cek Host/Origin). Website lain tidak bisa memakai proxy lokal ini.
-- Script dari koleksi yang di-import berjalan di Web Worker terisolasi: **tanpa akses jaringan**, tanpa akses DOM/penyimpanan, dengan batas waktu.
+- Script dari koleksi yang di-import berjalan di Web Worker terisolasi: tanpa akses DOM/penyimpanan, dengan batas waktu, dan tanpa akses jaringan langsung. Satu-satunya jalan keluar adalah `pm.sendRequest`, yang dikirim lewat jalur yang sama dengan request biasa. Karena itu, jalankan hanya koleksi yang Anda percayai.
 - Untuk repo GitHub privat atau kena rate limit, set env `GITHUB_TOKEN` sebelum menjalankan server.
 
 ## Belum didukung

@@ -14,6 +14,9 @@
   const kv = (key = '', value = '', enabled = true) => ({ key, value, enabled });
   const on = (x) => x.enabled !== false && x.key;
   const kvObj = (list) => Object.fromEntries((list || []).filter(on).map((x) => [x.key, x.value]));
+  // Variable names ignore surrounding spaces: "APP_SECRET " is the same variable as {{APP_SECRET}}.
+  const varObj = (list) => Object.fromEntries((list || []).filter(on).map((x) => [String(x.key ?? '').trim(), x.value]).filter(([k]) => k));
+  const sameKey = (a, b) => String(a ?? '').trim() === String(b ?? '').trim();
 
   function eachRequest(items, fn, anc = []) {
     for (const it of items) it.type === 'folder' ? eachRequest(it.items, fn, [...anc, it]) : fn(it, anc);
@@ -21,10 +24,10 @@
   const activeEnv = (col) => (col.environments || []).find((e) => e.id === col.activeEnvId) || null;
 
   function mergedVars(col, env, item, runtime) {
-    return Object.assign({}, kvObj(col.vars), env ? kvObj(env.vars) : {}, item ? kvObj(item.vars) : {}, runtime || {});
+    return Object.assign({}, varObj(col.vars), env ? varObj(env.vars) : {}, item ? varObj(item.vars) : {}, runtime || {});
   }
   function varState(col, env, item, runtime) {
-    return { env: env ? kvObj(env.vars) : null, envName: env ? env.name : null, collection: kvObj(col.vars), request: kvObj(item.vars), runtime: clone(runtime || {}) };
+    return { env: env ? varObj(env.vars) : null, envName: env ? env.name : null, collection: varObj(col.vars), request: varObj(item.vars), runtime: clone(runtime || {}) };
   }
   function resolveAuth(item, ancestors, col) {
     if (item.auth && item.auth.type !== 'inherit') return item.auth;
@@ -168,14 +171,14 @@
     let dirty = false;
     if (env) {
       for (const [k, v] of Object.entries(vars.envSet || {})) {
-        const row = env.vars.find((x) => x.key === k);
+        const row = env.vars.find((x) => sameKey(x.key, k));
         if (row) { row.value = str(v); row.enabled = true; } else env.vars.push(kv(k, str(v)));
         dirty = true;
       }
-      for (const k of vars.envUnset || []) { env.vars = env.vars.filter((x) => x.key !== k); dirty = true; }
+      for (const k of vars.envUnset || []) { env.vars = env.vars.filter((x) => !sameKey(x.key, k)); dirty = true; }
     }
     for (const [k, v] of Object.entries(vars.colSet || {})) {
-      const row = col.vars.find((x) => x.key === k);
+      const row = col.vars.find((x) => sameKey(x.key, k));
       if (row) row.value = str(v); else col.vars.push(kv(k, str(v)));
       dirty = true;
     }
@@ -201,10 +204,17 @@
     for (const x of mergedHeaders(item, ancestors, col)) headersObj[x.key] = x.value;
     let req = { method: item.method, url: item.url, headers: headersObj, body: scriptBody(item.body) };
     const apply = (vars) => { if (applyVarChanges(col, env, vars, runtime) && ctx.onDirty) ctx.onDirty(); };
+    const s = ctx.settings || {};
+    const transport = { timeoutMs: s.timeoutMs, insecure: s.verifyTls === false, followRedirects: s.followRedirects !== false };
+    // pm.sendRequest from a script goes through the same transport as the request itself.
+    const hooks = { send: (wireReq) => ctx.send(Object.assign({}, transport, wireReq), ctx.signal) };
+    // Order like Postman/Bruno: collection -> folders (outer to inner) -> request.
+    const chain = (key, colLabel, folderLabel, itemLabel) => [[colLabel, col[key]], ...ancestors.map((f) => [`Folder "${f.name}" ${folderLabel}`, f[key]]), [itemLabel, item[key]]]
+      .filter(([, c]) => c && c.trim());
 
-    const pre = [['Collection pre-request', col.preScript], ['Pre-request script', item.preScript]].filter(([, c]) => c && c.trim());
+    const pre = chain('preScript', 'Collection pre-request', 'pre-request', 'Pre-request script');
     if (pre.length) {
-      const r = await ctx.sandbox({ phase: 'pre', reqName: item.name, scripts: pre.map(([label, code]) => ({ label, code })), req, vars: varState(col, env, item, runtime[col.id]) });
+      const r = await ctx.sandbox({ phase: 'pre', reqName: item.name, scripts: pre.map(([label, code]) => ({ label, code })), req, vars: varState(col, env, item, runtime[col.id]) }, hooks);
       result.logs.push(...(r.logs || []));
       apply(r.vars);
       if (r.error) { result.error = r.error; result.phase = 'pre-request'; return result; }
@@ -216,16 +226,15 @@
     const wire = buildWire(item, col, ancestors, req, mergedVars(col, env, item, runtime[col.id]));
     result.request = wire;
     result.unresolved = wire.unresolved;
-    const s = ctx.settings || {};
-    const resp = await ctx.send({ method: wire.method, url: wire.url, headers: wire.headers, body: wire.body, timeoutMs: s.timeoutMs, insecure: s.verifyTls === false, followRedirects: s.followRedirects !== false }, ctx.signal);
+    const resp = await ctx.send(Object.assign({ method: wire.method, url: wire.url, headers: wire.headers, body: wire.body }, transport), ctx.signal);
     if (resp.error) { result.error = resp.error; result.phase = 'request'; return result; }
     result.response = resp;
 
     let parsed = resp.bodyText;
     if (resp.bodyText != null) { try { parsed = JSON.parse(resp.bodyText); result.isJson = true; } catch {} }
 
-    const post = [['Collection post-response', col.postScript], ['Post-response script', item.postScript]].filter(([, c]) => c && c.trim());
-    const tests = [['Collection tests', col.tests], ['Tests', item.tests]].filter(([, c]) => c && c.trim());
+    const post = chain('postScript', 'Collection post-response', 'post-response', 'Post-response script');
+    const tests = chain('tests', 'Collection tests', 'tests', 'Tests');
     const vars = mergedVars(col, env, item, runtime[col.id]);
     const asserts = (item.asserts || []).filter(on).map((a) => ({ key: a.key, value: interpolate(a.value, vars) }));
     const schema = schemaJob(item, col);
@@ -239,7 +248,7 @@
         req: { method: wire.method, url: wire.url, headers: Object.fromEntries(wire.headers), body: req.body },
         res: { status: resp.status, statusText: resp.statusText, headers: resp.headers, body: parsed, responseTime: resp.timeMs, size: resp.size, url: resp.url },
         vars: varState(col, env, item, runtime[col.id]),
-      });
+      }, hooks);
       result.logs.push(...(r.logs || []));
       result.tests = r.tests || [];
       apply(r.vars);

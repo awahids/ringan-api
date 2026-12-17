@@ -1,6 +1,7 @@
 // Runs collection scripts (pre-request, post-response, tests, assertions) in a dedicated Worker.
-// The server delivers this file with a CSP of connect-src 'none', so scripts have no network access,
-// no DOM, and no access to the app's storage or session token.
+// The server delivers this file with a CSP of connect-src 'none', so scripts have no direct network access,
+// no DOM, and no access to the app's storage or session token. pm.sendRequest asks the host (the app or
+// the CLI) to send the request through the same transport as normal requests, via postMessage.
 'use strict';
 class AssertionError extends Error { constructor(m) { super(m); this.name = 'AssertionError'; } }
 
@@ -210,8 +211,146 @@ function evalSchema(job, RS) {
   return entry;
 }
 
+// ---- minimal CryptoJS (the subset Postman scripts use most: hashes, HMAC, encoders)
+const CryptoJS = (() => {
+  const utf8 = (x) => new TextEncoder().encode(String(x));
+  const wa = (bytes) => ({
+    bytes, sigBytes: bytes.length,
+    toString(enc) { return (enc || Hex).stringify(this); },
+    concat(o) { const b = new Uint8Array(this.bytes.length + o.bytes.length); b.set(this.bytes); b.set(o.bytes, this.bytes.length); this.bytes = b; this.sigBytes = b.length; return this; },
+    clone() { return wa(this.bytes.slice()); },
+  });
+  const toBytes = (m) => (m && m.bytes instanceof Uint8Array ? m.bytes : utf8(m ?? ''));
+  const Hex = {
+    stringify: (w) => Array.from(w.bytes, (b) => b.toString(16).padStart(2, '0')).join(''),
+    parse: (x) => { x = String(x); const b = new Uint8Array(x.length >> 1); for (let i = 0; i < b.length; i++) b[i] = parseInt(x.substr(i * 2, 2), 16); return wa(b); },
+  };
+  const Latin1 = {
+    stringify: (w) => { let o = ''; for (const b of w.bytes) o += String.fromCharCode(b); return o; },
+    parse: (x) => { x = String(x); const b = new Uint8Array(x.length); for (let i = 0; i < x.length; i++) b[i] = x.charCodeAt(i) & 255; return wa(b); },
+  };
+  const Base64 = { stringify: (w) => btoa(Latin1.stringify(w)), parse: (x) => Latin1.parse(atob(String(x))) };
+  const Utf8 = { stringify: (w) => new TextDecoder().decode(w.bytes), parse: (x) => wa(utf8(x)) };
+  const rotl = (x, n) => (x << n) | (x >>> (32 - n));
+  const pad = (bytes, little) => {
+    const len = bytes.length;
+    const total = ((len + 9 + 63) >> 6) << 6;
+    const p = new Uint8Array(total);
+    p.set(bytes);
+    p[len] = 0x80;
+    const dv = new DataView(p.buffer);
+    const bits = len * 8;
+    const hi = Math.floor(bits / 4294967296), lo = bits >>> 0;
+    if (little) { dv.setUint32(total - 8, lo, true); dv.setUint32(total - 4, hi, true); } else { dv.setUint32(total - 8, hi); dv.setUint32(total - 4, lo); }
+    return dv;
+  };
+  const words = (arr, little) => { const out = new Uint8Array(arr.length * 4); const dv = new DataView(out.buffer); arr.forEach((v, i) => dv.setUint32(i * 4, v >>> 0, little)); return out; };
+  const primes = [];
+  for (let n = 2; primes.length < 64; n++) if (primes.every((q) => n % q)) primes.push(n);
+  const frac = (x) => ((x - Math.floor(x)) * 4294967296) >>> 0;
+  const K256 = primes.map((q) => frac(Math.cbrt(q)));
+  const H256 = primes.slice(0, 8).map((q) => frac(Math.sqrt(q)));
+  function sha256(bytes) {
+    const dv = pad(bytes, false);
+    const H = H256.slice();
+    const w = new Int32Array(64);
+    for (let o = 0; o < dv.byteLength; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getInt32(o + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const a = w[i - 15], b = w[i - 2];
+        const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+        const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const t1 = (h + S1 + ((e & f) ^ (~e & g)) + K256[i] + w[i]) | 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+    }
+    return words(H, false);
+  }
+  function sha1(bytes) {
+    const dv = pad(bytes, false);
+    const H = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+    const w = new Int32Array(80);
+    for (let o = 0; o < dv.byteLength; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getInt32(o + i * 4);
+      for (let i = 16; i < 80; i++) w[i] = rotl(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+      let [a, b, c, d, e] = H;
+      for (let i = 0; i < 80; i++) {
+        const f = i < 20 ? (b & c) | (~b & d) : i < 40 ? b ^ c ^ d : i < 60 ? (b & c) | (b & d) | (c & d) : b ^ c ^ d;
+        const k = i < 20 ? 0x5a827999 : i < 40 ? 0x6ed9eba1 : i < 60 ? 0x8f1bbcdc : 0xca62c1d6;
+        const t = (rotl(a, 5) + f + e + k + w[i]) | 0;
+        e = d; d = c; c = rotl(b, 30); b = a; a = t;
+      }
+      [a, b, c, d, e].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+    }
+    return words(H, false);
+  }
+  const MS = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+  const MK = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0);
+  function md5(bytes) {
+    const dv = pad(bytes, true);
+    const H = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476];
+    const M = new Int32Array(16);
+    for (let o = 0; o < dv.byteLength; o += 64) {
+      for (let i = 0; i < 16; i++) M[i] = dv.getInt32(o + i * 4, true);
+      let [A, B, C, D] = H;
+      for (let i = 0; i < 64; i++) {
+        let F, g;
+        if (i < 16) { F = (B & C) | (~B & D); g = i; } else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; } else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; } else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+        F = (F + A + MK[i] + M[g]) | 0;
+        A = D; D = C; C = B;
+        B = (B + rotl(F, MS[(i >> 4) * 4 + (i % 4)])) | 0;
+      }
+      [A, B, C, D].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+    }
+    return words(H, true);
+  }
+  const hmac = (hash, msg, key) => {
+    let k = toBytes(key);
+    if (k.length > 64) k = hash(k);
+    const kb = new Uint8Array(64);
+    kb.set(k);
+    const m = toBytes(msg);
+    const inner = new Uint8Array(64 + m.length);
+    const outer = new Uint8Array(64 + 32 + 32);
+    for (let i = 0; i < 64; i++) { inner[i] = kb[i] ^ 0x36; outer[i] = kb[i] ^ 0x5c; }
+    inner.set(m, 64);
+    const ih = hash(inner);
+    const o = new Uint8Array(64 + ih.length);
+    o.set(outer.subarray(0, 64));
+    o.set(ih, 64);
+    return wa(hash(o));
+  };
+  return {
+    SHA256: (m) => wa(sha256(toBytes(m))), SHA1: (m) => wa(sha1(toBytes(m))), MD5: (m) => wa(md5(toBytes(m))),
+    HmacSHA256: (m, k) => hmac(sha256, m, k), HmacSHA1: (m, k) => hmac(sha1, m, k), HmacMD5: (m, k) => hmac(md5, m, k),
+    enc: { Hex, Base64, Utf8, Latin1 },
+    lib: { WordArray: { create: (arr) => wa(arr instanceof Uint8Array ? arr : new Uint8Array(arr || [])) } },
+  };
+})();
+
+// ---- pm.sendRequest bridge: the host sends the request and posts the response back
+const hostWait = new Map();
+let hostSeq = 0;
+function hostSend(jobId, req) {
+  const sid = ++hostSeq;
+  return new Promise((resolve) => { hostWait.set(sid, resolve); self.postMessage({ id: jobId, t: 'send', sid, req }); });
+}
+
 self.onmessage = async (e) => {
   const job = e.data;
+  if (job && job.t === 'sendResult') {
+    const done = hostWait.get(job.sid);
+    if (done) { hostWait.delete(job.sid); done(job.res || { error: 'Tidak ada response dari host.' }); }
+    return;
+  }
   const out = { id: job.id, logs: [], tests: [], error: null };
   const V = job.vars || { env: null, collection: {}, request: {}, runtime: {} };
   V.runtime = V.runtime || {};
@@ -222,8 +361,20 @@ self.onmessage = async (e) => {
   const allVars = () => Object.assign({}, V.collection, V.env || {}, V.request, V.runtime);
   const interp = (s) => String(s ?? '').replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (m, n) => { const a = allVars(); return n in a ? (typeof a[n] === 'object' ? JSON.stringify(a[n]) : String(a[n])) : m; });
 
+  // Hints shown with a script error when a variable lookup came back empty-handed.
+  const hints = [];
+  const hint = (msg) => { if (!hints.includes(msg)) { hints.push(msg); con.warn(msg); } };
+  const getEnv = (k) => {
+    if (!V.env) { hint(`Tidak ada environment aktif, jadi pm.environment.get("${k}") kosong. Pilih environment di kanan atas.`); return undefined; }
+    if (!(k in V.env)) {
+      const elsewhere = k in (V.collection || {}) ? ' Variabel itu ada di variabel koleksi: pakai pm.variables.get atau pm.collectionVariables.get.' : '';
+      hint(`Variabel "${k}" tidak ada di environment "${V.envName || ''}".${elsewhere}`);
+    }
+    return V.env[k];
+  };
+
   const bru = {
-    getEnvVar: (k) => (V.env ? V.env[k] : undefined),
+    getEnvVar: getEnv,
     setEnvVar: (k, v) => {
       if (!V.env) { V.runtime[k] = v; con.warn(`bru.setEnvVar("${k}"): tidak ada environment aktif, disimpan sebagai runtime var.`); return; }
       V.env[k] = v; envSet[k] = v;
@@ -291,46 +442,241 @@ self.onmessage = async (e) => {
     return p;
   };
 
-  const pmResponse = RS && {
-    code: RS.status, status: RS.statusText, responseTime: RS.responseTime,
-    headers: { get: (n) => res.getHeader(n), has: (n) => res.getHeader(n) !== undefined },
-    json: () => (typeof RS.body === 'string' ? JSON.parse(RS.body) : RS.body),
-    text: () => (typeof RS.body === 'string' ? RS.body : JSON.stringify(RS.body)),
-    to: {
-      have: {
-        status: (n) => expect(RS.status, 'status').to.equal(n),
-        header: (n) => expect(res.getHeader(n) !== undefined, `header "${n}" ada`).to.be.true,
+  const findHeader = (obj, n) => { const k = findH(obj || {}, n); return k ? obj[k] : undefined; };
+  /** Postman-style response object (pm.response and pm.sendRequest results). */
+  const pmResp = (src) => {
+    const text = () => (src.bodyText != null ? src.bodyText : typeof src.body === 'string' ? src.body : src.body === undefined ? '' : JSON.stringify(src.body));
+    const json = () => {
+      if (src.body !== undefined && typeof src.body !== 'string') return src.body;
+      const t = text();
+      try { return JSON.parse(t); } catch {
+        const peek = t.trim().split('\n')[0].slice(0, 80);
+        throw new Error(`response bukan JSON (status ${src.status}${src.statusText ? ' ' + src.statusText : ''}): ${peek ? JSON.stringify(peek) : '(body kosong)'}. Cek status dulu, mis. if (pm.response.code === 200) { ... }`);
+      }
+    };
+    const getH = (n) => findHeader(src.headers, n);
+    const range = (lo, hi, what) => { expect(src.status >= lo && src.status <= hi, `status ${src.status} adalah ${what}`).to.be.true; return true; };
+    const isStatus = (n, what) => { expect(src.status, `status (${what})`).to.equal(n); return true; };
+    const headers = {
+      get: getH, has: (n) => getH(n) !== undefined,
+      toObject: () => Object.assign({}, src.headers),
+      all: () => Object.entries(src.headers || {}).map(([key, value]) => ({ key, value })),
+      each: (fn) => Object.entries(src.headers || {}).forEach(([key, value]) => fn({ key, value })),
+    };
+    return {
+      code: src.status, status: src.statusText, responseTime: src.responseTime, responseSize: src.size,
+      reason: () => src.statusText, headers, json, text,
+      get body() { return text(); },
+      to: {
+        have: {
+          status: (n) => (typeof n === 'number' ? expect(src.status, 'status').to.equal(n) : expect(src.statusText, 'status').to.equal(n)),
+          header: (n, v) => { expect(getH(n) !== undefined, `header "${n}" ada`).to.be.true; if (v !== undefined) expect(getH(n), `header "${n}"`).to.equal(v); return true; },
+          body: (v) => (v === undefined ? expect(text().length > 0, 'body tidak kosong').to.be.true : v instanceof RegExp ? expect(text(), 'body').to.match(v) : expect(text(), 'body').to.equal(String(v))),
+          jsonBody: (path, v) => {
+            let j;
+            try { j = json(); } catch { throw new AssertionError('body bukan JSON'); }
+            if (path === undefined) return true;
+            if (typeof path === 'object') return expect(j, 'body').to.deep.include(path);
+            const got = getPath(j, path);
+            if (v === undefined) return expect(got !== undefined, `body punya "${path}"`).to.be.true;
+            return expect(got, path).to.eql(v);
+          },
+          responseTime: { below: (ms) => expect(src.responseTime, 'responseTime').to.be.below(ms), above: (ms) => expect(src.responseTime, 'responseTime').to.be.above(ms) },
+        },
+        be: {
+          get ok() { return range(200, 299, '2xx'); },
+          get success() { return range(200, 299, '2xx'); },
+          get info() { return range(100, 199, '1xx'); },
+          get redirection() { return range(300, 399, '3xx'); },
+          get error() { return range(400, 599, '4xx/5xx'); },
+          get clientError() { return range(400, 499, '4xx'); },
+          get serverError() { return range(500, 599, '5xx'); },
+          get badRequest() { return isStatus(400, 'badRequest'); },
+          get unauthorized() { return isStatus(401, 'unauthorized'); },
+          get forbidden() { return isStatus(403, 'forbidden'); },
+          get notFound() { return isStatus(404, 'notFound'); },
+          get rateLimited() { return isStatus(429, 'rateLimited'); },
+          get accepted() { return isStatus(202, 'accepted'); },
+          get json() { try { json(); } catch { throw new AssertionError('body bukan JSON'); } return true; },
+        },
       },
-      be: {
-        get ok() { expect(RS.status >= 200 && RS.status < 300, `status ${RS.status} adalah 2xx`).to.be.true; return true; },
-        get success() { expect(RS.status >= 200 && RS.status < 300, `status ${RS.status} adalah 2xx`).to.be.true; return true; },
-      },
+    };
+  };
+  const pmResponse = RS && pmResp(RS);
+
+  // pm.sendRequest: Postman request spec -> wire request for the host.
+  const toWire = (spec) => {
+    if (typeof spec === 'string') spec = { url: spec };
+    spec = spec || {};
+    let url = spec.url;
+    if (url && typeof url === 'object') url = url.raw || String(url);
+    url = interp(url || '').trim();
+    if (!url) throw new Error('pm.sendRequest: URL kosong.');
+    const headers = [];
+    const addH = (k, v) => { if (k) headers.push([interp(k).trim(), interp(v ?? '')]); };
+    const line = (x) => { const i = String(x).indexOf(':'); if (i > 0) addH(String(x).slice(0, i), String(x).slice(i + 1).trim()); };
+    const hd = spec.header !== undefined ? spec.header : spec.headers;
+    if (Array.isArray(hd)) hd.forEach((x) => { if (typeof x === 'string') line(x); else if (x && !x.disabled) addH(x.key, x.value); });
+    else if (typeof hd === 'string') hd.split(/\r?\n/).forEach(line);
+    else if (hd && typeof hd === 'object') Object.entries(hd).forEach(([k, v]) => addH(k, v));
+    const has = (n) => headers.some(([k]) => k.toLowerCase() === n);
+    const ct = (v) => { if (!has('content-type')) headers.push(['Content-Type', v]); };
+    const list = (x) => (Array.isArray(x) ? x : Object.entries(x || {}).map(([key, value]) => ({ key, value }))).filter((f) => f && !f.disabled && f.key);
+    const b = spec.body;
+    let body = { type: 'none' };
+    if (typeof b === 'string') body = { type: 'text', text: interp(b) };
+    else if (b && b.mode === 'raw') {
+      body = { type: 'text', text: interp(typeof b.raw === 'string' ? b.raw : JSON.stringify(b.raw ?? '')) };
+      const lang = b.options && b.options.raw && b.options.raw.language;
+      if (lang === 'json' || (!lang && typeof b.raw !== 'string')) ct('application/json');
+    } else if (b && b.mode === 'urlencoded') {
+      body = { type: 'text', text: list(b.urlencoded).map((f) => encodeURIComponent(interp(f.key)) + '=' + encodeURIComponent(interp(f.value ?? ''))).join('&') };
+      ct('application/x-www-form-urlencoded');
+    } else if (b && b.mode === 'formdata') {
+      body = { type: 'multipart', parts: list(b.formdata).map((f) => ({ name: interp(f.key), value: interp(f.value ?? '') })) };
+    } else if (b && b.mode === 'graphql') {
+      body = { type: 'text', text: JSON.stringify({ query: (b.graphql && b.graphql.query) || '', variables: (b.graphql && b.graphql.variables) || {} }) };
+      ct('application/json');
+    } else if (b && typeof b === 'object') {
+      body = { type: 'text', text: JSON.stringify(b) };
+      ct('application/json');
+    }
+    return { method: String(spec.method || 'GET').toUpperCase(), url, headers, body };
+  };
+  const cbErrors = [];
+  const sendRequest = (spec, cb) => {
+    let p;
+    try { p = hostSend(job.id, toWire(spec)); } catch (err) { p = Promise.resolve({ error: err.message }); }
+    const call = p.then((raw) => {
+      if (!raw || raw.error) throw new Error((raw && raw.error) || 'Request gagal.');
+      let parsed;
+      if (raw.bodyText != null) { try { parsed = JSON.parse(raw.bodyText); } catch {} }
+      return pmResp({ status: raw.status, statusText: raw.statusText, headers: raw.headers || {}, bodyText: raw.bodyText, body: parsed, responseTime: raw.timeMs, size: raw.size });
+    });
+    if (typeof cb === 'function') {
+      const done = call.then((r) => cb(null, r), (err) => cb(err, null)).catch((err) => { cbErrors.push(err); });
+      pending.push(done);
+      return done.then(() => undefined);
+    }
+    pending.push(call.catch(() => {}));
+    return call;
+  };
+
+  // pm.request.url: string-like object with query helpers (keeps {{vars}} untouched).
+  const splitQ = () => { const u = String(R.url || ''); const hi = u.indexOf('#'); const base = hi >= 0 ? u.slice(0, hi) : u; const hash = hi >= 0 ? u.slice(hi) : ''; const qi = base.indexOf('?'); return { path: qi >= 0 ? base.slice(0, qi) : base, q: qi >= 0 ? base.slice(qi + 1) : '', hash }; };
+  const qPairs = () => splitQ().q.split('&').filter(Boolean).map((x) => { const i = x.indexOf('='); return i >= 0 ? [x.slice(0, i), x.slice(i + 1)] : [x, null]; });
+  const qWrite = (pairs) => { const p = splitQ(); const q = pairs.map(([k, v]) => (v === null ? k : `${k}=${v}`)).join('&'); R.url = p.path + (q ? '?' + q : '') + p.hash; };
+  const urlObj = R && {
+    toString: () => R.url, valueOf: () => R.url, toJSON: () => R.url,
+    get raw() { return R.url; },
+    update: (u) => { R.url = String(u); },
+    getHost: () => { try { return new URL(interp(R.url)).host; } catch { return ''; } },
+    getPath: () => { try { return new URL(interp(R.url)).pathname; } catch { return splitQ().path; } },
+    getQueryString: () => splitQ().q,
+    query: {
+      get: (k) => { const x = qPairs().find(([n]) => n === k); return x ? x[1] : undefined; },
+      has: (k) => qPairs().some(([n]) => n === k),
+      add: (x) => { const [k, v] = typeof x === 'string' ? (x.includes('=') ? [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)] : [x, null]) : [x.key, x.value ?? null]; qWrite([...qPairs(), [k, v === null ? null : String(v)]]); },
+      upsert: (x) => { const rest = qPairs().filter(([n]) => n !== x.key); qWrite([...rest, [x.key, x.value == null ? null : String(x.value)]]); },
+      remove: (k) => qWrite(qPairs().filter(([n]) => n !== (typeof k === 'object' ? k.key : k))),
+      toObject: () => Object.fromEntries(qPairs()),
+      all: () => qPairs().map(([key, value]) => ({ key, value })),
+      each: (fn) => qPairs().forEach(([key, value]) => fn({ key, value })),
     },
+  };
+  const bodyObj = R && {
+    get mode() { return typeof R.body === 'string' ? 'raw' : R.body === undefined ? undefined : 'raw'; },
+    get raw() { return typeof R.body === 'string' ? R.body : R.body === undefined ? '' : JSON.stringify(R.body); },
+    update: (v) => { R.body = v && typeof v === 'object' && v.mode === 'raw' ? v.raw : v; },
+    toString() { return this.raw; },
+    toJSON() { return this.raw; },
+  };
+  const cookieJar = () => {
+    const raw = RS ? findHeader(RS.headers, 'set-cookie') : undefined;
+    const list = Array.isArray(raw) ? raw : raw ? String(raw).split(/,(?=\s*[^;=\s]+=)/) : [];
+    const o = {};
+    for (const c of list) { const pair = String(c).split(';')[0]; const i = pair.indexOf('='); if (i > 0) o[pair.slice(0, i).trim()] = pair.slice(i + 1).trim(); }
+    return o;
   };
   const pm = {
     test, expect,
-    environment: { get: bru.getEnvVar, set: bru.setEnvVar, unset: bru.deleteEnvVar, has: bru.hasEnvVar, replaceIn: interp },
-    variables: { get: (k) => allVars()[k], set: bru.setVar, unset: bru.deleteVar, has: (k) => k in allVars(), replaceIn: interp },
-    collectionVariables: { get: (k) => V.collection[k], set: (k, v) => { V.collection[k] = v; colSet[k] = v; }, unset: (k) => { delete V.collection[k]; }, has: (k) => k in V.collection },
-    globals: { get: bru.getVar, set: bru.setVar, unset: bru.deleteVar, has: bru.hasVar },
+    environment: {
+      get: bru.getEnvVar, set: bru.setEnvVar, unset: bru.deleteEnvVar, has: bru.hasEnvVar, replaceIn: interp,
+      get name() { return V.envName || null; },
+      toObject: () => Object.assign({}, V.env || {}),
+    },
+    variables: { get: (k) => allVars()[k], set: bru.setVar, unset: bru.deleteVar, has: (k) => k in allVars(), replaceIn: interp, toObject: allVars },
+    collectionVariables: {
+      get: (k) => V.collection[k], set: (k, v) => { V.collection[k] = v; colSet[k] = v; }, unset: (k) => { delete V.collection[k]; }, has: (k) => k in V.collection,
+      replaceIn: interp, toObject: () => Object.assign({}, V.collection),
+    },
+    globals: { get: bru.getVar, set: bru.setVar, unset: bru.deleteVar, has: bru.hasVar, replaceIn: interp, toObject: () => Object.assign({}, V.runtime) },
+    iterationData: { get: () => undefined, has: () => false, toObject: () => ({}), toJSON: () => ({}) },
     request: req && {
-      get url() { return R.url; }, get method() { return R.method; }, get body() { return R.body; },
-      headers: { add: (h) => req.setHeader(h.key, h.value), upsert: (h) => req.setHeader(h.key, h.value), remove: (k) => req.deleteHeader(k), get: (k) => req.getHeader(k) },
+      get url() { return urlObj; }, set url(v) { R.url = String(v); },
+      get method() { return R.method; }, set method(v) { R.method = String(v).toUpperCase(); },
+      get name() { return job.reqName; },
+      get body() { return bodyObj; }, set body(v) { bodyObj.update(v); },
+      headers: {
+        add: (x) => req.setHeader(x.key, x.value), upsert: (x) => req.setHeader(x.key, x.value),
+        remove: (k) => req.deleteHeader(typeof k === 'object' ? k.key : k),
+        get: (k) => req.getHeader(k), has: (k) => req.getHeader(k) !== undefined,
+        toObject: () => Object.assign({}, R.headers),
+        all: () => Object.entries(R.headers).map(([key, value]) => ({ key, value })),
+        each: (fn) => Object.entries(R.headers).forEach(([key, value]) => fn({ key, value })),
+      },
     },
     response: pmResponse,
-    info: { requestName: job.reqName },
+    cookies: { get: (n) => cookieJar()[n], has: (n) => n in cookieJar(), toObject: cookieJar },
+    info: { requestName: job.reqName, requestId: job.reqName, eventName: job.phase === 'pre' ? 'prerequest' : 'test', iteration: 0, iterationCount: 1 },
+    execution: { setNextRequest: bru.setNextRequest, skipRequest: () => { out.skip = true; }, location: [job.reqName] },
     setNextRequest: bru.setNextRequest,
-    sendRequest: () => { throw new Error('pm.sendRequest tidak didukung (script berjalan tanpa akses jaringan).'); },
+    sendRequest,
+    require: (m) => requireStub(m),
   };
-  const requireStub = (m) => { throw new Error(`require("${m}") tidak didukung di Ringan API.`); };
+
+  // Legacy Postman API (postman.*, tests["..."], responseBody, ...).
+  const legacyTests = {};
+  const flushLegacyTests = () => {
+    for (const [k, v] of Object.entries(legacyTests)) {
+      out.tests.push(v ? { name: k, passed: true, kind: 'test' } : { name: k, passed: false, kind: 'test', error: `tests["${k}"] bernilai ${show(v)}` });
+      delete legacyTests[k];
+    }
+  };
+  const postman = {
+    setEnvironmentVariable: (k, v) => bru.setEnvVar(k, v), getEnvironmentVariable: bru.getEnvVar, clearEnvironmentVariable: bru.deleteEnvVar,
+    setGlobalVariable: bru.setVar, getGlobalVariable: bru.getVar, clearGlobalVariable: bru.deleteVar,
+    setNextRequest: bru.setNextRequest,
+    getResponseHeader: (n) => (RS ? findHeader(RS.headers, n) : undefined),
+    getResponseCookie: (n) => { const c = cookieJar(); return n in c ? { name: n, value: c[n] } : undefined; },
+  };
+  const legacy = () => ({
+    responseBody: RS ? pmResponse.text() : undefined,
+    responseCode: RS ? { code: RS.status, name: RS.statusText, detail: RS.statusText } : undefined,
+    responseHeaders: RS ? Object.assign({}, RS.headers) : undefined,
+    responseTime: RS ? RS.responseTime : undefined,
+    environment: Object.assign({}, V.env || {}),
+    globals: Object.assign({}, V.runtime),
+    request: R ? { url: R.url, method: R.method, headers: Object.assign({}, R.headers), data: R.body, name: job.reqName } : undefined,
+  });
+  const requireStub = (m) => {
+    if (m === 'crypto-js') return CryptoJS;
+    throw new Error(`require("${m}") tidak didukung di Ringan API (yang tersedia: crypto-js).`);
+  };
 
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   const run = async (code, label) => {
     if (!code || !String(code).trim()) return;
     try {
-      await new AsyncFunction('bru', 'req', 'res', 'test', 'expect', 'pm', 'console', 'require', code)(bru, req, res, test, expect, pm, con, requireStub);
+      const L = legacy();
+      await new AsyncFunction('bru', 'req', 'res', 'test', 'expect', 'pm', 'console', 'require', 'CryptoJS', 'postman', 'tests',
+        'responseBody', 'responseCode', 'responseHeaders', 'responseTime', 'environment', 'globals', 'request', code)(
+        bru, req, res, test, expect, pm, con, requireStub, CryptoJS, postman, legacyTests,
+        L.responseBody, L.responseCode, L.responseHeaders, L.responseTime, L.environment, L.globals, L.request);
     } catch (err) {
       throw new Error(`${label}: ${(err && err.message) || err}`);
+    } finally {
+      flushLegacyTests();
     }
   };
 
@@ -396,10 +742,12 @@ self.onmessage = async (e) => {
     for (const a of job.asserts || []) out.tests.push(evalAssert(a));
     if (job.schema && RS) out.tests.push(evalSchema(job.schema, RS));
     for (const s of job.tests || []) await run(s.code, s.label);
-    await Promise.all(pending);
+    // pending grows while it drains (pm.test inside a pm.sendRequest callback), so walk it by index.
+    for (let i = 0; i < pending.length; i++) await pending[i];
+    if (cbErrors.length) out.error = `Callback pm.sendRequest: ${(cbErrors[0] && cbErrors[0].message) || cbErrors[0]}`;
   } catch (err) {
-    out.error = err.message;
-    await Promise.allSettled(pending);
+    out.error = err.message + (hints.length ? `\nPetunjuk: ${hints.join(' ')}` : '');
+    for (let i = 0; i < pending.length; i++) await Promise.allSettled([pending[i]]);
   }
   out.req = R;
   out.vars = { envSet, envUnset, colSet, runtime: V.runtime };

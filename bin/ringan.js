@@ -192,7 +192,7 @@ async function runCollection(col, opts, sandbox) {
   const list = scn ? [] : E.runList(col, folder);
   const ctx = {
     send: (payload) => sendHttp(payload, {}).catch((e) => ({ error: e.message })),
-    sandbox: (job) => sandbox.run(job),
+    sandbox: (job, hooks) => sandbox.run(job, hooks),
     settings: { timeoutMs: opts.timeout || 30000, verifyTls: !opts.insecure, followRedirects: !opts.noRedirect },
     runtime: {},
   };
