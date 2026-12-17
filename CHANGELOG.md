@@ -7,17 +7,31 @@ Bagian **[Unreleased]** berisi perubahan yang sudah ada di kode tapi belum diril
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-17
+
 ### Ditambahkan
+- **Tab Auth menampilkan auth yang diwarisi**: saat auth request = Inherit, token/kredensial dari koleksi atau folder tampil (read-only) di tab Auth request.
+- **Pratinjau nilai variabel di tab Auth**: `{{accessToken}}` dkk. tampil dengan nilainya saat ini (disamarkan, ada tombol Tampilkan) atau "belum ada" jika belum terisi.
+- **Auto-refresh token**: di pengaturan koleksi (tab Auth) pilih request login; jika request lain ditolak (default 401), login dijalankan otomatis lalu request diulang sekali. Berlaku di aplikasi, Runner, skenario, dan CLI. Template "Login → token" mengaktifkannya secara default.
+- **Pratinjau variabel di tab Auth diperbarui otomatis** setelah request Login, script, atau skenario berjalan, tanpa perlu membuka ulang tab.
+- **Tombol "▶ Jalankan skenario" di notifikasi** setelah membuat koleksi dari template yang punya skenario.
+- **Status token di atas request**: satu baris di bawah URL menunjukkan auth yang dipakai dan apakah token terisi, belum ada, atau kedaluwarsa (membaca `exp` pada JWT), lengkap dengan tombol untuk menjalankan request login. Klik untuk membuka tab Auth.
+- **Ringkasan hasil di atas response**: satu kalimat berwarna (hijau/kuning/merah) yang menjawab berhasil atau tidak dan kenapa, mis. "2 dari 5 test gagal" atau "Server membalas 401 — token ditolak…". Klik untuk membuka tab Tests.
+- **JSON berwarna** di editor body request (langsung saat mengetik, termasuk `{{variabel}}`), editor Schema, dan tampilan Raw response.
+- **Saran perbaikan di bawah ringkasan hasil**: setiap error atau respons 4xx/5xx diterjemahkan menjadi langkah konkret dengan tombol aksi, mis. koneksi ditolak → "Edit URL", token kosong atau 401 → "Jalankan login", TLS self-signed → "Buka Pengaturan", 405 menyebut method yang diizinkan, 429 menyebut waktu tunggu, 415/400 → buka tab Body.
 - **Script gaya Postman** (pre-request & post-response JavaScript) jauh lebih lengkap:
   - `pm.sendRequest` (dengan `await` atau callback), mis. ambil token sebelum request. Request dikirim lewat jalur yang sama dengan request biasa dan memakai pengaturan timeout/TLS yang sama.
   - `pm.request.url` (query, path), `pm.request.body.update`, `pm.response.to.be.*` / `to.have.jsonBody`, `pm.cookies`, `pm.info.eventName`, `pm.execution`, dan `toObject()` di semua scope variabel.
   - API lama Postman: `postman.setEnvironmentVariable`, `tests["..."] = ...`, `responseBody`, `responseCode`.
   - `CryptoJS` (SHA256, SHA1, MD5, HMAC, Base64/Hex/Utf8) untuk tanda tangan request, juga lewat `require("crypto-js")`.
   - Snippet siap pakai (ambil token, set header, HMAC, `pm.test`) dan ringkasan API di editor script.
-- **Perbaiki dengan AI**: saat request gagal (error, status 4xx/5xx, script error, atau test gagal) muncul tombol "✦ Perbaiki dengan AI". AI membaca error, response, script, dan request yang terkirim, lalu mengusulkan perubahan (method, URL, header, body, auth, script, tests, assertion) yang ditampilkan sebagai diff. Klik **Terapkan** atau **Terapkan & kirim ulang**, dan **Urungkan** untuk membatalkan. Nilai rahasia tetap disamarkan dan usulan yang berisi `***` tidak diterapkan.
+- **Perbaiki dengan AI**: saat request gagal (error, status 4xx/5xx, script error, atau test gagal) tombol "✦ Perbaiki dengan AI" muncul di bawah ringkasan hasil. AI membaca error, response, script, dan request yang terkirim, lalu mengusulkan perubahan (method, URL, header, body, auth, script, tests, assertion) yang ditampilkan sebagai diff. Klik **Terapkan** atau **Terapkan & kirim ulang**, dan **Urungkan** untuk membatalkan. Nilai rahasia tetap disamarkan dan usulan yang berisi `***` tidak diterapkan.
 - `pm.response.json()` pada response yang bukan JSON kini menjelaskan status dan awal isi response.
-- **Warna sintaks** di editor script, tests, body JSON, dan schema: keyword, string, angka, komentar, fungsi, objek `pm`/`bru`, dan `{{variabel}}` diberi warna berbeda (tema terang & gelap).
+- **Warna sintaks** juga di editor script dan tests (selain body JSON dan schema): keyword, string, angka, komentar, fungsi, objek `pm`/`bru`, dan `{{variabel}}` diberi warna berbeda (tema terang & gelap).
 - **Script per folder**: pre-request, post-response, dan tests di tingkat folder (urutan koleksi → folder → request). Ikut tersimpan di `folder.bru`, dan ikut saat import/export Postman dan Bruno JSON.
+
+### Diubah
+- **Tur pengantar tidak lagi menghalangi**: klik di area gelap menutupnya, tidak muncul otomatis jika sudah punya koleksi sendiri, dan tidak muncul lagi setelah koleksi pertama dibuat.
 
 ### Diperbaiki
 - Nama variabel yang tidak sengaja diberi spasi di awal/akhir (mis. `"APP_SECRET "`) kini tetap ditemukan oleh `{{APP_SECRET}}` dan `pm.environment.get("APP_SECRET")`.
@@ -85,7 +99,8 @@ Rilis pertama.
 - CLI runner (`ringan run`, `ringan export`) dengan laporan JUnit/HTML/JSON untuk CI.
 - Aplikasi desktop Electron untuk Windows dan macOS; API key AI dienkripsi dengan keychain OS.
 
-[Unreleased]: https://github.com/awahids/ringan-api/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/awahids/ringan-api/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/awahids/ringan-api/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/awahids/ringan-api/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/awahids/ringan-api/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/awahids/ringan-api/compare/v1.0.0...v1.1.0
