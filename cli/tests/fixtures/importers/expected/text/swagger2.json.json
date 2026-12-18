@@ -1,0 +1,437 @@
+{
+  "collections": [
+    {
+      "id": "0d9e7180-1072-4670-ac3f-f4bf2a486cd2",
+      "name": "Legacy",
+      "items": [
+        {
+          "id": "0e02252f-c5ad-49bb-8727-5d85e5ff0821",
+          "type": "request",
+          "name": "GET /users",
+          "method": "GET",
+          "url": "{{baseUrl}}/users",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "json",
+            "content": "{}",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "responseSchemas": {
+            "200": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/User"
+              }
+            }
+          },
+          "schemaCheck": true,
+          "specKey": "GET /users",
+          "specName": "GET /users",
+          "specDocs": "",
+          "specBodyHash": "4795b229e10c1500",
+          "specParamKeys": []
+        },
+        {
+          "id": "4f866fa8-3622-439a-b88c-fce7b9c097f4",
+          "type": "request",
+          "name": "Create user",
+          "method": "POST",
+          "url": "{{baseUrl}}/users",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "json",
+            "content": "{\n  \"id\": 0,\n  \"name\": \"string\"\n}",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "responseSchemas": {
+            "200": {
+              "$ref": "#/definitions/User"
+            }
+          },
+          "schemaCheck": true,
+          "specKey": "POST /users",
+          "specName": "Create user",
+          "specDocs": "",
+          "specBodyHash": "703aba9cdd28b547",
+          "specParamKeys": []
+        },
+        {
+          "id": "53f715e0-8b1f-477d-a60b-bfb5ed468234",
+          "type": "request",
+          "name": "POST /upload",
+          "method": "POST",
+          "url": "{{baseUrl}}/upload",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "multipart",
+            "content": "",
+            "form": [
+              {
+                "key": "file",
+                "value": "",
+                "enabled": true,
+                "type": "file"
+              },
+              {
+                "key": "desc",
+                "value": "d",
+                "enabled": false,
+                "type": "text"
+              }
+            ]
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "POST /upload",
+          "specName": "POST /upload",
+          "specDocs": "",
+          "specBodyHash": "9e448456f0c85a0f",
+          "specParamKeys": []
+        },
+        {
+          "id": "a492a4e5-0290-41af-9c16-855746c4495d",
+          "type": "request",
+          "name": "PUT /form",
+          "method": "PUT",
+          "url": "{{baseUrl}}/form",
+          "params": [],
+          "pathParams": [],
+          "headers": [
+            {
+              "key": "X-Req",
+              "value": "",
+              "enabled": false
+            }
+          ],
+          "body": {
+            "mode": "form",
+            "content": "",
+            "form": [
+              {
+                "key": "a",
+                "value": "",
+                "enabled": false,
+                "type": "text"
+              }
+            ]
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "PUT /form",
+          "specName": "PUT /form",
+          "specDocs": "",
+          "specBodyHash": "abfbac0f5e4bcc77",
+          "specParamKeys": []
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "basic",
+        "username": "{{username}}",
+        "password": "{{password}}"
+      },
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "http://legacy.example.com/api",
+          "enabled": true
+        },
+        {
+          "key": "username",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "password",
+          "value": "",
+          "enabled": true
+        }
+      ],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null,
+      "openapi": {
+        "components": {
+          "schemas": {}
+        },
+        "definitions": {
+          "User": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Legacy",
+      "version": "1",
+      "items": [
+        {
+          "uid": "bRmigrgMTyic115iux59D",
+          "name": "GET /users",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{baseUrl}}/users",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "37eVR0y5TJGCQK9hjN6Wy",
+          "name": "Create user",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "{{baseUrl}}/users",
+            "method": "POST",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"id\": 0,\n  \"name\": \"string\"\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "Gsey3wiUd1W8eGa3rq7Dc",
+          "name": "POST /upload",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "{{baseUrl}}/upload",
+            "method": "POST",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "multipartForm",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": [
+                {
+                  "uid": "h8zXVNrtrflcizxs2ldal",
+                  "type": "file",
+                  "name": "file",
+                  "value": [],
+                  "enabled": true
+                },
+                {
+                  "uid": "mqf1uHxP3UGzzFByS7kbs",
+                  "type": "text",
+                  "name": "desc",
+                  "value": "d",
+                  "enabled": false
+                }
+              ]
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "0YKGDj2OztL3eIjghiHs6",
+          "name": "PUT /form",
+          "type": "http-request",
+          "seq": 4,
+          "request": {
+            "url": "{{baseUrl}}/form",
+            "method": "PUT",
+            "headers": [
+              {
+                "uid": "lr2GSLM1SKExC3EUbDD2d",
+                "name": "X-Req",
+                "value": "",
+                "enabled": false
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "formUrlEncoded",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [
+                {
+                  "uid": "VAYqKspbPLNVhdp0a44A9",
+                  "name": "a",
+                  "value": "",
+                  "enabled": false
+                }
+              ],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "basic",
+            "basic": {
+              "username": "{{username}}",
+              "password": "{{password}}"
+            }
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "Q5F9oqtUorTQOIdNRtxlE",
+                "name": "baseUrl",
+                "value": "http://legacy.example.com/api",
+                "enabled": true
+              },
+              {
+                "uid": "Zpt8yDRbINsEF9DBmguzq",
+                "name": "username",
+                "value": "",
+                "enabled": true
+              },
+              {
+                "uid": "gOiLuNN2xq04WosuIwDv0",
+                "name": "password",
+                "value": "",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Legacy",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

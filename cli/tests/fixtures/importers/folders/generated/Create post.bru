@@ -1,0 +1,31 @@
+meta {
+  name: Create post
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/posts
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Halo",
+    "body": "Dibuat dari Ringan API",
+    "userId": 1
+  }
+}
+
+script:post-response {
+  // simpan id untuk request berikutnya
+  bru.setVar("newPostId", res.body.id);
+}
+
+tests {
+  test("created", () => {
+    expect(res.status).to.equal(201);
+    expect(res.body.title).to.equal("Halo");
+  });
+}

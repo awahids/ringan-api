@@ -1,0 +1,155 @@
+{
+  "collections": [
+    {
+      "id": "9dcf5b38-4303-44b2-9848-5954f1d7ecc5",
+      "name": "cURL Import",
+      "items": [
+        {
+          "id": "8ee6c592-4558-44e0-9746-d37b349d0dc4",
+          "type": "request",
+          "name": "PATCH /x",
+          "method": "PATCH",
+          "url": "https://example.com/x",
+          "params": [],
+          "pathParams": [],
+          "headers": [
+            {
+              "key": "X-Line",
+              "value": "a\nb",
+              "enabled": true
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            },
+            {
+              "key": "Accept",
+              "value": "text/xml",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "content": "{\"a\":1}&@extra",
+            "form": []
+          },
+          "auth": {
+            "type": "basic",
+            "username": "bob",
+            "password": ""
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "cURL Import",
+      "version": "1",
+      "items": [
+        {
+          "uid": "qtiUYKH94sTkunlwVgdCl",
+          "name": "PATCH /x",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "https://example.com/x",
+            "method": "PATCH",
+            "headers": [
+              {
+                "uid": "erKZhbojysgge63N6T4sK",
+                "name": "X-Line",
+                "value": "a\nb",
+                "enabled": true
+              },
+              {
+                "uid": "fxmcqNeDofgi2aZbrBKjg",
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              },
+              {
+                "uid": "e7mmD1fqPQGac9Gf5i8tr",
+                "name": "Accept",
+                "value": "text/xml",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\"a\":1}&@extra",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "basic",
+              "basic": {
+                "username": "bob",
+                "password": ""
+              }
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "cURL Import",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

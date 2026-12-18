@@ -1,0 +1,1 @@
+curl.exe $'https://example.com/x' -XPATCH -H$'X-Line: a\nb' --json '{"a":1}' --data=@extra --user=bob -HAccept:text/xml

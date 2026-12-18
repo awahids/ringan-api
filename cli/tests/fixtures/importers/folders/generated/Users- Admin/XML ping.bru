@@ -1,0 +1,17 @@
+meta {
+  name: XML ping
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/ping
+  body: xml
+  auth: none
+}
+
+body:xml {
+  <ping>
+    <a>1</a>
+  </ping>
+}

@@ -1,0 +1,54 @@
+{
+  "collections": [
+    {
+      "id": "af9512eb-8e2f-4976-b1a5-c57b0c0e3980",
+      "name": "Schema only",
+      "items": [],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Schema only",
+      "version": "1",
+      "items": [],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Schema only",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

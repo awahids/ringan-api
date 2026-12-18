@@ -1,0 +1,16 @@
+meta {
+  name: Delete post
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/posts/:id
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  ~res.body: isJson
+}

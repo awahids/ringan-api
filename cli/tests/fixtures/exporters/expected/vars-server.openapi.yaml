@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: Server vars
+  version: 1.0.0
+servers:
+  - url: '{api}'
+    description: isi variabel api
+    variables:
+      api:
+        default: http://localhost
+  - url: https://x.io
+paths:
+  /a:
+    get:
+      summary: A
+      operationId: a
+      responses:
+        '200':
+          description: OK
+  /b:
+    get:
+      summary: B
+      operationId: b
+      responses:
+        '200':
+          description: OK
+  /c:
+    get:
+      summary: C
+      operationId: c
+      responses:
+        '200':
+          description: OK
+  /:
+    post:
+      summary: D
+      operationId: d
+      responses:
+        '200':
+          description: OK

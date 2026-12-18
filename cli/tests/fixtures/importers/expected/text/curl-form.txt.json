@@ -1,0 +1,190 @@
+{
+  "collections": [
+    {
+      "id": "43c4dbb1-8d95-48a7-a929-8863dbd6ac87",
+      "name": "cURL Import",
+      "items": [
+        {
+          "id": "a572709c-b9ea-4ee8-8ea5-529f55cf7745",
+          "type": "request",
+          "name": "POST /login",
+          "method": "POST",
+          "url": "https://example.com/login",
+          "params": [],
+          "pathParams": [],
+          "headers": [
+            {
+              "key": "User-Agent",
+              "value": "Agent/1.0",
+              "enabled": true
+            },
+            {
+              "key": "Cookie",
+              "value": "sid=1",
+              "enabled": true
+            },
+            {
+              "key": "Referer",
+              "value": "https://ref.example",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "mode": "form",
+            "content": "",
+            "form": [
+              {
+                "key": "user",
+                "value": "budi s",
+                "enabled": true
+              },
+              {
+                "key": "pass",
+                "value": "a b",
+                "enabled": true
+              },
+              {
+                "key": "x",
+                "value": "%E0%A4%A",
+                "enabled": true
+              }
+            ]
+          },
+          "auth": {
+            "type": "basic",
+            "username": "admin",
+            "password": "pa:ss"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "cURL Import",
+      "version": "1",
+      "items": [
+        {
+          "uid": "Z98F6u9mKaModidPFrMhG",
+          "name": "POST /login",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "https://example.com/login",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "sw0amXYJdOpPcsKUzGD8g",
+                "name": "User-Agent",
+                "value": "Agent/1.0",
+                "enabled": true
+              },
+              {
+                "uid": "1hllYxUM0NsWkTpvrdEay",
+                "name": "Cookie",
+                "value": "sid=1",
+                "enabled": true
+              },
+              {
+                "uid": "GarMR9SvpvYHTsfczmhdQ",
+                "name": "Referer",
+                "value": "https://ref.example",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "formUrlEncoded",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [
+                {
+                  "uid": "naoEU2kyicH5eATOg5IhI",
+                  "name": "user",
+                  "value": "budi s",
+                  "enabled": true
+                },
+                {
+                  "uid": "t7XMEANvw2tpy167SIX0x",
+                  "name": "pass",
+                  "value": "a b",
+                  "enabled": true
+                },
+                {
+                  "uid": "h9oC623sgMsDY52wyC8XP",
+                  "name": "x",
+                  "value": "%E0%A4%A",
+                  "enabled": true
+                }
+              ],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "basic",
+              "basic": {
+                "username": "admin",
+                "password": "pa:ss"
+              }
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "cURL Import",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "bruno.json": {
+    "filename": "Server vars.bruno.json",
+    "warnings": [
+      "Nilai secret environment dikosongkan."
+    ]
+  },
+  "postman.json": {
+    "filename": "Server vars.postman_collection.json",
+    "warnings": [
+      "Postman Collection tidak menyimpan environment; hanya environment aktif yang disertakan sebagai collection variables."
+    ]
+  },
+  "openapi.json": {
+    "filename": "Server vars.openapi.json",
+    "warnings": [
+      "Variabel \"api\" tidak punya nilai di environment aktif; server diisi placeholder."
+    ]
+  },
+  "openapi.yaml": {
+    "filename": "Server vars.openapi.yaml",
+    "warnings": [
+      "Variabel \"api\" tidak punya nilai di environment aktif; server diisi placeholder."
+    ]
+  },
+  "docs.html": {
+    "filename": "Server vars.docs.html",
+    "warnings": [
+      "Belum ada response yang dikirim di sesi ini, jadi contoh response tidak ikut. Jalankan runner dulu agar dokumentasi berisi contoh response."
+    ]
+  },
+  "postman-noenv.json": {
+    "filename": "Server vars.postman_collection.json",
+    "warnings": [
+      "Postman Collection tidak menyimpan environment; hanya environment aktif yang disertakan sebagai collection variables."
+    ]
+  },
+  "openapi-samples": {
+    "warnings": [
+      "Variabel \"api\" tidak punya nilai di environment aktif; server diisi placeholder."
+    ]
+  },
+  "docs-samples": {
+    "warnings": [
+      "Belum ada response yang dikirim di sesi ini, jadi contoh response tidak ikut. Jalankan runner dulu agar dokumentasi berisi contoh response."
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ringan": 1,
+  "scenarios": [
+    {
+      "id": "scn1",
+      "name": "Buat lalu list",
+      "steps": [
+        { "id": "s1", "request": "users/create.bru", "expectStatus": 201, "delayMs": "250", "extract": [{ "path": "id", "var": "uid" }, { "from": "header", "path": "x-id", "var": "h", "scope": "env" }] },
+        { "request": "users/list.bru", "enabled": false, "delayMs": "abc" },
+        { "id": "s3", "request": "missing.bru", "expectStatus": null }
+      ]
+    },
+    { "id": 42, "stopOnFail": true, "steps": [] },
+    null,
+    "skip me"
+  ]
+}

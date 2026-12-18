@@ -1,0 +1,16 @@
+swagger: '2.0'
+info:
+  title: Swagger YAML
+host: s.example.com
+securityDefinitions:
+  bearer:
+    type: apiKey
+    name: Authorization
+    in: header
+paths:
+  /ping:
+    get:
+      operationId: ping
+      responses:
+        200:
+          description: pong

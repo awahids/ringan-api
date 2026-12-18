@@ -1,0 +1,211 @@
+{
+  "name": "Server vars",
+  "version": "1",
+  "items": [
+    {
+      "uid": "z8EN0wBwPQt1vHrxp43pT",
+      "name": "A",
+      "type": "http-request",
+      "seq": 1,
+      "request": {
+        "url": "{{api}}/a",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "EJIWw1GmKBqEzUugWPlAT",
+      "name": "B",
+      "type": "http-request",
+      "seq": 2,
+      "request": {
+        "url": "{{ api }}/b",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "hkkeQ5RihDIL8Xx4eoT3G",
+      "name": "C",
+      "type": "http-request",
+      "seq": 3,
+      "request": {
+        "url": "{{empty}}/c",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "2riPgCbphupEC5j5pCToi",
+      "name": "D",
+      "type": "http-request",
+      "seq": 4,
+      "request": {
+        "url": "https://x.io",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "48yh7LmawiJZmwwvpzP9T",
+      "name": "Empty folder",
+      "type": "folder",
+      "seq": 5,
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "inherit"
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        },
+        "docs": ""
+      },
+      "items": []
+    }
+  ],
+  "environments": [
+    {
+      "uid": "qYkcMbK5Tg5HXKCnmmg4P",
+      "name": "Only",
+      "variables": [
+        {
+          "uid": "kR4sSDMTxPxlPPoF0vCzf",
+          "name": "s",
+          "value": "",
+          "enabled": true,
+          "secret": true,
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "root": {
+    "request": {
+      "headers": [],
+      "auth": {
+        "mode": "inherit"
+      },
+      "vars": {
+        "req": [
+          {
+            "uid": "8ctzkuT6whRm3VovN0q9W",
+            "name": "empty",
+            "value": "",
+            "enabled": true
+          }
+        ]
+      },
+      "script": {
+        "req": "",
+        "res": ""
+      },
+      "tests": ""
+    }
+  },
+  "brunoConfig": {
+    "version": "1",
+    "name": "Server vars",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

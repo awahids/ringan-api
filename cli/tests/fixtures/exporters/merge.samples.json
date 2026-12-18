@@ -1,0 +1,22 @@
+{
+  "m13": {
+    "status": 200,
+    "body": "{\"ok\": true, \"items\": [{\"id\": 1}]}"
+  },
+  "m14": {
+    "status": 200,
+    "body": "[1]"
+  },
+  "m5": {
+    "status": 404,
+    "body": "not json"
+  },
+  "m9": {
+    "status": 201,
+    "body": null
+  },
+  "m1": {
+    "status": 201,
+    "body": "{\"id\": 9}"
+  }
+}

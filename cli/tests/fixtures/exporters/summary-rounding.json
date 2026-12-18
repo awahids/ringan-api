@@ -1,0 +1,9 @@
+{
+  "collection": "Rounding",
+  "startedAt": "2026-06-30T23:59:59.999Z",
+  "durationMs": 2005,
+  "results": [
+    { "name": "r", "path": [], "method": "GET", "url": "u", "status": 200, "timeMs": 2.5, "ok": true, "tests": [ { "name": "t", "passed": true } ] },
+    { "name": "big", "path": [], "method": "GET", "url": "u", "status": 200, "timeMs": 1234567.891, "ok": true, "tests": [] }
+  ]
+}

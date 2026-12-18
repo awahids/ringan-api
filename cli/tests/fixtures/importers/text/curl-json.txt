@@ -1,0 +1,7 @@
+curl 'https://api.example.com/v1/users/:id?active=true&x' \
+  -X post \
+  -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer abc.def" \
+  -H 'X-Empty;' \
+  --data-raw '{"name":"Budi","age":30,"10":"x","f":1.50}' \
+  --compressed -s -k

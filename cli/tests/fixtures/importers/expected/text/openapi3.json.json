@@ -1,0 +1,1219 @@
+{
+  "collections": [
+    {
+      "id": "308b7dae-c16c-49ae-bc2f-9afc19910f09",
+      "name": "Pet Store",
+      "items": [
+        {
+          "id": "8d6312b8-8475-4bca-bbb5-837b3905e349",
+          "type": "folder",
+          "name": "pets",
+          "items": [
+            {
+              "id": "fb1a93c7-45a4-4e7c-a05c-4eb2699b98e2",
+              "type": "request",
+              "name": "List pets",
+              "method": "GET",
+              "url": "{{baseUrl}}/pets?status=available&filter={\"b\":1,\"a\":2}&z=dflt&w=0",
+              "params": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "enabled": false
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "enabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "{\"b\":1,\"a\":2}",
+                  "enabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "escaped",
+                  "enabled": false
+                },
+                {
+                  "key": "z",
+                  "value": "dflt",
+                  "enabled": true
+                },
+                {
+                  "key": "w",
+                  "value": "0",
+                  "enabled": true
+                }
+              ],
+              "pathParams": [],
+              "headers": [
+                {
+                  "key": "X-Trace",
+                  "value": "t-1",
+                  "enabled": true
+                }
+              ],
+              "body": {
+                "mode": "none",
+                "content": "",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "Returns all pets\n\noperationId: listPets",
+              "responseSchemas": {
+                "200": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Pet"
+                  }
+                },
+                "204": {
+                  "description": "tanpa body"
+                },
+                "404": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "DEFAULT": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "schemaCheck": true,
+              "specKey": "GET /pets",
+              "specName": "List pets",
+              "specDocs": "Returns all pets\n\noperationId: listPets",
+              "specBodyHash": "5b0e7b861bb78ddc",
+              "specParamKeys": [
+                "limit",
+                "status",
+                "filter",
+                "q",
+                "z",
+                "w"
+              ]
+            },
+            {
+              "id": "33eab27b-384b-45b7-9693-03560b0c9c8e",
+              "type": "request",
+              "name": "createPet",
+              "method": "POST",
+              "url": "{{baseUrl}}/pets",
+              "params": [],
+              "pathParams": [],
+              "headers": [
+                {
+                  "key": "X-Trace",
+                  "value": "t-1",
+                  "enabled": true
+                }
+              ],
+              "body": {
+                "mode": "json",
+                "content": "{\n  \"id\": 0,\n  \"name\": \"Rex\",\n  \"tag\": \"string\",\n  \"status\": \"available\",\n  \"born\": \"2024-01-01\",\n  \"at\": \"1970-01-01T00:00:00.000Z\",\n  \"email\": \"user@example.com\",\n  \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n  \"price\": 0,\n  \"ok\": true,\n  \"owner\": {\n    \"name\": \"Ani\"\n  },\n  \"tags\": [\n    {\n      \"label\": \"string\"\n    }\n  ],\n  \"meta\": {\n    \"1\": 0,\n    \"label\": \"string\",\n    \"extra\": \"string\"\n  },\n  \"choice\": 5,\n  \"any\": true,\n  \"self\": {\n    \"id\": 0,\n    \"name\": \"Rex\",\n    \"tag\": \"string\",\n    \"status\": \"available\",\n    \"born\": \"2024-01-01\",\n    \"at\": \"1970-01-01T00:00:00.000Z\",\n    \"email\": \"user@example.com\",\n    \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n    \"price\": 0,\n    \"ok\": true,\n    \"owner\": {\n      \"name\": \"Ani\"\n    },\n    \"tags\": [\n      {\n        \"label\": \"string\"\n      }\n    ],\n    \"meta\": {\n      \"1\": 0,\n      \"label\": \"string\",\n      \"extra\": \"string\"\n    },\n    \"choice\": 5,\n    \"any\": true,\n    \"self\": {\n      \"id\": 0,\n      \"name\": \"Rex\",\n      \"tag\": \"string\",\n      \"status\": \"available\",\n      \"born\": \"2024-01-01\",\n      \"at\": \"1970-01-01T00:00:00.000Z\",\n      \"email\": \"user@example.com\",\n      \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n      \"price\": 0,\n      \"ok\": true,\n      \"owner\": {\n        \"name\": \"Ani\"\n      },\n      \"tags\": [\n        {\n          \"label\": \"string\"\n        }\n      ],\n      \"meta\": {\n        \"1\": 0,\n        \"label\": \"string\",\n        \"extra\": \"string\"\n      },\n      \"choice\": 5,\n      \"any\": true,\n      \"self\": {\n        \"id\": 0,\n        \"name\": \"Rex\",\n        \"tag\": \"string\",\n        \"status\": \"available\",\n        \"born\": \"2024-01-01\",\n        \"at\": \"1970-01-01T00:00:00.000Z\",\n        \"email\": \"user@example.com\",\n        \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n        \"price\": 0,\n        \"ok\": true,\n        \"owner\": {\n          \"name\": \"Ani\"\n        },\n        \"tags\": [\n          {\n            \"label\": \"string\"\n          }\n        ],\n        \"meta\": {\n          \"1\": 0,\n          \"label\": \"string\",\n          \"extra\": \"string\"\n        },\n        \"choice\": 5,\n        \"any\": true,\n        \"self\": {\n          \"id\": 0,\n          \"name\": \"Rex\",\n          \"tag\": \"string\",\n          \"status\": \"available\",\n          \"born\": \"2024-01-01\",\n          \"at\": \"1970-01-01T00:00:00.000Z\",\n          \"email\": \"user@example.com\",\n          \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n          \"price\": 0,\n          \"ok\": true,\n          \"owner\": {\n            \"name\": \"Ani\"\n          },\n          \"tags\": [\n            {\n              \"label\": null\n            }\n          ],\n          \"meta\": {\n            \"1\": null,\n            \"label\": null,\n            \"extra\": null\n          },\n          \"choice\": 5,\n          \"any\": true,\n          \"self\": {\n            \"id\": 0,\n            \"name\": \"Rex\",\n            \"tag\": \"string\",\n            \"status\": \"available\",\n            \"born\": \"2024-01-01\",\n            \"at\": \"1970-01-01T00:00:00.000Z\",\n            \"email\": \"user@example.com\",\n            \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n            \"price\": 0,\n            \"ok\": true,\n            \"owner\": {\n              \"name\": null\n            },\n            \"tags\": [\n              null\n            ],\n            \"meta\": {},\n            \"choice\": null,\n            \"any\": null,\n            \"self\": {\n              \"id\": null,\n              \"name\": null,\n              \"tag\": null,\n              \"status\": null,\n              \"born\": null,\n              \"at\": null,\n              \"email\": null,\n              \"uuid\": null,\n              \"price\": null,\n              \"ok\": null,\n              \"owner\": null,\n              \"tags\": null,\n              \"meta\": null,\n              \"choice\": null,\n              \"any\": null,\n              \"self\": null,\n              \"nothing\": null\n            },\n            \"nothing\": null\n          },\n          \"nothing\": null\n        },\n        \"nothing\": null\n      },\n      \"nothing\": null\n    },\n    \"nothing\": null\n  },\n  \"nothing\": null\n}",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "operationId: createPet",
+              "responseSchemas": {
+                "201": {
+                  "$ref": "#/components/schemas/Pet"
+                }
+              },
+              "schemaCheck": true,
+              "specKey": "POST /pets",
+              "specName": "createPet",
+              "specDocs": "operationId: createPet",
+              "specBodyHash": "f9dca6973524e343",
+              "specParamKeys": []
+            }
+          ],
+          "headers": [],
+          "auth": {
+            "type": "inherit"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": ""
+        },
+        {
+          "id": "0e513bff-7b69-44a0-bcfb-c17a7627f239",
+          "type": "folder",
+          "name": "photos",
+          "items": [
+            {
+              "id": "31c2d284-feb5-49be-8640-df9f02885048",
+              "type": "request",
+              "name": "PUT /pets/{petId}/photos/{photoId}",
+              "method": "PUT",
+              "url": "{{baseUrl}}/pets/:petId/photos/:photoId",
+              "params": [],
+              "pathParams": [
+                {
+                  "key": "petId",
+                  "value": "p1",
+                  "enabled": true
+                },
+                {
+                  "key": "photoId",
+                  "value": "",
+                  "enabled": true
+                }
+              ],
+              "headers": [],
+              "body": {
+                "mode": "multipart",
+                "content": "",
+                "form": [
+                  {
+                    "key": "file",
+                    "value": "",
+                    "enabled": true,
+                    "type": "file"
+                  },
+                  {
+                    "key": "caption",
+                    "value": "Hi",
+                    "enabled": true,
+                    "type": "text"
+                  },
+                  {
+                    "key": "n",
+                    "value": "3",
+                    "enabled": true,
+                    "type": "text"
+                  }
+                ]
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "specKey": "PUT /pets/{petId}/photos/{photoId}",
+              "specName": "PUT /pets/{petId}/photos/{photoId}",
+              "specDocs": "",
+              "specBodyHash": "92f6ffafc5baee0e",
+              "specParamKeys": []
+            }
+          ],
+          "headers": [],
+          "auth": {
+            "type": "inherit"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": ""
+        },
+        {
+          "id": "f0556a6a-8a32-40da-9321-2abe83197203",
+          "type": "request",
+          "name": "DELETE /pets/{petId}/photos/{photoId}",
+          "method": "DELETE",
+          "url": "{{baseUrl}}/pets/:petId/photos/:photoId",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "DELETE /pets/{petId}/photos/{photoId}",
+          "specName": "DELETE /pets/{petId}/photos/{photoId}",
+          "specDocs": "",
+          "specBodyHash": "5b0e7b861bb78ddc",
+          "specParamKeys": []
+        },
+        {
+          "id": "63e43b8a-3232-4b7d-aef6-d4253b5da3ca",
+          "type": "request",
+          "name": "Login",
+          "method": "POST",
+          "url": "{{baseUrl}}/login",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "form",
+            "content": "",
+            "form": [
+              {
+                "key": "user",
+                "value": "string",
+                "enabled": true
+              },
+              {
+                "key": "remember",
+                "value": "true",
+                "enabled": true
+              },
+              {
+                "key": "obj",
+                "value": "{\"x\":0}",
+                "enabled": true
+              }
+            ]
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "POST /login",
+          "specName": "Login",
+          "specDocs": "",
+          "specBodyHash": "79237e2332d6a0e3",
+          "specParamKeys": []
+        },
+        {
+          "id": "5caf0221-3fa7-4c9c-9192-a65ebdd72646",
+          "type": "request",
+          "name": "POST /xml",
+          "method": "POST",
+          "url": "{{baseUrl}}/xml",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "xml",
+            "content": "<a>1</a>",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "POST /xml",
+          "specName": "POST /xml",
+          "specDocs": "",
+          "specBodyHash": "d1a677de7707e9b9",
+          "specParamKeys": []
+        },
+        {
+          "id": "16bc0891-832d-4189-8469-3ac937763bd9",
+          "type": "request",
+          "name": "PUT /xml",
+          "method": "PUT",
+          "url": "{{baseUrl}}/xml",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "json",
+            "content": "{}",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "PUT /xml",
+          "specName": "PUT /xml",
+          "specDocs": "",
+          "specBodyHash": "4795b229e10c1500",
+          "specParamKeys": []
+        },
+        {
+          "id": "6eeca756-5187-41d9-938c-ae1ff59a404e",
+          "type": "request",
+          "name": "PATCH /xml",
+          "method": "PATCH",
+          "url": "{{baseUrl}}/xml",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "text",
+            "content": "hello",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "PATCH /xml",
+          "specName": "PATCH /xml",
+          "specDocs": "",
+          "specBodyHash": "56b42846025f451d",
+          "specParamKeys": []
+        },
+        {
+          "id": "8462c0d3-892b-4db8-b4d4-6103053a0e5d",
+          "type": "request",
+          "name": "HEAD /xml",
+          "method": "HEAD",
+          "url": "{{baseUrl}}/xml",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "text",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "HEAD /xml",
+          "specName": "HEAD /xml",
+          "specDocs": "",
+          "specBodyHash": "f1a79f035ffacf7b",
+          "specParamKeys": []
+        },
+        {
+          "id": "520bffbf-7d23-4a24-adc6-63d5058e8170",
+          "type": "request",
+          "name": "OPTIONS /xml",
+          "method": "OPTIONS",
+          "url": "{{baseUrl}}/xml",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "text",
+            "content": "string",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "OPTIONS /xml",
+          "specName": "OPTIONS /xml",
+          "specDocs": "",
+          "specBodyHash": "7885dde2ae24ce12",
+          "specParamKeys": []
+        },
+        {
+          "id": "8ac588bb-37b4-4644-89b3-e033dc486be4",
+          "type": "request",
+          "name": "Shared path",
+          "method": "GET",
+          "url": "{{baseUrl}}/ref",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "GET /ref",
+          "specName": "Shared path",
+          "specDocs": "",
+          "specBodyHash": "5b0e7b861bb78ddc",
+          "specParamKeys": []
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "token": "{{token}}"
+      },
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "https://api.petstore.io:8443/v1",
+          "enabled": true
+        },
+        {
+          "key": "token",
+          "value": "",
+          "enabled": true
+        }
+      ],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null,
+      "openapi": {
+        "components": {
+          "schemas": {
+            "Pet": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "name": {
+                  "type": "string",
+                  "example": "Rex"
+                },
+                "tag": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "available",
+                    "sold"
+                  ]
+                },
+                "born": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "uuid": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "owner": {
+                  "$ref": "#/components/schemas/Owner"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Tag"
+                  }
+                },
+                "meta": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Tag"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "1": {
+                          "type": "integer"
+                        },
+                        "extra": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "choice": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "example": 5
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "any": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "self": {
+                  "$ref": "#/components/schemas/Pet"
+                },
+                "nothing": {}
+              }
+            },
+            "Owner": {
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "default": "Ani"
+                }
+              }
+            },
+            "Tag": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "Error": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "a/b~c": {
+              "type": "string",
+              "example": "escaped"
+            }
+          }
+        },
+        "definitions": {}
+      }
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Pet Store",
+      "version": "1",
+      "items": [
+        {
+          "uid": "79i0fRCcCyFTtDXqKFrYW",
+          "name": "pets",
+          "type": "folder",
+          "seq": 1,
+          "root": {
+            "request": {
+              "headers": [],
+              "auth": {
+                "mode": "inherit"
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": [
+            {
+              "uid": "7HAfwHaPw7sLLmUfwxcHk",
+              "name": "List pets",
+              "type": "http-request",
+              "seq": 1,
+              "request": {
+                "url": "{{baseUrl}}/pets?status=available&filter={\"b\":1,\"a\":2}&z=dflt&w=0",
+                "method": "GET",
+                "headers": [
+                  {
+                    "uid": "FptnPbR0t3vneUbqKF2th",
+                    "name": "X-Trace",
+                    "value": "t-1",
+                    "enabled": true
+                  }
+                ],
+                "params": [
+                  {
+                    "uid": "bGwntBYf9sSyliJrFAV6k",
+                    "name": "limit",
+                    "value": "20",
+                    "enabled": false,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "SC6e6BnSmjybBCsvPGD0n",
+                    "name": "status",
+                    "value": "available",
+                    "enabled": true,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "kqENL6bv19SJuxI2wZTaD",
+                    "name": "filter",
+                    "value": "{\"b\":1,\"a\":2}",
+                    "enabled": true,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "zF2wjTXQSlZQyr86N4Wf6",
+                    "name": "q",
+                    "value": "escaped",
+                    "enabled": false,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "7PQDYPT5pz0CjaVCWkLpU",
+                    "name": "z",
+                    "value": "dflt",
+                    "enabled": true,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "1XfiBvR2ZwHmkk7ZItiVS",
+                    "name": "w",
+                    "value": "0",
+                    "enabled": true,
+                    "type": "query"
+                  }
+                ],
+                "body": {
+                  "mode": "none",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": "Returns all pets\n\noperationId: listPets"
+              }
+            },
+            {
+              "uid": "wLw4TVtRmXRW1PJwYpZry",
+              "name": "createPet",
+              "type": "http-request",
+              "seq": 2,
+              "request": {
+                "url": "{{baseUrl}}/pets",
+                "method": "POST",
+                "headers": [
+                  {
+                    "uid": "LAYeAc60yraCCcACtEOdU",
+                    "name": "X-Trace",
+                    "value": "t-1",
+                    "enabled": true
+                  }
+                ],
+                "params": [],
+                "body": {
+                  "mode": "json",
+                  "json": "{\n  \"id\": 0,\n  \"name\": \"Rex\",\n  \"tag\": \"string\",\n  \"status\": \"available\",\n  \"born\": \"2024-01-01\",\n  \"at\": \"1970-01-01T00:00:00.000Z\",\n  \"email\": \"user@example.com\",\n  \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n  \"price\": 0,\n  \"ok\": true,\n  \"owner\": {\n    \"name\": \"Ani\"\n  },\n  \"tags\": [\n    {\n      \"label\": \"string\"\n    }\n  ],\n  \"meta\": {\n    \"1\": 0,\n    \"label\": \"string\",\n    \"extra\": \"string\"\n  },\n  \"choice\": 5,\n  \"any\": true,\n  \"self\": {\n    \"id\": 0,\n    \"name\": \"Rex\",\n    \"tag\": \"string\",\n    \"status\": \"available\",\n    \"born\": \"2024-01-01\",\n    \"at\": \"1970-01-01T00:00:00.000Z\",\n    \"email\": \"user@example.com\",\n    \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n    \"price\": 0,\n    \"ok\": true,\n    \"owner\": {\n      \"name\": \"Ani\"\n    },\n    \"tags\": [\n      {\n        \"label\": \"string\"\n      }\n    ],\n    \"meta\": {\n      \"1\": 0,\n      \"label\": \"string\",\n      \"extra\": \"string\"\n    },\n    \"choice\": 5,\n    \"any\": true,\n    \"self\": {\n      \"id\": 0,\n      \"name\": \"Rex\",\n      \"tag\": \"string\",\n      \"status\": \"available\",\n      \"born\": \"2024-01-01\",\n      \"at\": \"1970-01-01T00:00:00.000Z\",\n      \"email\": \"user@example.com\",\n      \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n      \"price\": 0,\n      \"ok\": true,\n      \"owner\": {\n        \"name\": \"Ani\"\n      },\n      \"tags\": [\n        {\n          \"label\": \"string\"\n        }\n      ],\n      \"meta\": {\n        \"1\": 0,\n        \"label\": \"string\",\n        \"extra\": \"string\"\n      },\n      \"choice\": 5,\n      \"any\": true,\n      \"self\": {\n        \"id\": 0,\n        \"name\": \"Rex\",\n        \"tag\": \"string\",\n        \"status\": \"available\",\n        \"born\": \"2024-01-01\",\n        \"at\": \"1970-01-01T00:00:00.000Z\",\n        \"email\": \"user@example.com\",\n        \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n        \"price\": 0,\n        \"ok\": true,\n        \"owner\": {\n          \"name\": \"Ani\"\n        },\n        \"tags\": [\n          {\n            \"label\": \"string\"\n          }\n        ],\n        \"meta\": {\n          \"1\": 0,\n          \"label\": \"string\",\n          \"extra\": \"string\"\n        },\n        \"choice\": 5,\n        \"any\": true,\n        \"self\": {\n          \"id\": 0,\n          \"name\": \"Rex\",\n          \"tag\": \"string\",\n          \"status\": \"available\",\n          \"born\": \"2024-01-01\",\n          \"at\": \"1970-01-01T00:00:00.000Z\",\n          \"email\": \"user@example.com\",\n          \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n          \"price\": 0,\n          \"ok\": true,\n          \"owner\": {\n            \"name\": \"Ani\"\n          },\n          \"tags\": [\n            {\n              \"label\": null\n            }\n          ],\n          \"meta\": {\n            \"1\": null,\n            \"label\": null,\n            \"extra\": null\n          },\n          \"choice\": 5,\n          \"any\": true,\n          \"self\": {\n            \"id\": 0,\n            \"name\": \"Rex\",\n            \"tag\": \"string\",\n            \"status\": \"available\",\n            \"born\": \"2024-01-01\",\n            \"at\": \"1970-01-01T00:00:00.000Z\",\n            \"email\": \"user@example.com\",\n            \"uuid\": \"00000000-0000-0000-0000-000000000000\",\n            \"price\": 0,\n            \"ok\": true,\n            \"owner\": {\n              \"name\": null\n            },\n            \"tags\": [\n              null\n            ],\n            \"meta\": {},\n            \"choice\": null,\n            \"any\": null,\n            \"self\": {\n              \"id\": null,\n              \"name\": null,\n              \"tag\": null,\n              \"status\": null,\n              \"born\": null,\n              \"at\": null,\n              \"email\": null,\n              \"uuid\": null,\n              \"price\": null,\n              \"ok\": null,\n              \"owner\": null,\n              \"tags\": null,\n              \"meta\": null,\n              \"choice\": null,\n              \"any\": null,\n              \"self\": null,\n              \"nothing\": null\n            },\n            \"nothing\": null\n          },\n          \"nothing\": null\n        },\n        \"nothing\": null\n      },\n      \"nothing\": null\n    },\n    \"nothing\": null\n  },\n  \"nothing\": null\n}",
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": "operationId: createPet"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "OIM3NCBEm4aTDdOi6VOcX",
+          "name": "photos",
+          "type": "folder",
+          "seq": 2,
+          "root": {
+            "request": {
+              "headers": [],
+              "auth": {
+                "mode": "inherit"
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": [
+            {
+              "uid": "JwpYZnTamHusdN9MC1zgi",
+              "name": "PUT /pets/{petId}/photos/{photoId}",
+              "type": "http-request",
+              "seq": 1,
+              "request": {
+                "url": "{{baseUrl}}/pets/:petId/photos/:photoId",
+                "method": "PUT",
+                "headers": [],
+                "params": [
+                  {
+                    "uid": "WTK7mhE61zJQovOTgoA0i",
+                    "name": "petId",
+                    "value": "p1",
+                    "enabled": true,
+                    "type": "path"
+                  },
+                  {
+                    "uid": "Dju10Wdfdru2MPyiDiUQ9",
+                    "name": "photoId",
+                    "value": "",
+                    "enabled": true,
+                    "type": "path"
+                  }
+                ],
+                "body": {
+                  "mode": "multipartForm",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": [
+                    {
+                      "uid": "99XEk8Ltk0a038qELhqr5",
+                      "type": "file",
+                      "name": "file",
+                      "value": [],
+                      "enabled": true
+                    },
+                    {
+                      "uid": "YxZOlAagFlaXyhrT3MG6d",
+                      "type": "text",
+                      "name": "caption",
+                      "value": "Hi",
+                      "enabled": true
+                    },
+                    {
+                      "uid": "f5sT9oD2za8or0zattUva",
+                      "type": "text",
+                      "name": "n",
+                      "value": "3",
+                      "enabled": true
+                    }
+                  ]
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            }
+          ]
+        },
+        {
+          "uid": "t3vNkoUBXhMgNFSbTYPdJ",
+          "name": "DELETE /pets/{petId}/photos/{photoId}",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "{{baseUrl}}/pets/:petId/photos/:photoId",
+            "method": "DELETE",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "YfgGkaT85e06Yd9aHelI3",
+          "name": "Login",
+          "type": "http-request",
+          "seq": 4,
+          "request": {
+            "url": "{{baseUrl}}/login",
+            "method": "POST",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "formUrlEncoded",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [
+                {
+                  "uid": "sm9EZbAGAFbCsMMLA38KU",
+                  "name": "user",
+                  "value": "string",
+                  "enabled": true
+                },
+                {
+                  "uid": "x36jBqWvqlBr3oD4GzSLJ",
+                  "name": "remember",
+                  "value": "true",
+                  "enabled": true
+                },
+                {
+                  "uid": "eNNdjQ1VhHEXdZdk6lmgO",
+                  "name": "obj",
+                  "value": "{\"x\":0}",
+                  "enabled": true
+                }
+              ],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "hBUeb0OzdMwmWEuelwRnp",
+          "name": "POST /xml",
+          "type": "http-request",
+          "seq": 5,
+          "request": {
+            "url": "{{baseUrl}}/xml",
+            "method": "POST",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "xml",
+              "json": null,
+              "text": null,
+              "xml": "<a>1</a>",
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "EphL3t4tTyX6IWqVpOglS",
+          "name": "PUT /xml",
+          "type": "http-request",
+          "seq": 6,
+          "request": {
+            "url": "{{baseUrl}}/xml",
+            "method": "PUT",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "9gb71HXeGEmqfu4yKYKpD",
+          "name": "PATCH /xml",
+          "type": "http-request",
+          "seq": 7,
+          "request": {
+            "url": "{{baseUrl}}/xml",
+            "method": "PATCH",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "text",
+              "json": null,
+              "text": "hello",
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "jCgeHT7X4tY5cvQFmQxdw",
+          "name": "HEAD /xml",
+          "type": "http-request",
+          "seq": 8,
+          "request": {
+            "url": "{{baseUrl}}/xml",
+            "method": "HEAD",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "text",
+              "json": null,
+              "text": "",
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "zo6cQpgFR1OXkmVm5y6IF",
+          "name": "OPTIONS /xml",
+          "type": "http-request",
+          "seq": 9,
+          "request": {
+            "url": "{{baseUrl}}/xml",
+            "method": "OPTIONS",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "text",
+              "json": null,
+              "text": "string",
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "ToNLvCvdiqwcjOmpE4dMN",
+          "name": "Shared path",
+          "type": "http-request",
+          "seq": 10,
+          "request": {
+            "url": "{{baseUrl}}/ref",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "bearer",
+            "bearer": {
+              "token": "{{token}}"
+            }
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "qOfv8Wx4MkcvC4brIAZmd",
+                "name": "baseUrl",
+                "value": "https://api.petstore.io:8443/v1",
+                "enabled": true
+              },
+              {
+                "uid": "rqpijj1bhioHFP0ObEHFS",
+                "name": "token",
+                "value": "",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Pet Store",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

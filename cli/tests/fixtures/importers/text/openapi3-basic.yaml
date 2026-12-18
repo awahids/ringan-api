@@ -1,0 +1,54 @@
+# leading comment
+openapi: "3.1.0"
+info:
+  title: YAML Basic
+servers:
+  - url: http://localhost:{port}
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    Item:
+      type: object
+      properties:
+        id: {type: integer, example: 1.0}
+        ratio: {type: number, example: 0.5}
+        big: {type: integer, example: 1e21}
+        tiny: {type: number, example: 0.0000001}
+        yes: {type: string, example: yes}
+        list: {type: array, items: {type: string, enum: [a, b]}}
+paths:
+  /items/{id}:
+    get:
+      summary: Get item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, example: 3}
+        - in: query
+          name: expand
+          required: true
+          schema:
+            type: array
+            example: [a, b]
+      responses:
+        200:
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        4XX:
+          description: client error
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+      responses:
+        '201':
+          description: created

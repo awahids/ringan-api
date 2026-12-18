@@ -1,0 +1,1 @@
+curl -F "file=@/tmp/My Docs/photo.jpg;type=image/jpeg" -F 'note=hello' --form-string 'raw=@notafile' -F flag -H 'Content-Type: multipart/form-data' --url https://example.com/upload

@@ -1,0 +1,178 @@
+{
+  "info": {
+    "_postman_id": "ce68ffb0-20bd-4169-a980-28bd60db6061",
+    "name": "Contoh: JSONPlaceholder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+              "const res = (() => { let body; try { body = pm.response.json(); } catch (e) { body = pm.response.text(); } const getHeader = (n) => pm.response.headers.get(n);",
+              "  const r = (path) => String(path).split(/[.[\\]]/).filter(Boolean).reduce((o, k) => (o == null ? undefined : o[k]), body);",
+              "  return Object.assign(r, { status: pm.response.code, statusText: pm.response.status, body, responseTime: pm.response.responseTime, headers: pm.response.headers.toObject(),",
+              "    getStatus: () => pm.response.code, getBody: () => body, getHeader, getHeaders: () => pm.response.headers.toObject(), getResponseTime: () => pm.response.responseTime }); })();",
+              "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+              "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+              "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+              "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+              "const test = pm.test; const expect = pm.expect;",
+              "// --- script asli ---",
+              "// --- assertion dari Ringan (dibuat otomatis saat export) ---",
+              "let __body; try { __body = pm.response.json(); } catch (e) { __body = pm.response.text(); }",
+              "pm.test(\"res.status: eq 200\", () => { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test(\"res.body: isArray\", () => { pm.expect(__body).to.be.an('array'); });",
+              "pm.test(\"res.body.length: eq 5\", () => { pm.expect(__body.length).to.eql(5); });",
+              "pm.test(\"res.responseTime: lt 5000\", () => { pm.expect(pm.response.responseTime).to.be.below(5000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?_limit=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "_limit",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Contoh assertion tanpa kode di tab Assert."
+      },
+      "response": []
+    },
+    {
+      "name": "Get post by id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+              "const res = (() => { let body; try { body = pm.response.json(); } catch (e) { body = pm.response.text(); } const getHeader = (n) => pm.response.headers.get(n);",
+              "  const r = (path) => String(path).split(/[.[\\]]/).filter(Boolean).reduce((o, k) => (o == null ? undefined : o[k]), body);",
+              "  return Object.assign(r, { status: pm.response.code, statusText: pm.response.status, body, responseTime: pm.response.responseTime, headers: pm.response.headers.toObject(),",
+              "    getStatus: () => pm.response.code, getBody: () => body, getHeader, getHeaders: () => pm.response.headers.toObject(), getResponseTime: () => pm.response.responseTime }); })();",
+              "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+              "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+              "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+              "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+              "const test = pm.test; const expect = pm.expect;",
+              "// --- script asli ---",
+              "test(\"status 200\", () => {",
+              "  expect(res.status).to.equal(200);",
+              "});",
+              "",
+              "test(\"punya field wajib\", () => {",
+              "  expect(res.body).to.have.property(\"id\", 1);",
+              "  expect(res.body.title).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+              "const res = (() => { let body; try { body = pm.response.json(); } catch (e) { body = pm.response.text(); } const getHeader = (n) => pm.response.headers.get(n);",
+              "  const r = (path) => String(path).split(/[.[\\]]/).filter(Boolean).reduce((o, k) => (o == null ? undefined : o[k]), body);",
+              "  return Object.assign(r, { status: pm.response.code, statusText: pm.response.status, body, responseTime: pm.response.responseTime, headers: pm.response.headers.toObject(),",
+              "    getStatus: () => pm.response.code, getBody: () => body, getHeader, getHeaders: () => pm.response.headers.toObject(), getResponseTime: () => pm.response.responseTime }); })();",
+              "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+              "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+              "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+              "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+              "const test = pm.test; const expect = pm.expect;",
+              "// --- script asli ---",
+              "// simpan id untuk request berikutnya",
+              "bru.setVar(\"newPostId\", res.body.id);",
+              "",
+              "test(\"created\", () => {",
+              "  expect(res.status).to.equal(201);",
+              "  expect(res.body.title).to.equal(\"Halo\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Halo\",\n  \"body\": \"Dibuat dari Ringan API\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://jsonplaceholder.typicode.com"
+    }
+  ]
+}

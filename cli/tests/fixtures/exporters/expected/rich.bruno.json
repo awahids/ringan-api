@@ -1,0 +1,1052 @@
+{
+  "name": "Toko: API / v2*",
+  "version": "1",
+  "items": [
+    {
+      "uid": "667Stjc3zBS1GaIJCOr0z",
+      "name": "Auth",
+      "type": "folder",
+      "seq": 1,
+      "root": {
+        "request": {
+          "headers": [
+            {
+              "uid": "DbgfcvRNfTBNGV2n6N0mr",
+              "name": "X-Folder",
+              "value": "{{tenant}}",
+              "enabled": true
+            },
+            {
+              "uid": "tzNjwA81J9qPRD6DvsehV",
+              "name": "X-Off",
+              "value": "x",
+              "enabled": false
+            }
+          ],
+          "auth": {
+            "mode": "basic",
+            "basic": {
+              "username": "admin",
+              "password": "rahasia"
+            }
+          },
+          "script": {
+            "req": "console.log(\"folder pre\")",
+            "res": "bru.setVar(\"fromFolder\", res.status);"
+          },
+          "tests": "test(\"folder ok\", () => expect(res.status).to.equal(200));"
+        },
+        "docs": "# Auth\nLogin dan **token**.\n\n- langkah 1\n- langkah `2`\n\nLihat [docs](https://example.com/docs)."
+      },
+      "items": [
+        {
+          "uid": "IcJji7chP5qpq0bqeiELG",
+          "name": "Login",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{baseUrl}}/auth/login",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "Bu8g1WT2oPbeigIZH841r",
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              },
+              {
+                "uid": "ZguxxXznOdPP99SEJrPsn",
+                "name": "Authorization",
+                "value": "Bearer abc",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"user\": \"{{user}}\",\n  \"pass\": {{pass}},\n  \"remember\": true,\n  \"n\": 1.5,\n  \"list\": [1, 2],\n  \"when\": \"2024-01-02T03:04:05Z\",\n  \"nil\": null\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "none"
+            },
+            "script": {
+              "req": "",
+              "res": "bru.setEnvVar(\"token\", res.body.token);"
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [
+              {
+                "uid": "bv7ZkgRNXxZfYVt3XaPux",
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true
+              },
+              {
+                "uid": "nZPGwZSRyrxoyD6H3f3rt",
+                "name": "res.body.token",
+                "value": "isString",
+                "enabled": true
+              },
+              {
+                "uid": "aSEeJkuuhYiAWEJVIYVT9",
+                "name": "res.headers.content-type",
+                "value": "contains json",
+                "enabled": true
+              },
+              {
+                "uid": "czBniT7gxweoIEAcXKlQW",
+                "name": "res.responseTime",
+                "value": "lt 2000",
+                "enabled": true
+              },
+              {
+                "uid": "FfzNUaHB4KPNa1Gp8TcEJ",
+                "name": "res.body.items",
+                "value": "length 3",
+                "enabled": true
+              },
+              {
+                "uid": "elTUWwNCPl5vThi7FhaEP",
+                "name": "res.body.role",
+                "value": "in admin, \"user\", 3",
+                "enabled": true
+              },
+              {
+                "uid": "Uli5fgB2cVJEJ69Rwd0rb",
+                "name": "res.body.age",
+                "value": "between 1,99",
+                "enabled": true
+              },
+              {
+                "uid": "mFPThz9KYCfSYzYY7M3aM",
+                "name": "res.body.name",
+                "value": "matches ^A.*$",
+                "enabled": true
+              },
+              {
+                "uid": "DWsB83AjzSZ55BG7ux4CH",
+                "name": "res.body.x",
+                "value": "neq 'abc'",
+                "enabled": true
+              },
+              {
+                "uid": "xXvaHBZzCp0dPKJcb2M1m",
+                "name": "res.body.obj",
+                "value": "eq {\"a\":1}",
+                "enabled": true
+              },
+              {
+                "uid": "fq3ed5dkJjJxHmayW6xM2",
+                "name": "res.body.code",
+                "value": "startsWith ERR",
+                "enabled": true
+              },
+              {
+                "uid": "Q2v6ME3QNpPX9spHovx3V",
+                "name": "res.body.flag",
+                "value": "isTruthy",
+                "enabled": true
+              },
+              {
+                "uid": "wICI1J9BqehMtoy297ERb",
+                "name": "res.body.off",
+                "value": "isNull",
+                "enabled": false
+              },
+              {
+                "uid": "YJnXmJdZtyO04k6L5NXEu",
+                "name": "res.body.weird",
+                "value": "!!odd value",
+                "enabled": true
+              },
+              {
+                "uid": "zINdApptjlwRCzAloSJVC",
+                "name": "res.body.gte",
+                "value": "gte 0x10",
+                "enabled": true
+              },
+              {
+                "uid": "gXvdo1wmVxBb3CupqMkkp",
+                "name": "res.body.single",
+                "value": "between 5",
+                "enabled": true
+              },
+              {
+                "uid": "0qhnQOWbHifuppqxSqE1l",
+                "name": "res.body.arr",
+                "value": "notIn 1,2",
+                "enabled": true
+              },
+              {
+                "uid": "HlRsqBEdd8HKFQuzzc37p",
+                "name": "res.body.v",
+                "value": "isJson",
+                "enabled": true
+              },
+              {
+                "uid": "cROAcejH47GhVE2bo7nyu",
+                "name": "res.body.v2",
+                "value": "isArray",
+                "enabled": true
+              },
+              {
+                "uid": "OSWaYLg4CzP65tYLUqVLB",
+                "name": "res.body.v3",
+                "value": "isDefined",
+                "enabled": true
+              },
+              {
+                "uid": "FdpVVjX0Fa1bd9zEJpbBx",
+                "name": "res.body.v4",
+                "value": "notContains x",
+                "enabled": true
+              },
+              {
+                "uid": "7cAgm3snev4OI2I5ztZjA",
+                "name": "res.body.v5",
+                "value": "endsWith \"z\"",
+                "enabled": true
+              },
+              {
+                "uid": "GdnnJhW0O6FMHy7N7LLAo",
+                "name": "res.body.v6",
+                "value": "notMatches \\d+",
+                "enabled": true
+              },
+              {
+                "uid": "OuTMRGM7qaf3gfnPd40EG",
+                "name": "res.body.v7",
+                "value": "isEmpty",
+                "enabled": true
+              },
+              {
+                "uid": "L4xO0UFrmIS6IDy1cabdt",
+                "name": "res.body.v8",
+                "value": "isNotEmpty",
+                "enabled": true
+              },
+              {
+                "uid": "ExVmR0dNLaYZg74z3lBYK",
+                "name": "res.body.v9",
+                "value": "isUndefined",
+                "enabled": true
+              },
+              {
+                "uid": "C0npJ40Pw5Z9xxuvu2Phx",
+                "name": "res.body.v10",
+                "value": "isFalsy",
+                "enabled": true
+              },
+              {
+                "uid": "niiY2VG0fc8fuwVAZafb1",
+                "name": "res.body.v11",
+                "value": "isNumber",
+                "enabled": true
+              },
+              {
+                "uid": "apTN0kSDx7s8qhVpuxe5T",
+                "name": "res.body.v12",
+                "value": "isBoolean",
+                "enabled": true
+              },
+              {
+                "uid": "a36wADHFmC7tDZHQLiGd1",
+                "name": "res.body.v13",
+                "value": "lte 1e3",
+                "enabled": true
+              },
+              {
+                "uid": "ZqqSfvckavdUCHPetRr6m",
+                "name": "res.body.v14",
+                "value": "gt abc",
+                "enabled": true
+              },
+              {
+                "uid": "Bdrv29Jc57Mr2BbyUBXT9",
+                "name": "(1+1)",
+                "value": "eq 2",
+                "enabled": true
+              }
+            ],
+            "tests": "",
+            "docs": "Masuk dengan user.\n\n```js\nconst a = 1 < 2;\n```\n\n## Catatan\n* pakai `{{user}}`"
+          }
+        },
+        {
+          "uid": "jzMXG0ghf9vJzCdzw5McL",
+          "name": "Who am I?",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "{{baseUrl}}/auth/me/",
+            "method": "get",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "const req = 1; req.setHeader(\"a\", \"b\")",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "pm.test(\"ok\", function () { pm.response.to.have.status(200); });",
+            "docs": ""
+          }
+        }
+      ]
+    },
+    {
+      "uid": "7nOGNiIrSWPeGhJKylx22",
+      "name": "Users & Roles",
+      "type": "folder",
+      "seq": 2,
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "apikey",
+            "apikey": {
+              "key": "X-Api-Key",
+              "value": "k-123",
+              "placement": "header"
+            }
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        },
+        "docs": ""
+      },
+      "items": [
+        {
+          "uid": "JOcwQOqg6XKSEC1OmjlwK",
+          "name": "Nested ünïcode Ä",
+          "type": "folder",
+          "seq": 1,
+          "root": {
+            "request": {
+              "headers": [],
+              "auth": {
+                "mode": "none"
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": [
+            {
+              "uid": "tnG52Fl81YCxZWhm8NFeK",
+              "name": "Get user by id",
+              "type": "http-request",
+              "seq": 1,
+              "request": {
+                "url": "{{baseUrl}}/users/:userId/posts/:postId?expand=true&page={{page}}",
+                "method": "GET",
+                "headers": [
+                  {
+                    "uid": "yfPUfJ8mVJMZBqbQRZrnI",
+                    "name": "Accept",
+                    "value": "application/json",
+                    "enabled": true
+                  },
+                  {
+                    "uid": "fMOVPdm8aeGZAMpgfVdhL",
+                    "name": "X-Trace",
+                    "value": "{{traceId}}",
+                    "enabled": true
+                  },
+                  {
+                    "uid": "ajgrNgoIMv0ZkX96lb0fN",
+                    "name": "X-Disabled",
+                    "value": "no",
+                    "enabled": false
+                  }
+                ],
+                "params": [
+                  {
+                    "uid": "EntYbjkkenHieZu3fchUq",
+                    "name": "expand",
+                    "value": "true",
+                    "enabled": true,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "t701N7BUPXuwQdkclCRTY",
+                    "name": "page",
+                    "value": "{{page}}",
+                    "enabled": true,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "bjK4mkcA5u84JQxXb5yOQ",
+                    "name": "debug",
+                    "value": "1",
+                    "enabled": false,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "4gPwiNxZfBe3edTq5UQKO",
+                    "name": "trace",
+                    "value": "",
+                    "enabled": false,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "CsWnTQCXqCsDyYhpvlXn3",
+                    "name": "userId",
+                    "value": "42",
+                    "enabled": true,
+                    "type": "path"
+                  },
+                  {
+                    "uid": "g324IsKfC7kCLcRLFbdyg",
+                    "name": "postId",
+                    "value": "{{postId}}",
+                    "enabled": true,
+                    "type": "path"
+                  }
+                ],
+                "body": {
+                  "mode": "none",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            },
+            {
+              "uid": "SDbd9B8c0ghK0xoG5iYD2",
+              "name": "Ping (inherit none)",
+              "type": "http-request",
+              "seq": 2,
+              "request": {
+                "url": "https://api.example.com:8443/ping",
+                "method": "HEAD",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "none",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            }
+          ]
+        },
+        {
+          "uid": "WCVRxLRlbqxNzwB32Lwpv",
+          "name": "Upload avatar",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "{{baseUrl}}/users/{{userId}}/avatar",
+            "method": "PUT",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "multipartForm",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": [
+                {
+                  "uid": "jaG7MYhNB0aDS5Rnjig0h",
+                  "type": "text",
+                  "name": "caption",
+                  "value": "Foto {{user}}",
+                  "enabled": true
+                },
+                {
+                  "uid": "efSDzC3RHqmt6nCUgOftu",
+                  "type": "file",
+                  "name": "file",
+                  "value": [],
+                  "enabled": true
+                },
+                {
+                  "uid": "VUOBLnOOaB0eqngc1B0aD",
+                  "type": "text",
+                  "name": "off",
+                  "value": "x",
+                  "enabled": false
+                },
+                {
+                  "uid": "Tihvdg2zvAZmc7taqah4U",
+                  "type": "text",
+                  "name": "password",
+                  "value": "p@ss",
+                  "enabled": true
+                }
+              ]
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "NKiJksXK6ddFz8uMW3I2X",
+          "name": "Update profile (form)",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "{{baseUrl}}/users/me",
+            "method": "PATCH",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "formUrlEncoded",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [
+                {
+                  "uid": "UMoWXLSMqV9wpIZEz5XzL",
+                  "name": "name",
+                  "value": "Budi",
+                  "enabled": true
+                },
+                {
+                  "uid": "QPewy7od5cVagp0ba5dqM",
+                  "name": "age",
+                  "value": "30",
+                  "enabled": true
+                },
+                {
+                  "uid": "feVU6KcLHaZ9O0QFBCWRc",
+                  "name": "token",
+                  "value": "zzz",
+                  "enabled": true
+                },
+                {
+                  "uid": "wSErOrJJCRCzKabQs0hMV",
+                  "name": "hidden",
+                  "value": "h",
+                  "enabled": false
+                }
+              ],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "{{token}}"
+              }
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "3WISZSFzB3FH3pjr1Bq5E",
+          "name": "Delete user",
+          "type": "http-request",
+          "seq": 4,
+          "request": {
+            "url": "http://localhost:3000/users/:id",
+            "method": "DELETE",
+            "headers": [],
+            "params": [
+              {
+                "uid": "neJC9JA395v4yRCmeYkLu",
+                "name": "id",
+                "value": "abc",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "apikey",
+              "apikey": {
+                "key": "api_key",
+                "value": "qqq",
+                "placement": "queryparams"
+              }
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ]
+    },
+    {
+      "uid": "9X1d3Kre1Lbnoly64Eq6M",
+      "name": "Echo text",
+      "type": "http-request",
+      "seq": 3,
+      "request": {
+        "url": "{{baseUrl}}/echo",
+        "method": "POST",
+        "headers": [
+          {
+            "uid": "vSxaLpg0ESEzN7cMaGOKp",
+            "name": "content-type",
+            "value": "text/plain",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "text",
+          "json": null,
+          "text": "hello\nworld",
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "bearer",
+          "bearer": {
+            "token": "literal-token"
+          }
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "w5bSMXmUaqpvBjffon5TQ",
+      "name": "Echo XML",
+      "type": "http-request",
+      "seq": 4,
+      "request": {
+        "url": "{{baseUrl}}/echo.xml",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "xml",
+          "json": null,
+          "text": null,
+          "xml": "<a x=\"1\">'q' & b</a>",
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "emnic0IzqZXnho0LGBBjx",
+      "name": "Raw JSON-ish",
+      "type": "http-request",
+      "seq": 5,
+      "request": {
+        "url": "{{baseUrl}}/raw",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{ \"a\": {{obj}}, broken",
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "const x = require(\"fs\");",
+          "res": "bru.runner.skipRequest()"
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "O1GjMx6Za4XaWI2njCXCo",
+      "name": "123 options!",
+      "type": "http-request",
+      "seq": 6,
+      "request": {
+        "url": "/relative/path//double/",
+        "method": "OPTIONS",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": "Relatif"
+      }
+    },
+    {
+      "uid": "GHFDJC3M1Bh9qIFf5tUt9",
+      "name": "Trace method",
+      "type": "http-request",
+      "seq": 7,
+      "request": {
+        "url": "{{otherHost}}/trace",
+        "method": "TRACE",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "0kTSzt8VB0WmJeJx9rjz1",
+      "name": "CRLF script",
+      "type": "http-request",
+      "seq": 8,
+      "request": {
+        "url": "example.com/no-proto",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "bru.setVar(\"a\", 1);\r\nconsole.log(1)\rnext",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "   ",
+        "docs": ""
+      }
+    }
+  ],
+  "environments": [
+    {
+      "uid": "D5oce0lXkuf159IfSChQV",
+      "name": "Dev",
+      "variables": [
+        {
+          "uid": "8trNFw4YdimQjHdxf7B0G",
+          "name": "baseUrl",
+          "value": "http://localhost:8080",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        },
+        {
+          "uid": "yCqw3EQ7ZYytGoFhRpMrv",
+          "name": "token",
+          "value": "",
+          "enabled": true,
+          "secret": true,
+          "type": "text"
+        },
+        {
+          "uid": "7SJAvfwX0AVuu7HXng9uO",
+          "name": "user",
+          "value": "dev",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        },
+        {
+          "uid": "xzyq6MSMqO5xUqCBjxrFg",
+          "name": "userId",
+          "value": "7",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        },
+        {
+          "uid": "KVk4CQUnjOc0452slHM2g",
+          "name": "postId",
+          "value": "99",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        },
+        {
+          "uid": "GScQ7aMG59zS7ZQzQnyWc",
+          "name": "off",
+          "value": "x",
+          "enabled": false,
+          "secret": false,
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "uid": "593PIktJLC2CLDaskgwkB",
+      "name": "Prod",
+      "variables": [
+        {
+          "uid": "RU559UDfsalPJgJ0QsGEJ",
+          "name": "baseUrl",
+          "value": "https://prod.toko.id",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        },
+        {
+          "uid": "FpXFadvvSPc5TgZ9UvKYf",
+          "name": "password",
+          "value": "pw",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "root": {
+    "request": {
+      "headers": [
+        {
+          "uid": "HnF0xahyFuMjhaob5fqHA",
+          "name": "X-Client",
+          "value": "ringan",
+          "enabled": true
+        },
+        {
+          "uid": "14pULlsEKo3YEim4P6UGm",
+          "name": "Authorization",
+          "value": "{{auth}}",
+          "enabled": true
+        },
+        {
+          "uid": "fB3Am07STM7gVsxbOFr6R",
+          "name": "X-Col-Off",
+          "value": "v",
+          "enabled": false
+        },
+        {
+          "uid": "PgrlbMBLTL0UDXU2ERMJe",
+          "name": "X-Quote",
+          "value": "it's \"q\"",
+          "enabled": true
+        }
+      ],
+      "auth": {
+        "mode": "bearer",
+        "bearer": {
+          "token": "{{token}}"
+        }
+      },
+      "vars": {
+        "req": [
+          {
+            "uid": "whiiGSCaGJ2a1vXcHKM6m",
+            "name": "baseUrl",
+            "value": "https://api.toko.id/v2/",
+            "enabled": true
+          },
+          {
+            "uid": "sKwIiNvtLeSiwIGNFPbyn",
+            "name": "page",
+            "value": "2",
+            "enabled": true
+          },
+          {
+            "uid": "qc8eZYmCZpKItIC5rTTBf",
+            "name": "tenant",
+            "value": "acme",
+            "enabled": true
+          },
+          {
+            "uid": "Of70GkKU9RxWKKw5wSwqN",
+            "name": "apiSecret",
+            "value": "s3cr3t",
+            "enabled": true
+          },
+          {
+            "uid": "RVPQBCxwUIjxK6MXwY9QI",
+            "name": "disabledVar",
+            "value": "x",
+            "enabled": false
+          },
+          {
+            "uid": "vDxgYyHFdWbIf6nAD5vfB",
+            "name": "page",
+            "value": "3",
+            "enabled": true
+          }
+        ]
+      },
+      "script": {
+        "req": "bru.setVar(\"ts\", Date.now());",
+        "res": ""
+      },
+      "tests": "test(\"col\", () => expect(res.status).to.be.below(500));"
+    }
+  },
+  "brunoConfig": {
+    "version": "1",
+    "name": "Toko: API / v2*",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "info": {
+    "_postman_id": "d25ef82e-07e0-4152-9928-4aaa68a69935",
+    "name": "Server vars",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "A",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{api}}/a",
+          "host": [
+            "{{api}}"
+          ],
+          "path": [
+            "a"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "B",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{ api }}/b",
+          "host": [
+            "{{ api }}"
+          ],
+          "path": [
+            "b"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "C",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{empty}}/c",
+          "host": [
+            "{{empty}}"
+          ],
+          "path": [
+            "c"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "D",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://x.io",
+          "protocol": "https",
+          "host": [
+            "x",
+            "io"
+          ],
+          "path": []
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Empty folder",
+      "item": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "empty",
+      "value": ""
+    }
+  ]
+}

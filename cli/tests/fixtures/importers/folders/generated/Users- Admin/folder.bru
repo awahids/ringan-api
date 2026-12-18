@@ -1,0 +1,29 @@
+meta {
+  name: Users: Admin
+  seq: 4
+}
+
+headers {
+  X-Folder: yes
+}
+
+auth {
+  mode: basic
+}
+
+auth:basic {
+  username: u
+  password: p:w
+}
+
+script:pre-request {
+  // folder pre
+}
+
+script:post-response {
+  // folder post
+}
+
+docs {
+  Folder docs
+}

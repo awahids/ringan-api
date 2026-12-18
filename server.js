@@ -21,10 +21,6 @@ const ai = require('./lib/ai');
 const updates = require('./lib/updates');
 const { safeName } = require('./lib/bru-writer');
 
-// Available when the server runs inside the Electron shell (native folder picker, reveal in explorer).
-let electron = null;
-try { if (process.versions.electron) electron = require('electron'); } catch {}
-
 const VERSION = require('./package.json').version;
 const HOST = '127.0.0.1';
 const START_PORT = Number(process.env.PORT) || 4877;
@@ -192,13 +188,8 @@ async function handleApi(req, res, pathname) {
     writeStore(data);
     return sendJson(res, 200, { ok: true, fsErrors });
   }
-  if (pathname === '/api/fs/pick' && m === 'POST') {
-    if (!electron || !electron.dialog) return sendJson(res, 200, { unsupported: true });
-    const { title } = await readJson(req);
-    const win = electron.BrowserWindow.getFocusedWindow() || electron.BrowserWindow.getAllWindows()[0];
-    const r = await electron.dialog.showOpenDialog(win, { title: title || 'Pilih folder', properties: ['openDirectory', 'createDirectory'] });
-    return sendJson(res, 200, { dir: r.canceled ? null : r.filePaths[0] });
-  }
+  // The desktop app picks folders natively in the page (Tauri dialog); the browser version types a path.
+  if (pathname === '/api/fs/pick' && m === 'POST') return sendJson(res, 200, { unsupported: true });
   if (pathname === '/api/fs/save-as' && m === 'POST') {
     const { collection, dir } = await readJson(req);
     if (!collection || !dir || !path.isAbsolute(dir)) return sendJson(res, 400, { error: 'Path folder harus absolut, mis. C:\projects\api-tests' });
@@ -307,7 +298,6 @@ async function handleApi(req, res, pathname) {
   if (pathname === '/api/fs/reveal' && m === 'POST') {
     const { dir } = await readJson(req);
     if (!dir || !fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return sendJson(res, 400, { error: 'Folder tidak ditemukan' });
-    if (electron && electron.shell) { await electron.shell.openPath(dir); return sendJson(res, 200, { ok: true }); }
     const { spawn } = require('child_process');
     const cmd = process.platform === 'win32' ? 'explorer' : process.platform === 'darwin' ? 'open' : 'xdg-open';
     try { spawn(cmd, [dir], { detached: true, stdio: 'ignore' }).unref(); } catch {}
@@ -404,7 +394,7 @@ function openApp(url) {
   }
 }
 
-/** Starts the local server (also used by the Electron shell). Resolves with { url, port, dataFile }. */
+/** Starts the local server. Resolves with { url, port, dataFile }. */
 function start({ port = START_PORT } = {}) {
   return new Promise((resolve, reject) => {
     PORT = port;
@@ -426,6 +416,12 @@ function start({ port = START_PORT } = {}) {
 module.exports = { start, VERSION };
 
 if (require.main === module) {
+  // Started by the desktop app: stop together with it (its pipe to our stdin closes when it exits).
+  if (process.env.RINGAN_DESKTOP) {
+    process.stdin.on('end', () => process.exit(0));
+    process.stdin.on('error', () => process.exit(0));
+    process.stdin.resume();
+  }
   if (args.has('--auto-exit')) {
     setInterval(() => {
       const idle = Date.now() - lastPing;

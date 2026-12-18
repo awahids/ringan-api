@@ -1,0 +1,114 @@
+{
+  "collections": [
+    {
+      "id": "5a330b2f-d019-472c-92c8-decfee72ff58",
+      "name": "BOM",
+      "items": [
+        {
+          "id": "252bf378-f4be-4a59-8fef-7521002e081f",
+          "type": "request",
+          "name": "x",
+          "method": "GET",
+          "url": "http://bom",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "BOM",
+      "version": "1",
+      "items": [
+        {
+          "uid": "IhaaPxARif5CAclVUjUlr",
+          "name": "x",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "http://bom",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "BOM",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

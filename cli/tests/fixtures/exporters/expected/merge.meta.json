@@ -1,0 +1,40 @@
+{
+  "bruno.json": {
+    "filename": "Merge.bruno.json",
+    "warnings": []
+  },
+  "postman.json": {
+    "filename": "Merge.postman_collection.json",
+    "warnings": []
+  },
+  "openapi.json": {
+    "filename": "Merge.openapi.json",
+    "warnings": [
+      "7 request memakai path+method yang sama dengan request lain; digabung ke satu operasi sebagai contoh (examples) body/response. Terbanyak: POST /orders (5 request), GET /orders (3 request), post /orders (2 request)."
+    ]
+  },
+  "openapi.yaml": {
+    "filename": "Merge.openapi.yaml",
+    "warnings": [
+      "7 request memakai path+method yang sama dengan request lain; digabung ke satu operasi sebagai contoh (examples) body/response. Terbanyak: POST /orders (5 request), GET /orders (3 request), post /orders (2 request)."
+    ]
+  },
+  "docs.html": {
+    "filename": "Merge.docs.html",
+    "warnings": [
+      "Belum ada response yang dikirim di sesi ini, jadi contoh response tidak ikut. Jalankan runner dulu agar dokumentasi berisi contoh response."
+    ]
+  },
+  "postman-noenv.json": {
+    "filename": "Merge.postman_collection.json",
+    "warnings": []
+  },
+  "openapi-samples": {
+    "warnings": [
+      "7 request memakai path+method yang sama dengan request lain; digabung ke satu operasi sebagai contoh (examples) body/response. Terbanyak: POST /orders (5 request), GET /orders (3 request), post /orders (2 request)."
+    ]
+  },
+  "docs-samples": {
+    "warnings": []
+  }
+}

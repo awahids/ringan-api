@@ -1,0 +1,1 @@
+curl https://example.com/login -d 'user=budi%20s&pass=a+b' -d 'x=%E0%A4%A' -u admin:pa:ss -A "Agent/1.0" -b "sid=1" -e https://ref.example --max-time 10 -o out.txt

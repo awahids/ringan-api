@@ -5,3 +5,6 @@ ringan-reports/
 *.log
 .env
 .env.*
+
+# Importer test fixture: a node_modules folder the importer must skip
+!cli/tests/fixtures/importers/folders/multi/api-a/node_modules/

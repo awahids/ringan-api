@@ -1,0 +1,29 @@
+headers {
+  X-Col: 1
+  ~X-Off: 0
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+vars:pre-request {
+  token: abc
+}
+
+script:pre-request {
+  console.log("col pre");
+}
+
+tests {
+  test("col", ()=>{});
+}
+
+docs {
+  Koleksi contoh
+  baris 2
+}

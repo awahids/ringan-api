@@ -1,0 +1,177 @@
+{
+  "collections": [
+    {
+      "id": "3da28c4e-0eae-460f-a308-d5536796397e",
+      "name": "cURL Import",
+      "items": [
+        {
+          "id": "521ab3f4-4e90-431f-93c9-0b3e1c915e09",
+          "type": "request",
+          "name": "POST /v1/users/:id",
+          "method": "POST",
+          "url": "https://api.example.com/v1/users/:id?active=true&x",
+          "params": [
+            {
+              "key": "active",
+              "value": "true",
+              "enabled": true
+            },
+            {
+              "key": "x",
+              "value": "",
+              "enabled": true
+            }
+          ],
+          "pathParams": [
+            {
+              "key": "id",
+              "value": "",
+              "enabled": true
+            }
+          ],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer abc.def",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "content": "{\n  \"10\": \"x\",\n  \"name\": \"Budi\",\n  \"age\": 30,\n  \"f\": 1.5\n}",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "cURL Import",
+      "version": "1",
+      "items": [
+        {
+          "uid": "SnukoPxoQPO8Cy05QS95x",
+          "name": "POST /v1/users/:id",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "https://api.example.com/v1/users/:id?active=true&x",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "MOH8d9BRWV6NJ9z8f0Dmw",
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              },
+              {
+                "uid": "JITgC3bZzSAeLWfDrM7C5",
+                "name": "Authorization",
+                "value": "Bearer abc.def",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "WiTNIoCCJ3KO6YcsrgF97",
+                "name": "active",
+                "value": "true",
+                "enabled": true,
+                "type": "query"
+              },
+              {
+                "uid": "Hhp6VmmVszotriLIDIRaI",
+                "name": "x",
+                "value": "",
+                "enabled": true,
+                "type": "query"
+              },
+              {
+                "uid": "7VHSeZ3f8ZpXVDtSMfxh6",
+                "name": "id",
+                "value": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"10\": \"x\",\n  \"name\": \"Budi\",\n  \"age\": 30,\n  \"f\": 1.5\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "cURL Import",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

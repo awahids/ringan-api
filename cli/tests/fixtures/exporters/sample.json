@@ -1,0 +1,135 @@
+{
+  "id": "id-1",
+  "name": "Contoh: JSONPlaceholder",
+  "items": [
+    {
+      "id": "id-2",
+      "type": "request",
+      "name": "List posts",
+      "method": "GET",
+      "url": "{{baseUrl}}/posts?_limit=5",
+      "params": [
+        {
+          "key": "_limit",
+          "value": "5",
+          "enabled": true
+        }
+      ],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [
+        {
+          "key": "res.status",
+          "value": "eq 200",
+          "enabled": true
+        },
+        {
+          "key": "res.body",
+          "value": "isArray",
+          "enabled": true
+        },
+        {
+          "key": "res.body.length",
+          "value": "eq 5",
+          "enabled": true
+        },
+        {
+          "key": "res.responseTime",
+          "value": "lt 5000",
+          "enabled": true
+        }
+      ],
+      "docs": "Contoh assertion tanpa kode di tab Assert."
+    },
+    {
+      "id": "id-3",
+      "type": "request",
+      "name": "Get post by id",
+      "method": "GET",
+      "url": "{{baseUrl}}/posts/:id",
+      "params": [],
+      "pathParams": [
+        {
+          "key": "id",
+          "value": "1",
+          "enabled": true
+        }
+      ],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "test(\"status 200\", () => {\n  expect(res.status).to.equal(200);\n});\n\ntest(\"punya field wajib\", () => {\n  expect(res.body).to.have.property(\"id\", 1);\n  expect(res.body.title).to.be.a(\"string\");\n});",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "id-4",
+      "type": "request",
+      "name": "Create post",
+      "method": "POST",
+      "url": "{{baseUrl}}/posts",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "json",
+        "content": "{\n  \"title\": \"Halo\",\n  \"body\": \"Dibuat dari Ringan API\",\n  \"userId\": 1\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "// simpan id untuk request berikutnya\nbru.setVar(\"newPostId\", res.body.id);",
+      "tests": "test(\"created\", () => {\n  expect(res.status).to.equal(201);\n  expect(res.body.title).to.equal(\"Halo\");\n});",
+      "asserts": [],
+      "docs": ""
+    }
+  ],
+  "headers": [],
+  "auth": {
+    "type": "none"
+  },
+  "vars": [],
+  "preScript": "",
+  "postScript": "",
+  "tests": "",
+  "docs": "",
+  "environments": [
+    {
+      "id": "id-5",
+      "name": "Public",
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "https://jsonplaceholder.typicode.com",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "activeEnvId": "id-5",
+  "source": null
+}

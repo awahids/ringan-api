@@ -1,0 +1,115 @@
+{
+  "collections": [
+    {
+      "id": "e3aed7f8-aeec-4c9b-b772-dba0c7272cb6",
+      "name": "Imported",
+      "items": [
+        {
+          "id": "4f5765da-62e9-4e0f-bdcf-07ab29c18dd9",
+          "type": "request",
+          "name": "request",
+          "method": "GET",
+          "url": "https://example.com/g",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "request.bru"
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Imported",
+      "version": "1",
+      "items": [
+        {
+          "uid": "eSlq4yuI70rUTGaZBY3KZ",
+          "name": "request",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "https://example.com/g",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Imported",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

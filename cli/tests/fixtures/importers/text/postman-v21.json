@@ -1,0 +1,139 @@
+{
+  "info": {
+    "_postman_id": "abc",
+    "name": "Toko API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "event": [
+    { "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["console.log('pre');", "pm.variables.set('a', 1);"] } },
+    { "listen": "test", "script": { "exec": "pm.test('ok', () => {});" } },
+    { "listen": "test", "script": { "exec": ["", "  "] } }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://api.toko.id" },
+    { "key": "num", "value": 5 },
+    { "key": "obj", "value": { "b": 1, "a": [1, 2.5, true, null], "10": "x", "2": "y" } },
+    { "key": "off", "value": "x", "disabled": true },
+    { "key": "nothing" }
+  ],
+  "item": [
+    {
+      "name": "Produk",
+      "description": "Folder produk",
+      "auth": { "type": "noauth" },
+      "event": [{ "listen": "prerequest", "script": { "exec": ["// folder pre"] } }, { "listen": "test", "script": { "exec": ["// folder test"] } }],
+      "item": [
+        {
+          "name": "List produk",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "X-Off", "value": "1", "disabled": true }],
+            "url": {
+              "raw": "{{baseUrl}}/products?page=1&sort=name#frag",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [{ "key": "page", "value": "1" }, { "key": "sort", "value": "name" }, { "key": "hidden", "value": "yes", "disabled": true }]
+            },
+            "description": { "content": "Daftar produk", "type": "text/markdown" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', function () {", "  pm.response.to.have.status(200);", "});"] } }]
+        },
+        {
+          "name": "Detail produk",
+          "request": {
+            "method": "get",
+            "url": {
+              "protocol": "https",
+              "host": ["api", "toko", "id"],
+              "path": ["products", ":id"],
+              "query": [{ "key": "full", "value": null }, { "key": "x" }, { "key": "d", "value": "1", "disabled": true }],
+              "variable": [{ "key": "id", "value": "42" }, { "key": "n", "value": 7 }]
+            }
+          }
+        },
+        {
+          "name": "Sub folder",
+          "item": [
+            {
+              "name": "Buat produk",
+              "request": {
+                "method": "POST",
+                "auth": { "type": "basic", "basic": [{ "key": "username", "value": "admin" }, { "key": "password", "value": "pw" }] },
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"Kopi\"\n}", "options": { "raw": { "language": "json" } } },
+                "url": "{{baseUrl}}/products/:sku/:other?x=1",
+                "description": "Membuat produk"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Raw sniff json",
+      "request": { "method": "PUT", "body": { "mode": "raw", "raw": "  [1,2]" }, "url": "{{baseUrl}}/a" }
+    },
+    {
+      "name": "Raw xml",
+      "request": { "method": "PUT", "body": { "mode": "raw", "raw": "<a/>", "options": { "raw": { "language": "xml" } } }, "url": "{{baseUrl}}/b" }
+    },
+    {
+      "name": "Raw text",
+      "request": { "method": "PUT", "body": { "mode": "raw", "raw": "hello" }, "url": "{{baseUrl}}/c" }
+    },
+    {
+      "name": "Urlencoded",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "apikey", "apikey": [{ "key": "key", "value": "X-API-Key" }, { "key": "value", "value": "{{k}}" }, { "key": "in", "value": "query" }] },
+        "body": { "mode": "urlencoded", "urlencoded": [{ "key": "a", "value": "1" }, { "key": "b", "value": "2", "disabled": true }] },
+        "url": "{{baseUrl}}/form"
+      }
+    },
+    {
+      "name": "Formdata",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "oauth2", "oauth2": [] },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "/home/user/docs/report.pdf" },
+            { "key": "files", "type": "file", "src": ["C:\\a\\b.png", "c.png"] },
+            { "key": "nofile", "type": "file" },
+            { "key": "text", "value": "hi", "type": "text" },
+            { "key": "off", "value": "x", "disabled": true }
+          ]
+        },
+        "url": "{{baseUrl}}/upload"
+      }
+    },
+    {
+      "name": "GraphQL",
+      "request": {
+        "method": "POST",
+        "body": { "mode": "graphql", "graphql": { "query": "query { me { id } }", "variables": "{\"a\": 1}" } },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "GraphQL obj vars",
+      "request": {
+        "method": "POST",
+        "body": { "mode": "graphql", "graphql": { "query": "q", "variables": { "z": 1, "y": [1] } } },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "GraphQL bad vars",
+      "request": {
+        "method": "POST",
+        "body": { "mode": "graphql", "graphql": { "variables": "{not json" } },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    { "name": "String request", "request": "https://example.com/s?q=1" },
+    { "request": { "url": "" } }
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Rounding</title>
+<style>
+:root{--bg:#fff;--fg:#1c2026;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#dc2626;--soft:#f6f7f9}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--fg:#e5e7eb;--mut:#9aa3b2;--line:#2c313b;--ok:#4ade80;--bad:#f87171;--soft:#1b1e24}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px}
+h1{font-size:20px;margin:0 0 4px}.mut{color:var(--mut)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.st{border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--soft)}.st b{display:block;font-size:20px}
+.ok b,.r.ok .ic{color:var(--ok)}.fail b,.r.fail .ic{color:var(--bad)}
+details.r{border-bottom:1px solid var(--line)}summary{display:grid;grid-template-columns:20px 64px 1fr 50px 70px 50px;gap:8px;padding:8px 4px;cursor:pointer;align-items:center}
+.m{font-weight:700;font-size:12px}.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s,.t,.c{color:var(--mut);text-align:right}
+.d{padding:0 8px 12px 32px}.u{font-family:Consolas,monospace;font-size:12px;color:var(--mut);word-break:break-all}.e{color:var(--bad);font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap}
+ul{list-style:none;padding:0;margin:8px 0 0}li{padding:3px 0}li.ok{color:var(--ok)}li.fail{color:var(--bad)}
+@media (max-width:600px){summary{grid-template-columns:20px 50px 1fr 40px}.t,.c{display:none}}
+</style></head><body><main>
+<h1>Rounding</h1>
+<div class="mut">Environment: - · 01/07/2026, 06.59.59 · durasi 2.00 s</div>
+<div class="stats"><div class="st ok"><b>2</b>request lulus</div><div class="st fail"><b>0</b>request gagal</div><div class="st"><b>1/1</b>test lulus</div></div>
+
+    <details class="r ok">
+      <summary><span class="ic">✓</span><span class="m">GET</span><span class="n">r</span><span class="s">200</span><span class="t">3 ms</span><span class="c">1/1</span></summary>
+      <div class="d">
+        <div class="u">GET u</div>
+        
+        
+        <ul><li class="ok">✓ t</li></ul>
+      </div>
+    </details>
+    <details class="r ok">
+      <summary><span class="ic">✓</span><span class="m">GET</span><span class="n">big</span><span class="s">200</span><span class="t">1234568 ms</span><span class="c"></span></summary>
+      <div class="d">
+        <div class="u">GET u</div>
+        
+        
+        <ul></ul>
+      </div>
+    </details>
+</main></body></html>

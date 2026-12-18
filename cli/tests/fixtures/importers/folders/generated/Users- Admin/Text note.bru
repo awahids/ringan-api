@@ -1,0 +1,21 @@
+meta {
+  name: Text note
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/note
+  body: text
+  auth: inherit
+}
+
+body:text {
+  plain text
+}
+
+docs {
+  # Note
+
+    indented
+}

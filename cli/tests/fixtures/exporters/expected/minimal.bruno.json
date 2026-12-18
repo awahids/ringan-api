@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "items": [],
+  "environments": [],
+  "root": {
+    "request": {
+      "headers": [],
+      "auth": {
+        "mode": "none"
+      },
+      "vars": {
+        "req": []
+      },
+      "script": {
+        "req": "",
+        "res": ""
+      },
+      "tests": ""
+    }
+  },
+  "brunoConfig": {
+    "version": "1",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+meta {
+  name: ignored for collections
+  seq: 3
+}
+
+headers {
+  X-Trace: on
+  ~X-Debug: 1
+}
+
+auth {
+  mode: inherit
+}
+
+vars:pre-request {
+  host: localhost
+  ~unused: 1
+}
+
+vars:post-response {
+  saved: res.body.id
+  ~skipped: res.body.x
+  empty:
+}
+
+script:pre-request {
+  req.setHeader("a", "b");
+    deeper();
+}
+
+script:post-response {
+  console.log("done");
+}
+
+tests {
+  test("ok", function() {});
+}
+
+docs {
+  Collection **docs**
+}

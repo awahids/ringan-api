@@ -1,0 +1,266 @@
+{
+  "collections": [
+    {
+      "id": "33245ee4-6343-4800-a0ac-f87ad078527c",
+      "name": "Tiny YAML",
+      "items": [
+        {
+          "id": "9c8dd0f6-ec76-4d9c-aaf6-7ce5b9f3dfa8",
+          "type": "request",
+          "name": "GET /ping",
+          "method": "GET",
+          "url": "{{baseUrl}}/ping",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "responseSchemas": {
+            "200": {
+              "description": "tanpa body"
+            }
+          },
+          "schemaCheck": true,
+          "specKey": "GET /ping",
+          "specName": "GET /ping",
+          "specDocs": "",
+          "specBodyHash": "5b0e7b861bb78ddc",
+          "specParamKeys": []
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "",
+          "enabled": true
+        }
+      ],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null,
+      "openapi": {
+        "components": {
+          "schemas": {}
+        },
+        "definitions": {}
+      }
+    },
+    {
+      "id": "9c8d9a0b-d1f5-4f45-8600-81d6c4098d10",
+      "name": "Tiny",
+      "items": [
+        {
+          "id": "9fdcbb8e-1239-419b-844c-dbd967e7133b",
+          "type": "request",
+          "name": "Ping",
+          "method": "GET",
+          "url": "https://example.com/ping?x=1",
+          "params": [
+            {
+              "key": "x",
+              "value": "1",
+              "enabled": true
+            }
+          ],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Tiny YAML",
+      "version": "1",
+      "items": [
+        {
+          "uid": "ZMYoarIognUnPBnQgFXMH",
+          "name": "GET /ping",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{baseUrl}}/ping",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "ZhMGTMK69DAw6VosCtyPz",
+                "name": "baseUrl",
+                "value": "",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Tiny YAML",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    },
+    {
+      "name": "Tiny",
+      "version": "1",
+      "items": [
+        {
+          "uid": "JnUfNK1fncMX9UOSwDX9F",
+          "name": "Ping",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "https://example.com/ping?x=1",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "uid": "U2BCn2N7YatmgDWHRsAjP",
+                "name": "x",
+                "value": "1",
+                "enabled": true,
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Tiny",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

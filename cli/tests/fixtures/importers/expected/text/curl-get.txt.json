@@ -1,0 +1,152 @@
+{
+  "collections": [
+    {
+      "id": "d950def8-3862-4183-a29c-f06bec4e42c8",
+      "name": "cURL Import",
+      "items": [
+        {
+          "id": "95ce1902-d371-4d2b-b973-4a17ee2790dc",
+          "type": "request",
+          "name": "HEAD /search",
+          "method": "HEAD",
+          "url": "http://example.com/search?q=hello%20world%26more&plain&page=2",
+          "params": [
+            {
+              "key": "q",
+              "value": "hello%20world%26more",
+              "enabled": true
+            },
+            {
+              "key": "plain",
+              "value": "",
+              "enabled": true
+            },
+            {
+              "key": "page",
+              "value": "2",
+              "enabled": true
+            }
+          ],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "cURL Import",
+      "version": "1",
+      "items": [
+        {
+          "uid": "GFC2Msb6xtwcVVciRY071",
+          "name": "HEAD /search",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "http://example.com/search?q=hello%20world%26more&plain&page=2",
+            "method": "HEAD",
+            "headers": [],
+            "params": [
+              {
+                "uid": "haqAdA4u4llELBIb3tPGt",
+                "name": "q",
+                "value": "hello%20world%26more",
+                "enabled": true,
+                "type": "query"
+              },
+              {
+                "uid": "lok5c80OEJgKkR0yZTfnN",
+                "name": "plain",
+                "value": "",
+                "enabled": true,
+                "type": "query"
+              },
+              {
+                "uid": "h5AkxAWs4X0Yi5AFPGOtr",
+                "name": "page",
+                "value": "2",
+                "enabled": true,
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "cURL Import",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

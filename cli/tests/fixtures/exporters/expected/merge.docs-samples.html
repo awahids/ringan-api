@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Ringan API">
+<title>Merge — Dokumentasi API</title>
+<style>
+:root{--bg:#fff;--fg:#1d2330;--mut:#667085;--line:#e4e7ec;--panel:#f7f8fa;--acc:#0e9f6e;--code:#f2f4f7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--mut:#98a2b3;--line:#2a2f37;--panel:#1b1f25;--acc:#34d399;--code:#1f242c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:16px 10px}
+nav h1{font-size:16px;margin:0 6px 10px}nav input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);margin-bottom:10px}
+.nf{padding:6px 6px 2px calc(6px + var(--d,0)*12px);color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.nr{display:flex;gap:8px;align-items:center;padding:4px 6px 4px calc(6px + var(--d,0)*12px);border-radius:6px;color:var(--fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr:hover{background:var(--code)}
+main{padding:28px 36px;max-width:1000px}
+.m{display:inline-block;min-width:44px;font:700 11px/1.8 ui-monospace,Consolas,monospace;text-align:center;border-radius:4px;padding:0 4px;color:#fff;background:#667085}
+.m-GET{background:#0e9f6e}.m-POST{background:#d97706}.m-PUT{background:#2563eb}.m-PATCH{background:#7c3aed}.m-DELETE{background:#dc2626}.m-S{background:#0891b2}
+h2.folder{margin-top:40px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.ep{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.ep h3{margin:2px 0 8px;display:flex;gap:10px;align-items:center}.crumb{color:var(--mut);font-size:12px}
+.url code{display:block;padding:8px 10px;background:var(--code);border-radius:6px;word-break:break-all}
+h4{margin:16px 0 6px;font-size:13px}h4 small{color:var(--mut);font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;word-break:break-word}th{background:var(--panel)}
+pre{position:relative;background:var(--code);padding:10px 12px;border-radius:7px;overflow:auto;max-height:420px;font:12.5px/1.5 ui-monospace,Consolas,monospace}
+code{font-family:ui-monospace,Consolas,monospace}p code,td code,li code{background:var(--code);padding:1px 4px;border-radius:4px}
+.cp{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:5px;font-size:11px;padding:2px 8px;cursor:pointer}
+.st{padding:1px 7px;border-radius:9px;font-size:12px}.st.ok{background:#d1fae5;color:#065f46}.st.bad{background:#fee2e2;color:#991b1b}
+.meta{color:var(--mut)}.doc{margin:8px 0}.scn{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:12px 0}.scn a{color:inherit;text-decoration:none}.ex{color:var(--mut);font-size:12px}
+details summary{cursor:pointer;color:var(--mut);margin-top:10px}
+.hide{display:none!important}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;height:auto;max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px 16px}}
+@media print{nav{display:none}.wrap{display:block}.cp{display:none}pre{max-height:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<h1>Merge</h1>
+<input id="q" type="search" placeholder="Cari endpoint…" aria-label="Cari endpoint">
+<a class="nr" style="--d:0" href="#create-order-basic" data-k="post create order (basic) {{host}}/orders"><span class="m m-POST">POST</span>Create order (basic)</a>
+<a class="nr" style="--d:0" href="#create-order-bulk" data-k="post create order (bulk) {{host}}/orders?bulk=1"><span class="m m-POST">POST</span>Create order (bulk)</a>
+<a class="nr" style="--d:0" href="#create-order-bulk-2" data-k="post create order (bulk) {{host}}/orders/"><span class="m m-POST">POST</span>Create order (bulk)</a>
+<a class="nr" style="--d:0" href="#create-order-no-body" data-k="post create order (no body) {{host}}/orders"><span class="m m-post">post</span>Create order (no body)</a>
+<a class="nr" style="--d:0" href="#list-orders" data-k="get list orders {{host}}/orders"><span class="m m-GET">GET</span>List orders</a>
+<a class="nr" style="--d:0" href="#list-orders-again" data-k="get list orders again {{host}}/orders"><span class="m m-GET">GET</span>List orders again</a>
+<a class="nr" style="--d:0" href="#list-orders-2" data-k="get list orders {{host}}/orders"><span class="m m-GET">GET</span>List orders</a>
+<a class="nr" style="--d:0" href="#text-order" data-k="post text order {{host}}/orders"><span class="m m-POST">POST</span>Text order</a>
+<a class="nr" style="--d:0" href="#unicode-nai-ve-cafe" data-k="get unicode — naïve café {{host}}/café/{{ id }}"><span class="m m-GET">GET</span>Unicode — naïve café</a>
+<a class="nr" style="--d:0" href="#item" data-k="get  "><span class="m m-GET">GET</span></a>
+<a class="nr" style="--d:0" href="#yes" data-k="get yes {{host}}/x"><span class="m m-GET">GET</span>yes</a>
+<a class="nr" style="--d:0" href="#schemas-refs" data-k="get schemas &amp; refs {{host}}/refs"><span class="m m-GET">GET</span>Schemas &amp; refs</a>
+<a class="nr" style="--d:0" href="#sample-only" data-k="get sample only {{host}}/sample"><span class="m m-GET">GET</span>Sample only</a>
+<a class="nr" style="--d:0" href="#sample-with-schema" data-k="get sample with schema {{host}}/sample2"><span class="m m-GET">GET</span>Sample with schema</a>
+<a class="nr" style="--d:0" href="#create-order-basic-2" data-k="post create order (basic) {{host}}/orders"><span class="m m-POST">POST</span>Create order (basic)</a>
+</nav>
+<main>
+<h1>Merge</h1>
+<p class="meta">15 endpoint · dibuat 2026-12-17 08:30 UTC dengan Ringan API</p>
+
+<h4>Auth koleksi</h4><p>API key di header <code>X-Key ü</code> = <code>••••••</code></p>
+<h4>Variabel</h4><table><thead><tr><th>Nama</th><th>Nilai</th><th>Sumber</th></tr></thead><tbody><tr><td><code>host</code></td><td>{{proto}}://api.example.com</td><td>koleksi</td></tr><tr><td><code>proto</code></td><td>https</td><td>koleksi</td></tr><tr><td><code>id</code></td><td>5</td><td>koleksi</td></tr></tbody></table>
+<section class="ep" id="create-order-basic" data-k="post create order (basic) {{host}}/orders">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Create order (basic)</h3>
+<div class="url"><code>{{host}}/orders</code></div>
+<h4>Body <small>json</small></h4><pre><code>{
+  &quot;item&quot;: &quot;a&quot;,
+  &quot;qty&quot;: 1
+}</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{host}}/orders&#39; \
+  -H &#39;X-Key ü: ••••••&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data &#39;{&quot;item&quot;: &quot;a&quot;, &quot;qty&quot;: 1}&#39;</code></pre>
+<h4>Contoh response <span class="st ok">201</span></h4><pre><code>{
+  &quot;id&quot;: 9
+}</code></pre>
+<details><summary>Schema response 201</summary><pre><code>{
+  &quot;type&quot;: &quot;object&quot;
+}</code></pre></details>
+</section>
+<section class="ep" id="create-order-bulk" data-k="post create order (bulk) {{host}}/orders?bulk=1">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Create order (bulk)</h3>
+<div class="url"><code>{{host}}/orders?bulk=1</code></div>
+<h4>Header</h4><table><thead><tr><th>Nama</th><th>Nilai</th></tr></thead><tbody><tr><td><code>X-Bulk</code></td><td>yes</td></tr></tbody></table>
+<h4>Body <small>json</small></h4><pre><code>[
+  {
+    &quot;item&quot;: &quot;a&quot;
+  },
+  {
+    &quot;item&quot;: &quot;b&quot;
+  }
+]</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{host}}/orders&#39; \
+  -H &#39;X-Bulk: yes&#39; \
+  -H &#39;X-Key ü: ••••••&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data &#39;[{&quot;item&quot;: &quot;a&quot;}, {&quot;item&quot;: &quot;b&quot;}]&#39;</code></pre>
+</section>
+<section class="ep" id="create-order-bulk-2" data-k="post create order (bulk) {{host}}/orders/">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Create order (bulk)</h3>
+<div class="url"><code>{{host}}/orders/</code></div>
+<h4>Body <small>form-urlencoded</small></h4><table><thead><tr><th>Field</th><th>Nilai</th></tr></thead><tbody><tr><td><code>item</code></td><td>c</td></tr></tbody></table>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{host}}/orders/&#39; \
+  -H &#39;X-Key ü: ••••••&#39; \
+  --data-urlencode &#39;item=c&#39;</code></pre>
+</section>
+<section class="ep" id="create-order-no-body" data-k="post create order (no body) {{host}}/orders">
+<div class="crumb"></div>
+<h3><span class="m m-post">post</span> Create order (no body)</h3>
+<div class="url"><code>{{host}}/orders</code></div>
+<h4>Auth</h4><p>Tanpa auth</p>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X post &#39;{{host}}/orders&#39;</code></pre>
+</section>
+<section class="ep" id="list-orders" data-k="get list orders {{host}}/orders">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> List orders</h3>
+<div class="url"><code>{{host}}/orders</code></div>
+<div class="doc"><p>List</p></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{host}}/orders&#39; \
+  -H &#39;X-Key ü: ••••••&#39;</code></pre>
+<h4>Contoh response <span class="st bad">404</span></h4><pre><code>not json</code></pre>
+</section>
+<section class="ep" id="list-orders-again" data-k="get list orders again {{host}}/orders">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> List orders again</h3>
+<div class="url"><code>{{host}}/orders</code></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{host}}/orders&#39; \
+  -H &#39;X-Key ü: ••••••&#39;</code></pre>
+<details><summary>Schema response 200</summary><pre><code>{
+  &quot;type&quot;: &quot;array&quot;
+}</code></pre></details>
+<details><summary>Schema response 500</summary><pre><code>{
+  &quot;description&quot;: &quot;Error&quot;
+}</code></pre></details>
+</section>
+<section class="ep" id="list-orders-2" data-k="get list orders {{host}}/orders">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> List orders</h3>
+<div class="url"><code>{{host}}/orders</code></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{host}}/orders&#39; \
+  -H &#39;X-Key ü: ••••••&#39;</code></pre>
+</section>
+<section class="ep" id="text-order" data-k="post text order {{host}}/orders">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Text order</h3>
+<div class="url"><code>{{host}}/orders</code></div>
+<h4>Body <small>text</small></h4><pre><code>plain</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{host}}/orders&#39; \
+  -H &#39;X-Key ü: ••••••&#39; \
+  -H &#39;Content-Type: text/plain&#39; \
+  --data &#39;plain&#39;</code></pre>
+</section>
+<section class="ep" id="unicode-nai-ve-cafe" data-k="get unicode — naïve café {{host}}/café/{{ id }}">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> Unicode — naïve café</h3>
+<div class="url"><code>{{host}}/café/{{ id }}</code></div>
+<div class="doc"><p>Line one that is quite long and keeps going for a while so that it exceeds the line width of one hundred and twenty characters for sure.</p>
+<p>second line</p></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{host}}/café/{{ id }}&#39; \
+  -H &#39;X-Key ü: ••••••&#39;</code></pre>
+</section>
+<section class="ep" id="item" data-k="get  ">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> </h3>
+<div class="url"><code></code></div>
+<div class="doc"><p>yes</p></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;&#39; \
+  -H &#39;X-Key ü: ••••••&#39;</code></pre>
+</section>
+<section class="ep" id="yes" data-k="get yes {{host}}/x">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> yes</h3>
+<div class="url"><code>{{host}}/x</code></div>
+<div class="doc"><p>12:30</p></div>
+<h4>Body <small>json</small></h4><pre><code>{
+  &quot;2&quot;: &quot;two&quot;,
+  &quot;10&quot;: &quot;ten&quot;,
+  &quot;b&quot;: &quot;bee&quot;,
+  &quot;a&quot;: 0.1,
+  &quot;big&quot;: 1e+21,
+  &quot;small&quot;: 1e-7,
+  &quot;neg&quot;: -5,
+  &quot;str&quot;: &quot;# not comment&quot;,
+  &quot;colon&quot;: &quot;a: b&quot;,
+  &quot;lead&quot;: &quot; space&quot;,
+  &quot;multi&quot;: &quot;l1\nl2\n&quot;,
+  &quot;tab&quot;: &quot;a\tb&quot;,
+  &quot;empty&quot;: &quot;&quot;,
+  &quot;nul&quot;: &quot;null&quot;,
+  &quot;num&quot;: &quot;123&quot;,
+  &quot;float&quot;: &quot;1.5&quot;,
+  &quot;date&quot;: &quot;2024-01-01&quot;,
+  &quot;bool&quot;: &quot;true&quot;,
+  &quot;dash&quot;: &quot;- x&quot;,
+  &quot;quote&quot;: &quot;it&#39;s&quot;,
+  &quot;uni&quot;: &quot;éè 😀&quot;,
+  &quot;ctrl&quot;: &quot;\u0001&quot;,
+  &quot;nbsp&quot;: &quot;a b&quot;,
+  &quot;keep&quot;: &quot;x\n\n&quot;,
+  &quot;folded&quot;: &quot;word word word word word word word word word word word word word word word word word word word word word word word word word word word&quot;
+}</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{host}}/x&#39; \
+  -H &#39;X-Key ü: ••••••&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data &#39;{&quot;10&quot;: &quot;ten&quot;, &quot;2&quot;: &quot;two&quot;, &quot;b&quot;: &quot;bee&quot;, &quot;a&quot;: 0.1, &quot;big&quot;: 1e21, &quot;small&quot;: 0.0000001, &quot;neg&quot;: -5, &quot;str&quot;: &quot;# not comment&quot;, &quot;colon&quot;: &quot;a: b&quot;, &quot;lead&quot;: &quot; space&quot;, &quot;multi&quot;: &quot;l1\nl2\n&quot;, &quot;tab&quot;: &quot;a\tb&quot;, &quot;empty&quot;: &quot;&quot;, &quot;nul&quot;: &quot;null&quot;, &quot;num&quot;: &quot;123&quot;, &quot;float&quot;: &quot;1.5&quot;, &quot;date&quot;: &quot;2024-01-01&quot;, &quot;bool&quot;: &quot;true&quot;, &quot;dash&quot;: &quot;- x&quot;, &quot;quote&quot;: &quot;it&#39;\&#39;&#39;s&quot;, &quot;uni&quot;: &quot;éè 😀&quot;, &quot;ctrl&quot;: &quot;\u0001&quot;, &quot;nbsp&quot;: &quot;a b&quot;, &quot;keep&quot;: &quot;x\n\n&quot;, &quot;folded&quot;: &quot;word word word word word word word word word word word word word word word word word word word word word word word word word word word&quot;}&#39;</code></pre>
+</section>
+<section class="ep" id="schemas-refs" data-k="get schemas &amp; refs {{host}}/refs">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> Schemas &amp; refs</h3>
+<div class="url"><code>{{host}}/refs</code></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{host}}/refs&#39; \
+  -H &#39;X-Key ü: ••••••&#39;</code></pre>
+<details><summary>Schema response 0</summary><pre><code>{
+  &quot;type&quot;: &quot;string&quot;
+}</code></pre></details>
+<details><summary>Schema response 200</summary><pre><code>{
+  &quot;$ref&quot;: &quot;#/definitions/Order&quot;,
+  &quot;description&quot;: &quot;x&quot;
+}</code></pre></details>
+</section>
+<section class="ep" id="sample-only" data-k="get sample only {{host}}/sample">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> Sample only</h3>
+<div class="url"><code>{{host}}/sample</code></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{host}}/sample&#39; \
+  -H &#39;X-Key ü: ••••••&#39;</code></pre>
+<h4>Contoh response <span class="st ok">200</span></h4><pre><code>{
+  &quot;ok&quot;: true,
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 1
+    }
+  ]
+}</code></pre>
+</section>
+<section class="ep" id="sample-with-schema" data-k="get sample with schema {{host}}/sample2">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> Sample with schema</h3>
+<div class="url"><code>{{host}}/sample2</code></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{host}}/sample2&#39; \
+  -H &#39;X-Key ü: ••••••&#39;</code></pre>
+<h4>Contoh response <span class="st ok">200</span></h4><pre><code>[
+  1
+]</code></pre>
+<details><summary>Schema response 200</summary><pre><code>{
+  &quot;type&quot;: &quot;object&quot;
+}</code></pre></details>
+</section>
+<section class="ep" id="create-order-basic-2" data-k="post create order (basic) {{host}}/orders">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Create order (basic)</h3>
+<div class="url"><code>{{host}}/orders</code></div>
+<h4>Body <small>json</small></h4><pre><code>{
+  &quot;item&quot;: &quot;z&quot;
+}</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{host}}/orders&#39; \
+  -H &#39;X-Key ü: ••••••&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data &#39;{&quot;item&quot;: &quot;z&quot;}&#39;</code></pre>
+</section>
+
+</main>
+</div>
+<script>
+document.getElementById('q').addEventListener('input',function(e){var v=e.target.value.toLowerCase().trim();document.querySelectorAll('[data-k]').forEach(function(el){el.classList.toggle('hide',!!v&&el.getAttribute('data-k').indexOf(v)<0)});});
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('code').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin'},1200)},function(){});});});
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+meta {
+  name: Pengguna
+  seq: 1
+}
+
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: X-Key
+  value: {{key}}
+  placement: queryparams
+}

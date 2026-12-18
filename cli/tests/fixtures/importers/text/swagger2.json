@@ -1,0 +1,41 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Legacy" },
+  "host": "legacy.example.com",
+  "basePath": "/api/",
+  "schemes": ["http", "https"],
+  "securityDefinitions": { "basic": { "type": "basic" } },
+  "definitions": {
+    "User": { "type": "object", "properties": { "id": { "type": "integer" }, "name": { "type": "string" } } }
+  },
+  "paths": {
+    "/users": {
+      "post": {
+        "summary": "Create user",
+        "parameters": [{ "in": "body", "name": "body", "schema": { "$ref": "#/definitions/User" } }],
+        "responses": { "200": { "description": "ok", "schema": { "$ref": "#/definitions/User" } }, "default": { "description": "err" } }
+      },
+      "get": {
+        "parameters": [{ "in": "body", "name": "b" }],
+        "responses": { "200": { "description": "ok", "schema": { "type": "array", "items": { "$ref": "#/definitions/User" } } } }
+      }
+    },
+    "/upload": {
+      "post": {
+        "consumes": ["multipart/form-data"],
+        "parameters": [
+          { "in": "formData", "name": "file", "type": "file", "required": true },
+          { "in": "formData", "name": "desc", "type": "string", "default": "d" }
+        ]
+      }
+    },
+    "/form": {
+      "put": {
+        "parameters": [
+          { "in": "formData", "name": "a", "type": "string", "enum": ["x", "y"] },
+          { "in": "header", "name": "X-Req", "type": "string" }
+        ]
+      }
+    }
+  }
+}

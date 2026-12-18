@@ -1,0 +1,142 @@
+{
+  "collections": [
+    {
+      "id": "a29929b6-664d-4620-a87d-58d80da687bf",
+      "name": "Imported",
+      "items": [
+        {
+          "id": "e1e33771-3e36-49ad-a154-14f8ef17cf3a",
+          "type": "request",
+          "name": "Single",
+          "method": "GET",
+          "url": "https://example.com/single/:id",
+          "params": [],
+          "pathParams": [
+            {
+              "key": "id",
+              "value": "",
+              "enabled": true
+            }
+          ],
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "none"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "test(\"x\", () => {\n  expect(1).to.equal(1);\n});",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "request.bru"
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Imported",
+      "version": "1",
+      "items": [
+        {
+          "uid": "mBF02EYvpZPZz0GpnIqrf",
+          "name": "Single",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "https://example.com/single/:id",
+            "method": "GET",
+            "headers": [
+              {
+                "uid": "T4NTFz84vcadTGVtFtMGw",
+                "name": "Accept",
+                "value": "*/*",
+                "enabled": true
+              }
+            ],
+            "params": [
+              {
+                "uid": "ef9kOCO0PFzKu2Ay26tEu",
+                "name": "id",
+                "value": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "none"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "test(\"x\", () => {\n  expect(1).to.equal(1);\n});",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Imported",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

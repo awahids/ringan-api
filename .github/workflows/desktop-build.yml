@@ -1,8 +1,8 @@
-# Builds Ringan API desktop installers for Windows and macOS.
-#  - Manual run (Actions tab -> "Desktop build" -> Run workflow): installers are uploaded as workflow artifacts.
-#  - Pushing a version tag (v1.2.0, made by `npm run release -- 1.2.0`): additionally publishes a GitHub Release
-#    with the installers and the CHANGELOG.md notes. The app's update notification reads these releases.
-# Builds are unsigned unless signing secrets are configured.
+# Builds the Ringan API desktop app (Tauri) and the `ringan` CLI (Rust) for Windows and macOS.
+#  - Manual run (Actions tab -> "Desktop build" -> Run workflow): files are uploaded as workflow artifacts.
+#  - Pushing a version tag (v1.4.0, made by `npm run release -- 1.4.0`): additionally publishes a GitHub Release
+#    with the files and the CHANGELOG.md notes. The app's update notification reads these releases.
+# Builds are unsigned (macOS: ad-hoc signature).
 name: Desktop build
 
 on:
@@ -10,16 +10,19 @@ on:
   push:
     tags: ['v*']
 
+env:
+  NODE_RUNTIME: '22.21.1' # Node bundled inside the desktop app to run server.js
+
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: windows-latest
-            script: dist:win
-          - os: macos-latest
-            script: dist:mac
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, arch: x64, platform: win }
+          - { os: macos-latest, target: aarch64-apple-darwin, arch: arm64, platform: mac }
+          - { os: macos-latest, target: x86_64-apple-darwin, arch: x64, platform: mac }
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, arch: x64, platform: linux, cliOnly: true }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -27,40 +30,122 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            cli -> target
+            desktop -> target
+          key: ${{ matrix.target }}
       - name: Tag must match package.json version
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
           v=$(node -p "require('./package.json').version")
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME tidak sama dengan package.json ($v)"; exit 1; }
+          c=$(grep -m1 '^version' cli/Cargo.toml | cut -d'"' -f2)
+          [ "$c" = "$v" ] || { echo "cli/Cargo.toml ($c) tidak sama dengan package.json ($v)"; exit 1; }
       - run: npm ci
       - run: node test/smoke.js
-      - run: npm run ${{ matrix.script }}
-        env:
-          # Unsigned build; installers are uploaded as workflow artifacts (scripts use --publish never).
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      # macOS: the app must carry a valid (ad-hoc) signature, otherwise Apple Silicon Macs report it as "damaged".
-      - name: Verify macOS signature and launch the app
-        if: runner.os == 'macOS'
+        if: matrix.target != 'x86_64-apple-darwin'
+
+      # ---- CLI
+      - name: Test CLI
+        if: matrix.target != 'x86_64-apple-darwin'
+        working-directory: cli
+        run: cargo test --release --target ${{ matrix.target }}
+      - name: Build CLI
+        shell: bash
+        working-directory: cli
+        run: |
+          cargo build --release --target ${{ matrix.target }}
+          v=$(node -p "require('../package.json').version")
+          mkdir -p ../out
+          case "${{ matrix.platform }}" in
+            win)   cp target/${{ matrix.target }}/release/ringan.exe "../out/ringan-$v-windows-x64.exe" ;;
+            mac)   cp target/${{ matrix.target }}/release/ringan "../out/ringan-$v-macos-${{ matrix.arch }}" ;;
+            linux) cp target/${{ matrix.target }}/release/ringan "../out/ringan-$v-linux-x64" ;;
+          esac
+          ls -la ../out
+
+      # ---- Desktop app
+      - name: Node runtime for the app
+        if: ${{ !matrix.cliOnly }}
+        id: noderuntime
+        shell: bash
+        run: |
+          if [ "${{ matrix.platform }}" = "mac" ]; then
+            n="node-v$NODE_RUNTIME-darwin-${{ matrix.arch }}"
+            curl -fsSL "https://nodejs.org/dist/v$NODE_RUNTIME/$n.tar.gz" -o "$RUNNER_TEMP/node.tgz"
+            curl -fsSL "https://nodejs.org/dist/v$NODE_RUNTIME/SHASUMS256.txt" -o "$RUNNER_TEMP/SHASUMS256.txt"
+            (cd "$RUNNER_TEMP" && grep " $n.tar.gz\$" SHASUMS256.txt | sed "s# $n.tar.gz# node.tgz#" | shasum -a 256 -c -)
+            tar -xzf "$RUNNER_TEMP/node.tgz" -C "$RUNNER_TEMP"
+            echo "bin=$RUNNER_TEMP/$n/bin/node" >> "$GITHUB_OUTPUT"
+          else
+            n="node-v$NODE_RUNTIME-win-x64"
+            curl -fsSL "https://nodejs.org/dist/v$NODE_RUNTIME/$n.zip" -o "$RUNNER_TEMP/node.zip"
+            curl -fsSL "https://nodejs.org/dist/v$NODE_RUNTIME/SHASUMS256.txt" -o "$RUNNER_TEMP/SHASUMS256.txt"
+            (cd "$RUNNER_TEMP" && grep " $n.zip\$" SHASUMS256.txt | sed "s# $n.zip# node.zip#" | sha256sum -c -)
+            unzip -q "$RUNNER_TEMP/node.zip" -d "$RUNNER_TEMP"
+            echo "bin=$RUNNER_TEMP/$n/node.exe" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Stage app files
+        if: ${{ !matrix.cliOnly }}
+        run: node scripts/stage-desktop.js --target ${{ matrix.target }} --node "${{ steps.noderuntime.outputs.bin }}"
+      - name: Build app
+        if: ${{ !matrix.cliOnly }}
+        working-directory: desktop
+        shell: bash
+        run: npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.platform == 'win' && 'nsis' || 'app,dmg' }}
+      - name: Collect installers
+        if: ${{ !matrix.cliOnly }}
         shell: bash
         run: |
           set -e
-          for app in "dist/mac-arm64/Ringan API.app" "dist/mac/Ringan API.app"; do
-            echo "== $app"
+          v=$(node -p "require('./package.json').version")
+          b="desktop/target/${{ matrix.target }}/release/bundle"
+          if [ "${{ matrix.platform }}" = "win" ]; then
+            cp "$b"/nsis/*-setup.exe "out/RinganAPI-Setup-$v.exe"
+            # Portable: the app folder as a zip (no install; data stays in %APPDATA%\Ringan API\data).
+            p="$RUNNER_TEMP/RinganAPI-Portable-$v"
+            mkdir -p "$p"
+            r="desktop/target/${{ matrix.target }}/release"
+            cp "$r/ringan-desktop.exe" "$p/Ringan API.exe"
+            cp "$r/node.exe" "$p/node.exe"
+            cp -r desktop/app "$p/app"
+            echo "Ringan API portable" > "$p/.portable"
+            (cd "$RUNNER_TEMP" && 7z a -tzip -mx=9 "$GITHUB_WORKSPACE/out/RinganAPI-Portable-$v-win-x64.zip" "RinganAPI-Portable-$v" > /dev/null)
+          else
+            app="$b/macos/Ringan API.app"
+            codesign --force --deep --sign - "$app"
             codesign --verify --deep --strict --verbose=2 "$app"
-            codesign -dv "$app" 2>&1 | grep -E "Signature|Identifier|Format" || true
-          done
-          # Launch the native (arm64) build headless and run the built-in smoke test.
-          RINGAN_SMOKE=1 RINGAN_DATA="$RUNNER_TEMP/ringan-smoke" PORT=4999 \
-            "dist/mac-arm64/Ringan API.app/Contents/MacOS/Ringan API" 2>&1 | tee smoke.log
-          grep -q "SMOKE OK" smoke.log
+            cp "$b"/dmg/*.dmg "out/RinganAPI-$v-${{ matrix.arch }}.dmg"
+            ditto -c -k --keepParent "$app" "out/RinganAPI-$v-${{ matrix.arch }}-mac.zip"
+          fi
+          ls -la out
+      # The bundled Node must start the bundled server.
+      - name: Check bundled server starts
+        if: ${{ !matrix.cliOnly && matrix.target != 'x86_64-apple-darwin' }}
+        shell: bash
+        run: |
+          set -e
+          if [ "${{ matrix.platform }}" = "win" ]; then
+            node_bin="desktop/target/${{ matrix.target }}/release/node.exe"; app_dir="desktop/app"
+          else
+            c="desktop/target/${{ matrix.target }}/release/bundle/macos/Ringan API.app/Contents"
+            node_bin="$c/MacOS/node"; app_dir="$c/Resources/app"
+          fi
+          RINGAN_DATA="$RUNNER_TEMP/ringan-smoke" PORT=4999 "$node_bin" "$app_dir/server.js" --no-open > server.log 2>&1 &
+          for i in $(seq 1 30); do grep -q "berjalan di" server.log && break; sleep 1; done
+          cat server.log
+          curl -fsS http://127.0.0.1:4999/ | grep -q "ringan-token"
+          kill %1 || true
       - uses: actions/upload-artifact@v4
         with:
-          name: ringan-api-${{ matrix.os }}
-          path: |
-            dist/*.exe
-            dist/*.dmg
-            dist/*.zip
+          name: ringan-api-${{ matrix.target }}
+          path: out/*
           if-no-files-found: error
 
   release:

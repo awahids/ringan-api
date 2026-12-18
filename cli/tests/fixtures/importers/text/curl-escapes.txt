@@ -1,0 +1,1 @@
+curl "http://example.com/e" -H "X-Q: say \"hi\" \$HOME \n" -H X-B:\ spaced 'unclosed

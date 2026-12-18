@@ -1,0 +1,26 @@
+meta {
+  name: List posts
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/posts?_limit=5
+  body: none
+  auth: inherit
+}
+
+params:query {
+  _limit: 5
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+  res.body.length: eq 5
+  res.responseTime: lt 5000
+}
+
+docs {
+  Contoh assertion tanpa kode di tab Assert.
+}

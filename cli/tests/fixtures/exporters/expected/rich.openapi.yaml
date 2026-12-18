@@ -1,0 +1,495 @@
+openapi: 3.0.3
+info:
+  title: 'Toko: API / v2*'
+  version: 1.0.0
+  description: |-
+    Dokumentasi **Toko**.
+
+    ### Mulai
+    1. bukan list
+    - list <b>escape</b>
+servers:
+  - url: http://localhost:8080
+  - url: https://api.example.com:8443
+  - url: http://localhost:3000
+  - url: '{otherHost}'
+    description: isi variabel otherHost
+    variables:
+      otherHost:
+        default: http://localhost
+tags:
+  - name: Auth
+  - name: Users & Roles / Nested ünïcode Ä
+  - name: Users & Roles
+paths:
+  /auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Login
+      description: |-
+        Masuk dengan user.
+
+        ```js
+        const a = 1 < 2;
+        ```
+
+        ## Catatan
+        * pakai `{{user}}`
+      operationId: login
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+        - name: X-Folder
+          in: header
+          required: false
+          schema:
+            type: string
+          example: acme
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user:
+                  type: string
+                pass:
+                  type: string
+                remember:
+                  type: boolean
+                'n':
+                  type: number
+                list:
+                  type: array
+                  items:
+                    type: integer
+                when:
+                  type: string
+                  format: date-time
+                nil:
+                  nullable: true
+            example:
+              user: '{{user}}'
+              pass: '{{pass}}'
+              remember: true
+              'n': 1.5
+              list:
+                - 1
+                - 2
+              when: '2024-01-02T03:04:05Z'
+              nil: null
+      responses:
+        '200':
+          description: OK
+      security: []
+  /auth/me:
+    get:
+      tags:
+        - Auth
+      summary: Who am I?
+      operationId: whoAmI
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+        - name: X-Folder
+          in: header
+          required: false
+          schema:
+            type: string
+          example: acme
+      responses:
+        '200':
+          description: OK
+      security:
+        - basicAuth: []
+  /users/{userId}/posts/{postId}:
+    get:
+      tags:
+        - Users & Roles / Nested ünïcode Ä
+      summary: Get user by id
+      operationId: getUserById
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 42
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 99
+        - name: expand
+          in: query
+          required: false
+          schema:
+            type: string
+          example: 'true'
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+          example: 3
+        - name: debug
+          in: query
+          required: false
+          schema:
+            type: integer
+          example: 1
+          description: (nonaktif di koleksi)
+        - name: trace
+          in: query
+          required: false
+          schema:
+            type: string
+          description: (nonaktif di koleksi)
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+        - name: X-Trace
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Status 200
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  owner:
+                    $ref: '#/components/schemas/User'
+        '404':
+          description: Tidak ada
+        default:
+          description: Respons lain
+          content:
+            application/json:
+              schema:
+                type: string
+      security: []
+  /ping:
+    head:
+      tags:
+        - Users & Roles / Nested ünïcode Ä
+      summary: Ping (inherit none)
+      operationId: pingInheritNone
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      responses:
+        '200':
+          description: OK
+      security: []
+  /users/{userId}/avatar:
+    put:
+      tags:
+        - Users & Roles
+      summary: Upload avatar
+      operationId: uploadAvatar
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 7
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                caption:
+                  type: string
+                file:
+                  type: string
+                  format: binary
+                'off':
+                  type: string
+                password:
+                  type: string
+            example:
+              caption: Foto dev
+              'off': x
+              password: p@ss
+      responses:
+        '200':
+          description: OK
+      security:
+        - apiKey_X-Api-Key: []
+  /users/me:
+    patch:
+      tags:
+        - Users & Roles
+      summary: Update profile (form)
+      operationId: updateProfileForm
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                age:
+                  type: string
+                token:
+                  type: string
+                hidden:
+                  type: string
+            example:
+              name: Budi
+              age: '30'
+              token: zzz
+              hidden: h
+      responses:
+        '200':
+          description: OK
+  /users/{id}:
+    delete:
+      tags:
+        - Users & Roles
+      summary: Delete user
+      operationId: deleteUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: abc
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      responses:
+        '200':
+          description: OK
+      security:
+        - apiKey_api_key: []
+  /echo:
+    post:
+      summary: Echo text
+      operationId: echoText
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+            example: |-
+              hello
+              world
+      responses:
+        '200':
+          description: OK
+  /echo.xml:
+    post:
+      summary: Echo XML
+      operationId: echoXML
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      requestBody:
+        required: true
+        content:
+          application/xml:
+            schema:
+              type: string
+            example: <a x="1">'q' & b</a>
+      responses:
+        '200':
+          description: OK
+  /raw:
+    post:
+      summary: Raw JSON-ish
+      operationId: rawJSONIsh
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example: '{ "a": {{obj}}, broken'
+      responses:
+        '200':
+          description: OK
+  /relative/path/double:
+    options:
+      summary: 123 options!
+      description: Relatif
+      operationId: 123Options
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      responses:
+        '200':
+          description: OK
+  /example.com/no-proto:
+    get:
+      summary: CRLF script
+      operationId: cRLFScript
+      parameters:
+        - name: X-Client
+          in: header
+          required: false
+          schema:
+            type: string
+          example: ringan
+        - name: X-Quote
+          in: header
+          required: false
+          schema:
+            type: string
+          example: it's "q"
+      responses:
+        '200':
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    basicAuth:
+      type: http
+      scheme: basic
+    apiKey_X-Api-Key:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+    apiKey_api_key:
+      type: apiKey
+      in: query
+      name: api_key
+security:
+  - bearerAuth: []

@@ -4,16 +4,14 @@
   "version": "1.3.0",
   "description": "API client lokal yang ringan, tanpa login. Kompatibel dengan koleksi Bruno, Postman v2.x, OpenAPI, dan cURL.",
   "author": "Ringan API",
-  "main": "electron/main.js",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "desktop": "electron .",
-    "test": "node test/smoke.js",
-    "icon": "electron scripts/make-icon.js",
-    "dist:win": "electron-builder --win nsis portable --x64 --publish never",
-    "dist:mac": "electron-builder --mac dmg zip --x64 --arm64 --publish never",
-    "dist:linux": "electron-builder --linux AppImage --publish never",
-    "cli": "node bin/ringan.js",
+    "desktop": "node scripts/stage-desktop.js && cd desktop && tauri dev",
+    "test": "node test/smoke.js && cd cli && cargo test",
+    "cli": "cd cli && cargo run --release --",
+    "build:cli": "cd cli && cargo build --release",
+    "dist:desktop": "node scripts/stage-desktop.js && cd desktop && tauri build",
     "release": "node scripts/release.js"
   },
   "engines": {
@@ -21,55 +19,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "electron": "^45.5.0",
-    "electron-builder": "^26.18.0"
-  },
-  "build": {
-    "appId": "id.ringan.api",
-    "productName": "Ringan API",
-    "directories": {
-      "output": "dist",
-      "buildResources": "build"
-    },
-    "files": [
-      "electron/**",
-      "lib/**",
-      "public/**",
-      "server.js",
-      "package.json",
-      "CHANGELOG.md"
-    ],
-    "asar": true,
-    "win": {
-      "icon": "build/icon.png",
-      "signExecutable": false
-    },
-    "nsis": {
-      "oneClick": false,
-      "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "shortcutName": "Ringan API",
-      "artifactName": "RinganAPI-Setup-${version}.${ext}"
-    },
-    "portable": {
-      "artifactName": "RinganAPI-Portable-${version}.${ext}"
-    },
-    "mac": {
-      "icon": "build/icon.png",
-      "category": "public.app-category.developer-tools",
-      "identity": "-",
-      "artifactName": "RinganAPI-${version}-${arch}.${ext}",
-      "hardenedRuntime": false,
-      "gatekeeperAssess": false
-    },
-    "linux": {
-      "icon": "build/icon.png",
-      "category": "Development"
-    }
-  },
-  "bin": {
-    "ringan": "bin/ringan.js"
+    "@tauri-apps/cli": "^2.13.1"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0"

@@ -1,0 +1,12 @@
+meta {
+  name: Beta request
+  seq: 1
+}
+delete {
+  url: {{base}}/items/:itemId/sub/:sub_id
+  body: xml
+  auth: inherit
+}
+body:xml {
+  <a/>
+}

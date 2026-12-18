@@ -1,0 +1,24 @@
+{
+  "info": { "name": "Lama v2.0", "schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json" },
+  "auth": { "type": "basic", "basic": { "username": "u", "password": "p" } },
+  "item": [
+    {
+      "name": "Bearer obj",
+      "request": {
+        "url": "https://example.com/v2",
+        "method": "POST",
+        "auth": { "type": "bearer", "bearer": { "token": "tok" } },
+        "header": [{ "key": "Content-Type", "value": "text/plain" }],
+        "body": { "mode": "raw", "raw": "plain" }
+      }
+    },
+    {
+      "name": "Apikey obj",
+      "request": { "url": "https://example.com/k", "auth": { "type": "apikey", "apikey": { "key": "k", "value": "v", "in": "header" } } }
+    },
+    {
+      "name": "Weird url object",
+      "request": { "url": { "host": "example.com", "path": "a/b", "query": [] } }
+    }
+  ]
+}

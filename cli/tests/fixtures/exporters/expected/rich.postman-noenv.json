@@ -1,0 +1,747 @@
+{
+  "info": {
+    "_postman_id": "524ca687-9dcd-44ba-9bd9-3625eae3462b",
+    "name": "Toko: API / v2*",
+    "description": "Dokumentasi **Toko**.\n\n### Mulai\n1. bukan list\n- list <b>escape</b>",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+                  "const res = (() => { let body; try { body = pm.response.json(); } catch (e) { body = pm.response.text(); } const getHeader = (n) => pm.response.headers.get(n);",
+                  "  const r = (path) => String(path).split(/[.[\\]]/).filter(Boolean).reduce((o, k) => (o == null ? undefined : o[k]), body);",
+                  "  return Object.assign(r, { status: pm.response.code, statusText: pm.response.status, body, responseTime: pm.response.responseTime, headers: pm.response.headers.toObject(),",
+                  "    getStatus: () => pm.response.code, getBody: () => body, getHeader, getHeaders: () => pm.response.headers.toObject(), getResponseTime: () => pm.response.responseTime }); })();",
+                  "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+                  "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+                  "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+                  "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+                  "const test = pm.test; const expect = pm.expect;",
+                  "// --- script asli ---",
+                  "bru.setEnvVar(\"token\", res.body.token);",
+                  "",
+                  "// --- assertion dari Ringan (dibuat otomatis saat export) ---",
+                  "let __body; try { __body = pm.response.json(); } catch (e) { __body = pm.response.text(); }",
+                  "pm.test(\"res.status: eq 200\", () => { pm.expect(pm.response.code).to.eql(200); });",
+                  "pm.test(\"res.body.token: isString\", () => { pm.expect(__body.token).to.be.a('string'); });",
+                  "pm.test(\"res.headers.content-type: contains json\", () => { pm.expect(pm.response.headers.get(\"content-type\")).to.include(\"json\"); });",
+                  "pm.test(\"res.responseTime: lt 2000\", () => { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+                  "pm.test(\"res.body.items: length 3\", () => { pm.expect(__body.items).to.have.lengthOf(3); });",
+                  "pm.test(\"res.body.role: in admin, \\\"user\\\", 3\", () => { pm.expect([\"admin\", \"user\", 3]).to.deep.include(__body.role); });",
+                  "pm.test(\"res.body.age: between 1,99\", () => { pm.expect(__body.age).to.be.within(1, 99); });",
+                  "pm.test(\"res.body.name: matches ^A.*$\", () => { pm.expect(String(__body.name)).to.match(new RegExp(\"^A.*$\")); });",
+                  "pm.test(\"res.body.x: neq 'abc'\", () => { pm.expect(__body.x).to.not.eql(\"abc\"); });",
+                  "pm.test(\"res.body.obj: eq {\\\"a\\\":1}\", () => { pm.expect(__body.obj).to.eql({\"a\":1}); });",
+                  "pm.test(\"res.body.code: startsWith ERR\", () => { pm.expect(String(__body.code).startsWith(\"ERR\")).to.be.true; });",
+                  "pm.test(\"res.body.flag: isTruthy\", () => { pm.expect(__body.flag).to.be.ok; });",
+                  "pm.test(\"res.body.weird: !!odd value\", () => { pm.expect(__body.weird).to.eql(\"\"); });",
+                  "pm.test(\"res.body.gte: gte 0x10\", () => { pm.expect(__body.gte).to.be.at.least(16); });",
+                  "pm.test(\"res.body.single: between 5\", () => { pm.expect(__body.single).to.be.within(5, undefined); });",
+                  "pm.test(\"res.body.arr: notIn 1,2\", () => { pm.expect([1, 2]).to.not.deep.include(__body.arr); });",
+                  "pm.test(\"res.body.v: isJson\", () => { pm.expect(__body.v).to.be.an('object'); });",
+                  "pm.test(\"res.body.v2: isArray\", () => { pm.expect(__body.v2).to.be.an('array'); });",
+                  "pm.test(\"res.body.v3: isDefined\", () => { pm.expect(__body.v3).to.not.be.undefined; });",
+                  "pm.test(\"res.body.v4: notContains x\", () => { pm.expect(__body.v4).to.not.include(\"x\"); });",
+                  "pm.test(\"res.body.v5: endsWith \\\"z\\\"\", () => { pm.expect(String(__body.v5).endsWith(\"z\")).to.be.true; });",
+                  "pm.test(\"res.body.v6: notMatches \\\\d+\", () => { pm.expect(String(__body.v6)).to.not.match(new RegExp(\"\\\\d+\")); });",
+                  "pm.test(\"res.body.v7: isEmpty\", () => { pm.expect(__body.v7).to.be.empty; });",
+                  "pm.test(\"res.body.v8: isNotEmpty\", () => { pm.expect(__body.v8).to.not.be.empty; });",
+                  "pm.test(\"res.body.v9: isUndefined\", () => { pm.expect(__body.v9).to.be.undefined; });",
+                  "pm.test(\"res.body.v10: isFalsy\", () => { pm.expect(__body.v10).to.not.be.ok; });",
+                  "pm.test(\"res.body.v11: isNumber\", () => { pm.expect(__body.v11).to.be.a('number'); });",
+                  "pm.test(\"res.body.v12: isBoolean\", () => { pm.expect(__body.v12).to.be.a('boolean'); });",
+                  "pm.test(\"res.body.v13: lte 1e3\", () => { pm.expect(__body.v13).to.be.at.most(1000); });",
+                  "pm.test(\"res.body.v14: gt abc\", () => { pm.expect(__body.v14).to.be.above(NaN); });",
+                  "pm.test(\"(1+1): eq 2\", () => { pm.expect(((1+1))).to.eql(2); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer abc"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"{{user}}\",\n  \"pass\": {{pass}},\n  \"remember\": true,\n  \"n\": 1.5,\n  \"list\": [1, 2],\n  \"when\": \"2024-01-02T03:04:05Z\",\n  \"nil\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Masuk dengan user.\n\n```js\nconst a = 1 < 2;\n```\n\n## Catatan\n* pakai `{{user}}`"
+          },
+          "response": []
+        },
+        {
+          "name": "Who am I?",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const req = 1; req.setHeader(\"a\", \"b\")"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+                  "const res = (() => { let body; try { body = pm.response.json(); } catch (e) { body = pm.response.text(); } const getHeader = (n) => pm.response.headers.get(n);",
+                  "  const r = (path) => String(path).split(/[.[\\]]/).filter(Boolean).reduce((o, k) => (o == null ? undefined : o[k]), body);",
+                  "  return Object.assign(r, { status: pm.response.code, statusText: pm.response.status, body, responseTime: pm.response.responseTime, headers: pm.response.headers.toObject(),",
+                  "    getStatus: () => pm.response.code, getBody: () => body, getHeader, getHeaders: () => pm.response.headers.toObject(), getResponseTime: () => pm.response.responseTime }); })();",
+                  "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+                  "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+                  "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+                  "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+                  "const test = pm.test; const expect = pm.expect;",
+                  "// --- script asli ---",
+                  "pm.test(\"ok\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "get",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "basic",
+        "basic": [
+          {
+            "key": "username",
+            "value": "admin",
+            "type": "string"
+          },
+          {
+            "key": "password",
+            "value": "rahasia",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "console.log(\"folder pre\")"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+              "const res = (() => { let body; try { body = pm.response.json(); } catch (e) { body = pm.response.text(); } const getHeader = (n) => pm.response.headers.get(n);",
+              "  const r = (path) => String(path).split(/[.[\\]]/).filter(Boolean).reduce((o, k) => (o == null ? undefined : o[k]), body);",
+              "  return Object.assign(r, { status: pm.response.code, statusText: pm.response.status, body, responseTime: pm.response.responseTime, headers: pm.response.headers.toObject(),",
+              "    getStatus: () => pm.response.code, getBody: () => body, getHeader, getHeaders: () => pm.response.headers.toObject(), getResponseTime: () => pm.response.responseTime }); })();",
+              "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+              "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+              "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+              "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+              "const test = pm.test; const expect = pm.expect;",
+              "// --- script asli ---",
+              "bru.setVar(\"fromFolder\", res.status);",
+              "",
+              "test(\"folder ok\", () => expect(res.status).to.equal(200));"
+            ]
+          }
+        }
+      ],
+      "description": "# Auth\nLogin dan **token**.\n\n- langkah 1\n- langkah `2`\n\nLihat [docs](https://example.com/docs)."
+    },
+    {
+      "name": "Users & Roles",
+      "item": [
+        {
+          "name": "Nested ünïcode Ä",
+          "item": [
+            {
+              "name": "Get user by id",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Trace",
+                    "value": "{{traceId}}"
+                  },
+                  {
+                    "key": "X-Disabled",
+                    "value": "no",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/:userId/posts/:postId?expand=true&page={{page}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    ":userId",
+                    "posts",
+                    ":postId"
+                  ],
+                  "query": [
+                    {
+                      "key": "expand",
+                      "value": "true"
+                    },
+                    {
+                      "key": "page",
+                      "value": "{{page}}"
+                    },
+                    {
+                      "key": "debug",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "trace",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "userId",
+                      "value": "42"
+                    },
+                    {
+                      "key": "postId",
+                      "value": "{{postId}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Ping (inherit none)",
+              "request": {
+                "method": "HEAD",
+                "header": [],
+                "url": {
+                  "raw": "https://api.example.com:8443/ping",
+                  "protocol": "https",
+                  "host": [
+                    "api",
+                    "example",
+                    "com:8443"
+                  ],
+                  "path": [
+                    "ping"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "auth": {
+            "type": "noauth"
+          }
+        },
+        {
+          "name": "Upload avatar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}/avatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}",
+                "avatar"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "caption",
+                  "value": "Foto {{user}}",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "avatar.png"
+                },
+                {
+                  "key": "off",
+                  "value": "x",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "password",
+                  "value": "p@ss",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update profile (form)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Budi",
+                  "type": "text"
+                },
+                {
+                  "key": "age",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "token",
+                  "value": "zzz",
+                  "type": "text"
+                },
+                {
+                  "key": "hidden",
+                  "value": "h",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/users/:id",
+              "protocol": "http",
+              "host": [
+                "localhost:3000"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "abc"
+                }
+              ]
+            },
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "api_key",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "qqq",
+                  "type": "string"
+                },
+                {
+                  "key": "in",
+                  "value": "query",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {
+            "key": "key",
+            "value": "X-Api-Key",
+            "type": "string"
+          },
+          {
+            "key": "value",
+            "value": "k-123",
+            "type": "string"
+          },
+          {
+            "key": "in",
+            "value": "header",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Echo text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "content-type",
+            "value": "text/plain"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/echo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "echo"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "hello\nworld",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "literal-token",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Echo XML",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/echo.xml",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "echo.xml"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "<a x=\"1\">'q' & b</a>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Raw JSON-ish",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const x = require(\"fs\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+              "const res = (() => { let body; try { body = pm.response.json(); } catch (e) { body = pm.response.text(); } const getHeader = (n) => pm.response.headers.get(n);",
+              "  const r = (path) => String(path).split(/[.[\\]]/).filter(Boolean).reduce((o, k) => (o == null ? undefined : o[k]), body);",
+              "  return Object.assign(r, { status: pm.response.code, statusText: pm.response.status, body, responseTime: pm.response.responseTime, headers: pm.response.headers.toObject(),",
+              "    getStatus: () => pm.response.code, getBody: () => body, getHeader, getHeaders: () => pm.response.headers.toObject(), getResponseTime: () => pm.response.responseTime }); })();",
+              "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+              "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+              "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+              "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+              "const test = pm.test; const expect = pm.expect;",
+              "// --- script asli ---",
+              "bru.runner.skipRequest()"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/raw",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "raw"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"a\": {{obj}}, broken",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "123 options!",
+      "request": {
+        "method": "OPTIONS",
+        "header": [],
+        "url": {
+          "raw": "/relative/path//double/"
+        },
+        "description": "Relatif"
+      },
+      "response": []
+    },
+    {
+      "name": "Trace method",
+      "request": {
+        "method": "TRACE",
+        "header": [],
+        "url": {
+          "raw": "{{otherHost}}/trace",
+          "host": [
+            "{{otherHost}}"
+          ],
+          "path": [
+            "trace"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CRLF script",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+              "const req = { getUrl: () => pm.request.url.toString(), setUrl: (u) => pm.request.url.update(u), getMethod: () => pm.request.method, setMethod: (m) => { pm.request.method = m; },",
+              "  getHeader: (n) => pm.request.headers.get(n), setHeader: (n, v) => pm.request.headers.upsert({ key: n, value: String(v) }), deleteHeader: (n) => pm.request.headers.remove(n),",
+              "  getBody: () => { try { return JSON.parse(pm.request.body.raw); } catch (e) { return pm.request.body && pm.request.body.raw; } },",
+              "  setBody: (b) => { pm.request.body.update(typeof b === 'string' ? b : JSON.stringify(b)); } };",
+              "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+              "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+              "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+              "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+              "const test = pm.test; const expect = pm.expect;",
+              "// --- script asli ---",
+              "bru.setVar(\"a\", 1);",
+              "console.log(1)",
+              "next"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "example.com/no-proto"
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+          "const req = { getUrl: () => pm.request.url.toString(), setUrl: (u) => pm.request.url.update(u), getMethod: () => pm.request.method, setMethod: (m) => { pm.request.method = m; },",
+          "  getHeader: (n) => pm.request.headers.get(n), setHeader: (n, v) => pm.request.headers.upsert({ key: n, value: String(v) }), deleteHeader: (n) => pm.request.headers.remove(n),",
+          "  getBody: () => { try { return JSON.parse(pm.request.body.raw); } catch (e) { return pm.request.body && pm.request.body.raw; } },",
+          "  setBody: (b) => { pm.request.body.update(typeof b === 'string' ? b : JSON.stringify(b)); } };",
+          "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+          "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+          "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+          "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+          "const test = pm.test; const expect = pm.expect;",
+          "// --- script asli ---",
+          "// header koleksi dari Ringan",
+          "pm.request.headers.upsert({ key: \"X-Client\", value: pm.variables.replaceIn(\"ringan\") });",
+          "pm.request.headers.upsert({ key: \"Authorization\", value: pm.variables.replaceIn(\"{{auth}}\") });",
+          "pm.request.headers.upsert({ key: \"X-Quote\", value: pm.variables.replaceIn(\"it's \\\"q\\\"\") });",
+          "",
+          "bru.setVar(\"ts\", Date.now());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// --- shim Ringan/Bruno -> Postman (dibuat otomatis saat export) ---",
+          "const res = (() => { let body; try { body = pm.response.json(); } catch (e) { body = pm.response.text(); } const getHeader = (n) => pm.response.headers.get(n);",
+          "  const r = (path) => String(path).split(/[.[\\]]/).filter(Boolean).reduce((o, k) => (o == null ? undefined : o[k]), body);",
+          "  return Object.assign(r, { status: pm.response.code, statusText: pm.response.status, body, responseTime: pm.response.responseTime, headers: pm.response.headers.toObject(),",
+          "    getStatus: () => pm.response.code, getBody: () => body, getHeader, getHeaders: () => pm.response.headers.toObject(), getResponseTime: () => pm.response.responseTime }); })();",
+          "const bru = { getEnvVar: (k) => pm.environment.get(k), setEnvVar: (k, v) => pm.environment.set(k, v), deleteEnvVar: (k) => pm.environment.unset(k),",
+          "  getVar: (k) => pm.variables.get(k), setVar: (k, v) => pm.variables.set(k, v), deleteVar: (k) => pm.variables.unset(k),",
+          "  getCollectionVar: (k) => pm.collectionVariables.get(k), interpolate: (s) => pm.variables.replaceIn(s), setNextRequest: (n) => postman.setNextRequest(n),",
+          "  sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };",
+          "const test = pm.test; const expect = pm.expect;",
+          "// --- script asli ---",
+          "test(\"col\", () => expect(res.status).to.be.below(500));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.toko.id/v2/"
+    },
+    {
+      "key": "page",
+      "value": "2"
+    },
+    {
+      "key": "tenant",
+      "value": "acme"
+    },
+    {
+      "key": "apiSecret",
+      "value": "s3cr3t"
+    },
+    {
+      "key": "disabledVar",
+      "value": "x",
+      "disabled": true
+    },
+    {
+      "key": "page",
+      "value": "3"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}

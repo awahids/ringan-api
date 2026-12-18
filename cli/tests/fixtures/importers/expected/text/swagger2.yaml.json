@@ -1,0 +1,163 @@
+{
+  "collections": [
+    {
+      "id": "09e763e2-77db-4be6-8401-3e7fcf055ca7",
+      "name": "Swagger YAML",
+      "items": [
+        {
+          "id": "018b6954-f304-4c34-bbd3-47c2dce9935e",
+          "type": "request",
+          "name": "ping",
+          "method": "GET",
+          "url": "{{baseUrl}}/ping",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "operationId: ping",
+          "responseSchemas": {
+            "200": {
+              "description": "tanpa body"
+            }
+          },
+          "schemaCheck": true,
+          "specKey": "GET /ping",
+          "specName": "ping",
+          "specDocs": "operationId: ping",
+          "specBodyHash": "5b0e7b861bb78ddc",
+          "specParamKeys": []
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "apikey",
+        "key": "Authorization",
+        "value": "{{apiKey}}",
+        "in": "header"
+      },
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "https://s.example.com",
+          "enabled": true
+        },
+        {
+          "key": "apiKey",
+          "value": "",
+          "enabled": true
+        }
+      ],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null,
+      "openapi": {
+        "components": {
+          "schemas": {}
+        },
+        "definitions": {}
+      }
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Swagger YAML",
+      "version": "1",
+      "items": [
+        {
+          "uid": "fckQT4Wn2EA8mKC6WRf07",
+          "name": "ping",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{baseUrl}}/ping",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": "operationId: ping"
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "apikey",
+            "apikey": {
+              "key": "Authorization",
+              "value": "{{apiKey}}",
+              "placement": "header"
+            }
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "ISYw8b4wHgT0q9w5yUkOI",
+                "name": "baseUrl",
+                "value": "https://s.example.com",
+                "enabled": true
+              },
+              {
+                "uid": "g0njLs0bZLlKiOHubqUwf",
+                "name": "apiKey",
+                "value": "",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Swagger YAML",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

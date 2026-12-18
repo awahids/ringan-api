@@ -1,0 +1,36 @@
+{
+  "bruno.json": {
+    "filename": "collection.bruno.json",
+    "warnings": []
+  },
+  "postman.json": {
+    "filename": "collection.postman_collection.json",
+    "warnings": []
+  },
+  "openapi.json": {
+    "filename": "collection.openapi.json",
+    "warnings": []
+  },
+  "openapi.yaml": {
+    "filename": "collection.openapi.yaml",
+    "warnings": []
+  },
+  "docs.html": {
+    "filename": "collection.docs.html",
+    "warnings": [
+      "Belum ada response yang dikirim di sesi ini, jadi contoh response tidak ikut. Jalankan runner dulu agar dokumentasi berisi contoh response."
+    ]
+  },
+  "postman-noenv.json": {
+    "filename": "collection.postman_collection.json",
+    "warnings": []
+  },
+  "openapi-samples": {
+    "warnings": []
+  },
+  "docs-samples": {
+    "warnings": [
+      "Belum ada response yang dikirim di sesi ini, jadi contoh response tidak ikut. Jalankan runner dulu agar dokumentasi berisi contoh response."
+    ]
+  }
+}

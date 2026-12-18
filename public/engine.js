@@ -1,5 +1,5 @@
 /*
- * Ringan API request engine, shared by the app (browser/Electron) and the CLI runner (Node).
+ * Ringan API request engine, used by the app (browser / desktop); the CLI runs a Rust port (cli/src/engine.rs).
  * Pure logic: variables, auth, URL building, and the pre-request -> send -> post-response flow.
  * The transport (`send`) and the script sandbox (`sandbox`) are injected by the caller.
  */

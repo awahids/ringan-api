@@ -1,0 +1,1 @@
+curl -G example.com/search --data-urlencode "q=hello world&more" --data-urlencode plain -d page=2 -I

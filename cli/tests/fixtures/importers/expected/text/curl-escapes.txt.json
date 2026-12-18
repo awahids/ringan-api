@@ -1,0 +1,138 @@
+{
+  "collections": [
+    {
+      "id": "b65b86fb-4e70-4fe8-b05f-82d618a490fb",
+      "name": "cURL Import",
+      "items": [
+        {
+          "id": "9addc876-5c00-4a31-b4a2-8cb9857187d9",
+          "type": "request",
+          "name": "GET /e",
+          "method": "GET",
+          "url": "http://example.com/e",
+          "params": [],
+          "pathParams": [],
+          "headers": [
+            {
+              "key": "X-Q",
+              "value": "say \"hi\" $HOME \\n",
+              "enabled": true
+            },
+            {
+              "key": "X-B",
+              "value": "spaced",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "cURL Import",
+      "version": "1",
+      "items": [
+        {
+          "uid": "cu3TMS3cSDr35vPYhhbqb",
+          "name": "GET /e",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "http://example.com/e",
+            "method": "GET",
+            "headers": [
+              {
+                "uid": "VUbbKzAjXAxFddCaim6GJ",
+                "name": "X-Q",
+                "value": "say \"hi\" $HOME \\n",
+                "enabled": true
+              },
+              {
+                "uid": "ryVyEZiLncuTDzrIKUHsF",
+                "name": "X-B",
+                "value": "spaced",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "cURL Import",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

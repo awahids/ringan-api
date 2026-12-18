@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Ringan API">
+<title>Toko: API / v2* — Dokumentasi API</title>
+<style>
+:root{--bg:#fff;--fg:#1d2330;--mut:#667085;--line:#e4e7ec;--panel:#f7f8fa;--acc:#0e9f6e;--code:#f2f4f7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--mut:#98a2b3;--line:#2a2f37;--panel:#1b1f25;--acc:#34d399;--code:#1f242c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:16px 10px}
+nav h1{font-size:16px;margin:0 6px 10px}nav input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);margin-bottom:10px}
+.nf{padding:6px 6px 2px calc(6px + var(--d,0)*12px);color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.nr{display:flex;gap:8px;align-items:center;padding:4px 6px 4px calc(6px + var(--d,0)*12px);border-radius:6px;color:var(--fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr:hover{background:var(--code)}
+main{padding:28px 36px;max-width:1000px}
+.m{display:inline-block;min-width:44px;font:700 11px/1.8 ui-monospace,Consolas,monospace;text-align:center;border-radius:4px;padding:0 4px;color:#fff;background:#667085}
+.m-GET{background:#0e9f6e}.m-POST{background:#d97706}.m-PUT{background:#2563eb}.m-PATCH{background:#7c3aed}.m-DELETE{background:#dc2626}.m-S{background:#0891b2}
+h2.folder{margin-top:40px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.ep{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.ep h3{margin:2px 0 8px;display:flex;gap:10px;align-items:center}.crumb{color:var(--mut);font-size:12px}
+.url code{display:block;padding:8px 10px;background:var(--code);border-radius:6px;word-break:break-all}
+h4{margin:16px 0 6px;font-size:13px}h4 small{color:var(--mut);font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;word-break:break-word}th{background:var(--panel)}
+pre{position:relative;background:var(--code);padding:10px 12px;border-radius:7px;overflow:auto;max-height:420px;font:12.5px/1.5 ui-monospace,Consolas,monospace}
+code{font-family:ui-monospace,Consolas,monospace}p code,td code,li code{background:var(--code);padding:1px 4px;border-radius:4px}
+.cp{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:5px;font-size:11px;padding:2px 8px;cursor:pointer}
+.st{padding:1px 7px;border-radius:9px;font-size:12px}.st.ok{background:#d1fae5;color:#065f46}.st.bad{background:#fee2e2;color:#991b1b}
+.meta{color:var(--mut)}.doc{margin:8px 0}.scn{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:12px 0}.scn a{color:inherit;text-decoration:none}.ex{color:var(--mut);font-size:12px}
+details summary{cursor:pointer;color:var(--mut);margin-top:10px}
+.hide{display:none!important}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;height:auto;max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px 16px}}
+@media print{nav{display:none}.wrap{display:block}.cp{display:none}pre{max-height:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<h1>Toko: API / v2*</h1>
+<input id="q" type="search" placeholder="Cari endpoint…" aria-label="Cari endpoint">
+<div class="nf" style="--d:0">Auth</div>
+<a class="nr" style="--d:1" href="#auth-login" data-k="post login {{baseurl}}/auth/login"><span class="m m-POST">POST</span>Login</a>
+<a class="nr" style="--d:1" href="#auth-who-am-i" data-k="get who am i? {{baseurl}}/auth/me/"><span class="m m-get">get</span>Who am I?</a>
+<div class="nf" style="--d:0">Users &amp; Roles</div>
+<div class="nf" style="--d:1">Nested ünïcode Ä</div>
+<a class="nr" style="--d:2" href="#users-roles-nested-u-ni-code-a-get-user-by-id" data-k="get get user by id {{baseurl}}/users/:userid/posts/:postid?expand=true&amp;page={{page}}"><span class="m m-GET">GET</span>Get user by id</a>
+<a class="nr" style="--d:2" href="#users-roles-nested-u-ni-code-a-ping-inherit-none" data-k="head ping (inherit none) https://api.example.com:8443/ping"><span class="m m-HEAD">HEAD</span>Ping (inherit none)</a>
+<a class="nr" style="--d:1" href="#users-roles-upload-avatar" data-k="put upload avatar {{baseurl}}/users/{{userid}}/avatar"><span class="m m-PUT">PUT</span>Upload avatar</a>
+<a class="nr" style="--d:1" href="#users-roles-update-profile-form" data-k="patch update profile (form) {{baseurl}}/users/me"><span class="m m-PATCH">PATCH</span>Update profile (form)</a>
+<a class="nr" style="--d:1" href="#users-roles-delete-user" data-k="delete delete user http://localhost:3000/users/:id"><span class="m m-DELETE">DELETE</span>Delete user</a>
+<a class="nr" style="--d:0" href="#echo-text" data-k="post echo text {{baseurl}}/echo"><span class="m m-POST">POST</span>Echo text</a>
+<a class="nr" style="--d:0" href="#echo-xml" data-k="post echo xml {{baseurl}}/echo.xml"><span class="m m-POST">POST</span>Echo XML</a>
+<a class="nr" style="--d:0" href="#raw-json-ish" data-k="post raw json-ish {{baseurl}}/raw"><span class="m m-POST">POST</span>Raw JSON-ish</a>
+<a class="nr" style="--d:0" href="#123-options" data-k="options 123 options! /relative/path//double/"><span class="m m-OPTIONS">OPTIONS</span>123 options!</a>
+<a class="nr" style="--d:0" href="#trace-method" data-k="trace trace method {{otherhost}}/trace"><span class="m m-TRACE">TRACE</span>Trace method</a>
+<a class="nr" style="--d:0" href="#crlf-script" data-k="get crlf script example.com/no-proto"><span class="m m-GET">GET</span>CRLF script</a>
+<a class="nr" href="#skenario" data-k="skenario"><span class="m m-S">SCN</span>Skenario (1)</a>
+</nav>
+<main>
+<h1>Toko: API / v2*</h1>
+<p class="meta">13 endpoint · environment: Dev · dibuat 2026-12-17 08:30 UTC dengan Ringan API</p>
+<div class="doc"><p>Dokumentasi <b>Toko</b>.</p>
+<h5>Mulai</h5>
+<p>1. bukan list</p>
+<ul><li>list &lt;b&gt;escape&lt;/b&gt;</li></ul></div>
+<h4>Auth koleksi</h4><p>Bearer token: <code>{{token}}</code></p>
+<h4>Variabel</h4><table><thead><tr><th>Nama</th><th>Nilai</th><th>Sumber</th></tr></thead><tbody><tr><td><code>baseUrl</code></td><td>https://api.toko.id/v2/</td><td>koleksi</td></tr><tr><td><code>page</code></td><td>2</td><td>koleksi</td></tr><tr><td><code>tenant</code></td><td>acme</td><td>koleksi</td></tr><tr><td><code>apiSecret</code></td><td>••••••</td><td>koleksi</td></tr><tr><td><code>page</code></td><td>3</td><td>koleksi</td></tr><tr><td><code>baseUrl</code></td><td>http://localhost:8080</td><td>env: Dev</td></tr><tr><td><code>token</code></td><td>(rahasia)</td><td>env: Dev</td></tr><tr><td><code>user</code></td><td>dev</td><td>env: Dev</td></tr><tr><td><code>userId</code></td><td>7</td><td>env: Dev</td></tr><tr><td><code>postId</code></td><td>99</td><td>env: Dev</td></tr><tr><td><code>baseUrl</code></td><td>https://prod.toko.id</td><td>env: Prod</td></tr><tr><td><code>password</code></td><td>(rahasia)</td><td>env: Prod</td></tr></tbody></table>
+<h2 class="folder" id="auth">Auth</h2><div class="doc"><h3>Auth</h3>
+<p>Login dan <b>token</b>.</p>
+<ul><li>langkah 1</li><li>langkah <code>2</code></li></ul>
+<p>Lihat <a href="https://example.com/docs" target="_blank" rel="noopener">docs</a>.</p></div>
+<section class="ep" id="auth-login" data-k="post login {{baseurl}}/auth/login">
+<div class="crumb">Auth</div>
+<h3><span class="m m-POST">POST</span> Login</h3>
+<div class="url"><code>{{baseUrl}}/auth/login</code></div>
+<div class="doc"><p>Masuk dengan user.</p>
+<pre><code>const a = 1 &lt; 2;
+</code></pre>
+<h4>Catatan</h4>
+<ul><li>pakai <code>{{user}}</code></li></ul></div>
+<h4>Auth</h4><p>Tanpa auth</p>
+<h4>Header</h4><table><thead><tr><th>Nama</th><th>Nilai</th></tr></thead><tbody><tr><td><code>Content-Type</code></td><td>application/json</td></tr><tr><td><code>Authorization</code></td><td>••••••</td></tr></tbody></table>
+<h4>Body <small>json</small></h4><pre><code>{
+  &quot;user&quot;: &quot;{{user}}&quot;,
+  &quot;pass&quot;: {{pass}},
+  &quot;remember&quot;: true,
+  &quot;n&quot;: 1.5,
+  &quot;list&quot;: [1, 2],
+  &quot;when&quot;: &quot;2024-01-02T03:04:05Z&quot;,
+  &quot;nil&quot;: null
+}</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{baseUrl}}/auth/login&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: ••••••&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39; \
+  -H &#39;X-Folder: {{tenant}}&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data &#39;{
+  &quot;user&quot;: &quot;{{user}}&quot;,
+  &quot;pass&quot;: {{pass}},
+  &quot;remember&quot;: true,
+  &quot;n&quot;: 1.5,
+  &quot;list&quot;: [1, 2],
+  &quot;when&quot;: &quot;2024-01-02T03:04:05Z&quot;,
+  &quot;nil&quot;: null
+}&#39;</code></pre>
+<h4>Contoh response <span class="st ok">200</span></h4><pre><code>{
+  &quot;token&quot;: &quot;abc&quot;,
+  &quot;user&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;A &lt;b&gt;&quot;
+  }
+}</code></pre>
+</section>
+<section class="ep" id="auth-who-am-i" data-k="get who am i? {{baseurl}}/auth/me/">
+<div class="crumb">Auth</div>
+<h3><span class="m m-get">get</span> Who am I?</h3>
+<div class="url"><code>{{baseUrl}}/auth/me/</code></div>
+<h4>Auth</h4><p>Basic auth: user <code>admin</code>, password <code>••••••</code></p>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X get &#39;{{baseUrl}}/auth/me/&#39; \
+  -u &#39;admin:••••••&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: {{auth}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39; \
+  -H &#39;X-Folder: {{tenant}}&#39;</code></pre>
+</section>
+<h2 class="folder" id="users-roles">Users &amp; Roles</h2>
+<h2 class="folder" id="users-roles-nested-u-ni-code-a">Users &amp; Roles / Nested ünïcode Ä</h2>
+<section class="ep" id="users-roles-nested-u-ni-code-a-get-user-by-id" data-k="get get user by id {{baseurl}}/users/:userid/posts/:postid?expand=true&amp;page={{page}}">
+<div class="crumb">Users &amp; Roles / Nested ünïcode Ä</div>
+<h3><span class="m m-GET">GET</span> Get user by id</h3>
+<div class="url"><code>{{baseUrl}}/users/:userId/posts/:postId?expand=true&amp;page={{page}}</code></div>
+<h4>Auth</h4><p>Tanpa auth</p>
+<h4>Path parameter</h4><table><thead><tr><th>Nama</th><th>Contoh</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>userId</code></td><td>42</td><td></td></tr><tr><td><code>postId</code></td><td>{{postId}}</td><td></td></tr></tbody></table>
+<h4>Query parameter</h4><table><thead><tr><th>Nama</th><th>Contoh</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>expand</code></td><td>true</td><td></td></tr><tr><td><code>page</code></td><td>{{page}}</td><td></td></tr></tbody></table>
+<h4>Header</h4><table><thead><tr><th>Nama</th><th>Nilai</th></tr></thead><tbody><tr><td><code>Accept</code></td><td>application/json</td></tr><tr><td><code>X-Trace</code></td><td>{{traceId}}</td></tr></tbody></table>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{baseUrl}}/users/42/posts/{{postId}}?expand=true&amp;page={{page}}&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: {{auth}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39; \
+  -H &#39;Accept: application/json&#39; \
+  -H &#39;X-Trace: {{traceId}}&#39;</code></pre>
+<h4>Contoh response <span class="st bad">404</span></h4><pre><code>Not found &lt;oops&gt;</code></pre>
+<details><summary>Schema response 200</summary><pre><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;owner&quot;: {
+      &quot;$ref&quot;: &quot;#/definitions/User&quot;
+    }
+  }
+}</code></pre></details>
+<details><summary>Schema response 404</summary><pre><code>{
+  &quot;description&quot;: &quot;Tidak ada&quot;
+}</code></pre></details>
+<details><summary>Schema response default</summary><pre><code>{
+  &quot;type&quot;: &quot;string&quot;
+}</code></pre></details>
+</section>
+<section class="ep" id="users-roles-nested-u-ni-code-a-ping-inherit-none" data-k="head ping (inherit none) https://api.example.com:8443/ping">
+<div class="crumb">Users &amp; Roles / Nested ünïcode Ä</div>
+<h3><span class="m m-HEAD">HEAD</span> Ping (inherit none)</h3>
+<div class="url"><code>https://api.example.com:8443/ping</code></div>
+<h4>Auth</h4><p>Tanpa auth</p>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X HEAD &#39;https://api.example.com:8443/ping&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: {{auth}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39;</code></pre>
+</section>
+<section class="ep" id="users-roles-upload-avatar" data-k="put upload avatar {{baseurl}}/users/{{userid}}/avatar">
+<div class="crumb">Users &amp; Roles</div>
+<h3><span class="m m-PUT">PUT</span> Upload avatar</h3>
+<div class="url"><code>{{baseUrl}}/users/{{userId}}/avatar</code></div>
+<h4>Auth</h4><p>API key di header <code>X-Api-Key</code> = <code>••••••</code></p>
+<h4>Body <small>multipart</small></h4><table><thead><tr><th>Field</th><th>Nilai</th></tr></thead><tbody><tr><td><code>caption</code></td><td>Foto {{user}}</td></tr><tr><td><code>file</code></td><td>(file) avatar.png</td></tr><tr><td><code>password</code></td><td>••••••</td></tr></tbody></table>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X PUT &#39;{{baseUrl}}/users/{{userId}}/avatar&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: {{auth}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39; \
+  -H &#39;X-Api-Key: ••••••&#39; \
+  -F &#39;caption=Foto {{user}}&#39; \
+  -F &#39;file=@avatar.png&#39; \
+  -F &#39;password=p@ss&#39;</code></pre>
+</section>
+<section class="ep" id="users-roles-update-profile-form" data-k="patch update profile (form) {{baseurl}}/users/me">
+<div class="crumb">Users &amp; Roles</div>
+<h3><span class="m m-PATCH">PATCH</span> Update profile (form)</h3>
+<div class="url"><code>{{baseUrl}}/users/me</code></div>
+<h4>Auth</h4><p>Bearer token: <code>{{token}}</code></p>
+<h4>Body <small>form-urlencoded</small></h4><table><thead><tr><th>Field</th><th>Nilai</th></tr></thead><tbody><tr><td><code>name</code></td><td>Budi</td></tr><tr><td><code>age</code></td><td>30</td></tr><tr><td><code>token</code></td><td>••••••</td></tr></tbody></table>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X PATCH &#39;{{baseUrl}}/users/me&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: Bearer {{token}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39; \
+  --data-urlencode &#39;name=Budi&#39; \
+  --data-urlencode &#39;age=30&#39; \
+  --data-urlencode &#39;token=zzz&#39;</code></pre>
+</section>
+<section class="ep" id="users-roles-delete-user" data-k="delete delete user http://localhost:3000/users/:id">
+<div class="crumb">Users &amp; Roles</div>
+<h3><span class="m m-DELETE">DELETE</span> Delete user</h3>
+<div class="url"><code>http://localhost:3000/users/:id</code></div>
+<h4>Auth</h4><p>API key di query <code>api_key</code> = <code>••••••</code></p>
+<h4>Path parameter</h4><table><thead><tr><th>Nama</th><th>Contoh</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>id</code></td><td>abc</td><td></td></tr></tbody></table>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X DELETE &#39;http://localhost:3000/users/abc&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: {{auth}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39;</code></pre>
+</section>
+<section class="ep" id="echo-text" data-k="post echo text {{baseurl}}/echo">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Echo text</h3>
+<div class="url"><code>{{baseUrl}}/echo</code></div>
+<h4>Auth</h4><p>Bearer token: <code>••••••</code></p>
+<h4>Header</h4><table><thead><tr><th>Nama</th><th>Nilai</th></tr></thead><tbody><tr><td><code>content-type</code></td><td>text/plain</td></tr></tbody></table>
+<h4>Body <small>text</small></h4><pre><code>hello
+world</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{baseUrl}}/echo&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: Bearer ••••••&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39; \
+  -H &#39;content-type: text/plain&#39; \
+  --data &#39;hello
+world&#39;</code></pre>
+<h4>Contoh response <span class="st bad">500</span></h4><pre><code>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+… (dipotong)</code></pre>
+</section>
+<section class="ep" id="echo-xml" data-k="post echo xml {{baseurl}}/echo.xml">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Echo XML</h3>
+<div class="url"><code>{{baseUrl}}/echo.xml</code></div>
+<h4>Body <small>xml</small></h4><pre><code>&lt;a x=&quot;1&quot;&gt;&#39;q&#39; &amp; b&lt;/a&gt;</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{baseUrl}}/echo.xml&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: Bearer {{token}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39; \
+  -H &#39;Content-Type: application/xml&#39; \
+  --data &#39;&lt;a x=&quot;1&quot;&gt;&#39;\&#39;&#39;q&#39;\&#39;&#39; &amp; b&lt;/a&gt;&#39;</code></pre>
+</section>
+<section class="ep" id="raw-json-ish" data-k="post raw json-ish {{baseurl}}/raw">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Raw JSON-ish</h3>
+<div class="url"><code>{{baseUrl}}/raw</code></div>
+<h4>Body <small>json</small></h4><pre><code>{ &quot;a&quot;: {{obj}}, broken</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{baseUrl}}/raw&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: Bearer {{token}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data &#39;{ &quot;a&quot;: {{obj}}, broken&#39;</code></pre>
+</section>
+<section class="ep" id="123-options" data-k="options 123 options! /relative/path//double/">
+<div class="crumb"></div>
+<h3><span class="m m-OPTIONS">OPTIONS</span> 123 options!</h3>
+<div class="url"><code>/relative/path//double/</code></div>
+<div class="doc"><p>Relatif</p></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X OPTIONS &#39;/relative/path//double/&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: Bearer {{token}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39;</code></pre>
+</section>
+<section class="ep" id="trace-method" data-k="trace trace method {{otherhost}}/trace">
+<div class="crumb"></div>
+<h3><span class="m m-TRACE">TRACE</span> Trace method</h3>
+<div class="url"><code>{{otherHost}}/trace</code></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X TRACE &#39;{{otherHost}}/trace&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: Bearer {{token}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39;</code></pre>
+</section>
+<section class="ep" id="crlf-script" data-k="get crlf script example.com/no-proto">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> CRLF script</h3>
+<div class="url"><code>example.com/no-proto</code></div>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;example.com/no-proto&#39; \
+  -H &#39;X-Client: ringan&#39; \
+  -H &#39;Authorization: Bearer {{token}}&#39; \
+  -H &#39;X-Quote: it&#39;\&#39;&#39;s &quot;q&quot;&#39;</code></pre>
+</section>
+<h2 id="skenario">Skenario</h2><div class="scn"><h3>Alur login</h3><ol><li><a href="#auth-login"><span class="m m-POST">POST</span> Login</a> <small>harap status 200</small><div class="ex">Ambil: <code>{{token}}</code> ← body <code>$.token</code>, <code>{{sid}}</code> ← header <code>set-cookie</code></div></li><li><a href="#auth-who-am-i"><span class="m m-get">get</span> Who am I?</a></li><li><i>request tidak ditemukan</i></li></ol></div>
+</main>
+</div>
+<script>
+document.getElementById('q').addEventListener('input',function(e){var v=e.target.value.toLowerCase().trim();document.querySelectorAll('[data-k]').forEach(function(el){el.classList.toggle('hide',!!v&&el.getAttribute('data-k').indexOf(v)<0)});});
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('code').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin'},1200)},function(){});});});
+</script>
+</body>
+</html>

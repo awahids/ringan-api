@@ -1,0 +1,1 @@
+curl {{baseUrl}}/xml -H 'content-type: application/xml' -d '<a>1</a>' -d '<b/>'

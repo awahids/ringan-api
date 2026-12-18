@@ -1,0 +1,851 @@
+{
+  "id": "col-rich",
+  "name": "Toko: API / v2*",
+  "items": [
+    {
+      "id": "f-auth",
+      "type": "folder",
+      "name": "Auth",
+      "items": [
+        {
+          "id": "r-login",
+          "type": "request",
+          "name": "Login",
+          "method": "POST",
+          "url": "{{baseUrl}}/auth/login",
+          "params": [],
+          "pathParams": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer abc",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "mode": "json",
+            "content": "{\n  \"user\": \"{{user}}\",\n  \"pass\": {{pass}},\n  \"remember\": true,\n  \"n\": 1.5,\n  \"list\": [1, 2],\n  \"when\": \"2024-01-02T03:04:05Z\",\n  \"nil\": null\n}",
+            "form": []
+          },
+          "auth": {
+            "type": "none"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "bru.setEnvVar(\"token\", res.body.token);",
+          "tests": "",
+          "asserts": [
+            {
+              "key": "res.status",
+              "value": "eq 200",
+              "enabled": true
+            },
+            {
+              "key": "res.body.token",
+              "value": "isString",
+              "enabled": true
+            },
+            {
+              "key": "res.headers.content-type",
+              "value": "contains json",
+              "enabled": true
+            },
+            {
+              "key": "res.responseTime",
+              "value": "lt 2000",
+              "enabled": true
+            },
+            {
+              "key": "res.body.items",
+              "value": "length 3",
+              "enabled": true
+            },
+            {
+              "key": "res.body.role",
+              "value": "in admin, \"user\", 3",
+              "enabled": true
+            },
+            {
+              "key": "res.body.age",
+              "value": "between 1,99",
+              "enabled": true
+            },
+            {
+              "key": "res.body.name",
+              "value": "matches ^A.*$",
+              "enabled": true
+            },
+            {
+              "key": "res.body.x",
+              "value": "neq 'abc'",
+              "enabled": true
+            },
+            {
+              "key": "res.body.obj",
+              "value": "eq {\"a\":1}",
+              "enabled": true
+            },
+            {
+              "key": "res.body.code",
+              "value": "startsWith ERR",
+              "enabled": true
+            },
+            {
+              "key": "res.body.flag",
+              "value": "isTruthy",
+              "enabled": true
+            },
+            {
+              "key": "res.body.off",
+              "value": "isNull",
+              "enabled": false
+            },
+            {
+              "key": "res.body.weird",
+              "value": "!!odd value",
+              "enabled": true
+            },
+            {
+              "key": "res.body.gte",
+              "value": "gte 0x10",
+              "enabled": true
+            },
+            {
+              "key": "res.body.single",
+              "value": "between 5",
+              "enabled": true
+            },
+            {
+              "key": "res.body.arr",
+              "value": "notIn 1,2",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v",
+              "value": "isJson",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v2",
+              "value": "isArray",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v3",
+              "value": "isDefined",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v4",
+              "value": "notContains x",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v5",
+              "value": "endsWith \"z\"",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v6",
+              "value": "notMatches \\d+",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v7",
+              "value": "isEmpty",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v8",
+              "value": "isNotEmpty",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v9",
+              "value": "isUndefined",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v10",
+              "value": "isFalsy",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v11",
+              "value": "isNumber",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v12",
+              "value": "isBoolean",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v13",
+              "value": "lte 1e3",
+              "enabled": true
+            },
+            {
+              "key": "res.body.v14",
+              "value": "gt abc",
+              "enabled": true
+            },
+            {
+              "key": "(1+1)",
+              "value": "eq 2",
+              "enabled": true
+            }
+          ],
+          "docs": "Masuk dengan user.\n\n```js\nconst a = 1 < 2;\n```\n\n## Catatan\n* pakai `{{user}}`"
+        },
+        {
+          "id": "r-me",
+          "type": "request",
+          "name": "Who am I?",
+          "method": "get",
+          "url": "{{baseUrl}}/auth/me/",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "const req = 1; req.setHeader(\"a\", \"b\")",
+          "postScript": "",
+          "tests": "pm.test(\"ok\", function () { pm.response.to.have.status(200); });",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Folder",
+          "value": "{{tenant}}",
+          "enabled": true
+        },
+        {
+          "key": "X-Off",
+          "value": "x",
+          "enabled": false
+        }
+      ],
+      "auth": {
+        "type": "basic",
+        "username": "admin",
+        "password": "rahasia"
+      },
+      "preScript": "console.log(\"folder pre\")",
+      "postScript": "bru.setVar(\"fromFolder\", res.status);",
+      "tests": "test(\"folder ok\", () => expect(res.status).to.equal(200));",
+      "docs": "# Auth\nLogin dan **token**.\n\n- langkah 1\n- langkah `2`\n\nLihat [docs](https://example.com/docs)."
+    },
+    {
+      "id": "f-users",
+      "type": "folder",
+      "name": "Users & Roles",
+      "items": [
+        {
+          "id": "f-nested",
+          "type": "folder",
+          "name": "Nested ünïcode Ä",
+          "items": [
+            {
+              "id": "r-user",
+              "type": "request",
+              "name": "Get user by id",
+              "method": "GET",
+              "url": "{{baseUrl}}/users/:userId/posts/:postId?expand=true&page={{page}}",
+              "params": [
+                {
+                  "key": "expand",
+                  "value": "true",
+                  "enabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "{{page}}",
+                  "enabled": true
+                },
+                {
+                  "key": "debug",
+                  "value": "1",
+                  "enabled": false
+                },
+                {
+                  "key": "trace",
+                  "value": "",
+                  "enabled": false
+                }
+              ],
+              "pathParams": [
+                {
+                  "key": "userId",
+                  "value": "42",
+                  "enabled": true
+                },
+                {
+                  "key": "postId",
+                  "value": "{{postId}}",
+                  "enabled": true
+                },
+                {
+                  "key": "",
+                  "value": "x",
+                  "enabled": true
+                }
+              ],
+              "headers": [
+                {
+                  "key": "Accept",
+                  "value": "application/json",
+                  "enabled": true
+                },
+                {
+                  "key": "X-Trace",
+                  "value": "{{traceId}}",
+                  "enabled": true
+                },
+                {
+                  "key": "X-Disabled",
+                  "value": "no",
+                  "enabled": false
+                }
+              ],
+              "body": {
+                "mode": "none",
+                "content": "",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "responseSchemas": {
+                "200": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "owner": {
+                      "$ref": "#/definitions/User"
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Tidak ada"
+                },
+                "default": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "id": "r-inherit-none",
+              "type": "request",
+              "name": "Ping (inherit none)",
+              "method": "HEAD",
+              "url": "https://api.example.com:8443/ping",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "none",
+                "content": "",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": ""
+            }
+          ],
+          "headers": [],
+          "auth": {
+            "type": "none"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": ""
+        },
+        {
+          "id": "r-upload",
+          "type": "request",
+          "name": "Upload avatar",
+          "method": "PUT",
+          "url": "{{baseUrl}}/users/{{userId}}/avatar",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "multipart",
+            "content": "",
+            "form": [
+              {
+                "key": "caption",
+                "value": "Foto {{user}}",
+                "enabled": true
+              },
+              {
+                "key": "file",
+                "value": "",
+                "enabled": true,
+                "type": "file",
+                "fileName": "avatar.png"
+              },
+              {
+                "key": "off",
+                "value": "x",
+                "enabled": false
+              },
+              {
+                "key": "password",
+                "value": "p@ss",
+                "enabled": true
+              },
+              {
+                "key": "",
+                "value": "nokey",
+                "enabled": true
+              }
+            ]
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        },
+        {
+          "id": "r-form",
+          "type": "request",
+          "name": "Update profile (form)",
+          "method": "PATCH",
+          "url": "{{baseUrl}}/users/me",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "form",
+            "content": "",
+            "form": [
+              {
+                "key": "name",
+                "value": "Budi",
+                "enabled": true
+              },
+              {
+                "key": "age",
+                "value": "30",
+                "enabled": true
+              },
+              {
+                "key": "token",
+                "value": "zzz",
+                "enabled": true
+              },
+              {
+                "key": "hidden",
+                "value": "h",
+                "enabled": false
+              }
+            ]
+          },
+          "auth": {
+            "type": "bearer",
+            "token": "{{token}}"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        },
+        {
+          "id": "r-delete",
+          "type": "request",
+          "name": "Delete user",
+          "method": "DELETE",
+          "url": "http://localhost:3000/users/:id",
+          "params": [],
+          "pathParams": [
+            {
+              "key": "id",
+              "value": "abc",
+              "enabled": true
+            }
+          ],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "apikey",
+            "key": "api_key",
+            "value": "qqq",
+            "in": "query"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "apikey",
+        "key": "X-Api-Key",
+        "value": "k-123",
+        "in": "header"
+      },
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": ""
+    },
+    {
+      "id": "r-text",
+      "type": "request",
+      "name": "Echo text",
+      "method": "POST",
+      "url": "{{baseUrl}}/echo",
+      "params": [],
+      "pathParams": [],
+      "headers": [
+        {
+          "key": "content-type",
+          "value": "text/plain",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "mode": "text",
+        "content": "hello\nworld",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "token": "literal-token"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "r-xml",
+      "type": "request",
+      "name": "Echo XML",
+      "method": "POST",
+      "url": "{{baseUrl}}/echo.xml",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "xml",
+        "content": "<a x=\"1\">'q' & b</a>",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "r-json-bad",
+      "type": "request",
+      "name": "Raw JSON-ish",
+      "method": "POST",
+      "url": "{{baseUrl}}/raw",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "json",
+        "content": "{ \"a\": {{obj}}, broken",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "const x = require(\"fs\");",
+      "postScript": "bru.runner.skipRequest()",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "r-options",
+      "type": "request",
+      "name": "123 options!",
+      "method": "OPTIONS",
+      "url": "/relative/path//double/",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "Relatif"
+    },
+    {
+      "id": "r-trace",
+      "type": "request",
+      "name": "Trace method",
+      "method": "TRACE",
+      "url": "{{otherHost}}/trace",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "r-crlf",
+      "type": "request",
+      "name": "CRLF script",
+      "method": "GET",
+      "url": "example.com/no-proto",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "bru.setVar(\"a\", 1);\r\nconsole.log(1)\rnext",
+      "postScript": "",
+      "tests": "   ",
+      "asserts": [],
+      "docs": ""
+    }
+  ],
+  "headers": [
+    {
+      "key": "X-Client",
+      "value": "ringan",
+      "enabled": true
+    },
+    {
+      "key": "Authorization",
+      "value": "{{auth}}",
+      "enabled": true
+    },
+    {
+      "key": "X-Col-Off",
+      "value": "v",
+      "enabled": false
+    },
+    {
+      "key": "X-Quote",
+      "value": "it's \"q\"",
+      "enabled": true
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "token": "{{token}}"
+  },
+  "vars": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.toko.id/v2/",
+      "enabled": true
+    },
+    {
+      "key": "page",
+      "value": "2",
+      "enabled": true
+    },
+    {
+      "key": "tenant",
+      "value": "acme",
+      "enabled": true
+    },
+    {
+      "key": "apiSecret",
+      "value": "s3cr3t",
+      "enabled": true
+    },
+    {
+      "key": "disabledVar",
+      "value": "x",
+      "enabled": false
+    },
+    {
+      "key": "page",
+      "value": "3",
+      "enabled": true
+    }
+  ],
+  "preScript": "bru.setVar(\"ts\", Date.now());",
+  "postScript": "",
+  "tests": "test(\"col\", () => expect(res.status).to.be.below(500));",
+  "docs": "Dokumentasi **Toko**.\n\n### Mulai\n1. bukan list\n- list <b>escape</b>",
+  "environments": [
+    {
+      "id": "env-dev",
+      "name": "Dev",
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "http://localhost:8080",
+          "enabled": true
+        },
+        {
+          "key": "token",
+          "value": "dev-token",
+          "enabled": true,
+          "secret": true
+        },
+        {
+          "key": "user",
+          "value": "dev",
+          "enabled": true
+        },
+        {
+          "key": "userId",
+          "value": "7",
+          "enabled": true
+        },
+        {
+          "key": "postId",
+          "value": "99",
+          "enabled": true
+        },
+        {
+          "key": "off",
+          "value": "x",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "env-prod",
+      "name": "Prod",
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "https://prod.toko.id",
+          "enabled": true
+        },
+        {
+          "key": "password",
+          "value": "pw",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "activeEnvId": "env-dev",
+  "source": null,
+  "scenarios": [
+    {
+      "id": "s1",
+      "name": "Alur login",
+      "steps": [
+        {
+          "reqId": "r-login",
+          "expectStatus": 200,
+          "extract": [
+            {
+              "var": "token",
+              "from": "body",
+              "path": "$.token"
+            },
+            {
+              "var": "sid",
+              "from": "header",
+              "path": "set-cookie"
+            },
+            {
+              "from": "body"
+            }
+          ]
+        },
+        {
+          "reqId": "r-me",
+          "enabled": true
+        },
+        {
+          "reqId": "missing"
+        },
+        {
+          "reqId": "r-user",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "Kosong",
+      "steps": []
+    }
+  ]
+}

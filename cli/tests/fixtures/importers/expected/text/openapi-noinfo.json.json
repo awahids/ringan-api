@@ -1,0 +1,357 @@
+{
+  "collections": [
+    {
+      "id": "d28d5313-d21e-4bc6-a91c-d835e78929f6",
+      "name": "OpenAPI",
+      "items": [
+        {
+          "id": "5fd8f1cd-6efb-407f-bf4b-76429a33d1e1",
+          "type": "folder",
+          "name": 3,
+          "items": [
+            {
+              "id": "1022102d-e5de-4fe4-81a6-365c2c242418",
+              "type": "request",
+              "name": "GET /a",
+              "method": "GET",
+              "url": "{{baseUrl}}/a",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "none",
+                "content": "",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "specKey": "GET /a",
+              "specName": "GET /a",
+              "specDocs": "",
+              "specBodyHash": "5b0e7b861bb78ddc",
+              "specParamKeys": []
+            },
+            {
+              "id": "d1d8659e-b579-4a75-aa74-48099bb7f3c2",
+              "type": "request",
+              "name": "POST /c",
+              "method": "POST",
+              "url": "{{baseUrl}}/c",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "none",
+                "content": "",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "specKey": "POST /c",
+              "specName": "POST /c",
+              "specDocs": "",
+              "specBodyHash": "5b0e7b861bb78ddc",
+              "specParamKeys": []
+            }
+          ],
+          "headers": [],
+          "auth": {
+            "type": "inherit"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": ""
+        },
+        {
+          "id": "d14b8e10-efa6-4a15-84e8-b6996e214549",
+          "type": "folder",
+          "name": "3",
+          "items": [
+            {
+              "id": "9e2041b3-9bb3-45a2-8450-307a5b5d2ccb",
+              "type": "request",
+              "name": "GET /b",
+              "method": "GET",
+              "url": "{{baseUrl}}/b",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "none",
+                "content": "",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "specKey": "GET /b",
+              "specName": "GET /b",
+              "specDocs": "",
+              "specBodyHash": "5b0e7b861bb78ddc",
+              "specParamKeys": []
+            }
+          ],
+          "headers": [],
+          "auth": {
+            "type": "inherit"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "apikey",
+        "key": "X-API-Key",
+        "value": "{{apiKey}}",
+        "in": "header"
+      },
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "apiKey",
+          "value": "",
+          "enabled": true
+        }
+      ],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null,
+      "openapi": {
+        "components": {
+          "schemas": {}
+        },
+        "definitions": {}
+      }
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "OpenAPI",
+      "version": "1",
+      "items": [
+        {
+          "uid": "rYjmHlShO8UvbQpaX9jB4",
+          "name": 3,
+          "type": "folder",
+          "seq": 1,
+          "root": {
+            "request": {
+              "headers": [],
+              "auth": {
+                "mode": "inherit"
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": [
+            {
+              "uid": "KwRjJz7nbEHJIlbOFoV0q",
+              "name": "GET /a",
+              "type": "http-request",
+              "seq": 1,
+              "request": {
+                "url": "{{baseUrl}}/a",
+                "method": "GET",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "none",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            },
+            {
+              "uid": "whIjshSI3SlA0ZIl2aRwP",
+              "name": "POST /c",
+              "type": "http-request",
+              "seq": 2,
+              "request": {
+                "url": "{{baseUrl}}/c",
+                "method": "POST",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "none",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            }
+          ]
+        },
+        {
+          "uid": "cfwZDgg0bQG4Ga1rr23lx",
+          "name": "3",
+          "type": "folder",
+          "seq": 2,
+          "root": {
+            "request": {
+              "headers": [],
+              "auth": {
+                "mode": "inherit"
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": [
+            {
+              "uid": "teeeBdIvmQSlf4QrGpg93",
+              "name": "GET /b",
+              "type": "http-request",
+              "seq": 1,
+              "request": {
+                "url": "{{baseUrl}}/b",
+                "method": "GET",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "none",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            }
+          ]
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "apikey",
+            "apikey": {
+              "key": "X-API-Key",
+              "value": "{{apiKey}}",
+              "placement": "header"
+            }
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "6UYuRYheRLdSr93gM44SY",
+                "name": "baseUrl",
+                "value": "",
+                "enabled": true
+              },
+              {
+                "uid": "46zcEAOepFhTacJPsq7Mv",
+                "name": "apiKey",
+                "value": "",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "OpenAPI",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

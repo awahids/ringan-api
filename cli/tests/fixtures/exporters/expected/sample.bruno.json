@@ -1,0 +1,190 @@
+{
+  "name": "Contoh: JSONPlaceholder",
+  "version": "1",
+  "items": [
+    {
+      "uid": "fb5aNojU8mIwOlQIDV6CM",
+      "name": "List posts",
+      "type": "http-request",
+      "seq": 1,
+      "request": {
+        "url": "{{baseUrl}}/posts?_limit=5",
+        "method": "GET",
+        "headers": [],
+        "params": [
+          {
+            "uid": "LbHejraxvftS953EoKwpU",
+            "name": "_limit",
+            "value": "5",
+            "enabled": true,
+            "type": "query"
+          }
+        ],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "uid": "5cujQLXvHol1QlFB5nM3T",
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true
+          },
+          {
+            "uid": "Tm59ySZYan1mQDTeyl6KP",
+            "name": "res.body",
+            "value": "isArray",
+            "enabled": true
+          },
+          {
+            "uid": "fujqHzOIN9Lqb0dWyXPPh",
+            "name": "res.body.length",
+            "value": "eq 5",
+            "enabled": true
+          },
+          {
+            "uid": "cyr2Bp5xbftEsOFORbU61",
+            "name": "res.responseTime",
+            "value": "lt 5000",
+            "enabled": true
+          }
+        ],
+        "tests": "",
+        "docs": "Contoh assertion tanpa kode di tab Assert."
+      }
+    },
+    {
+      "uid": "IjjszBLvslan3BdTFQ5nb",
+      "name": "Get post by id",
+      "type": "http-request",
+      "seq": 2,
+      "request": {
+        "url": "{{baseUrl}}/posts/:id",
+        "method": "GET",
+        "headers": [],
+        "params": [
+          {
+            "uid": "qc0J3xNSPB4Vq77uqED4h",
+            "name": "id",
+            "value": "1",
+            "enabled": true,
+            "type": "path"
+          }
+        ],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "test(\"status 200\", () => {\n  expect(res.status).to.equal(200);\n});\n\ntest(\"punya field wajib\", () => {\n  expect(res.body).to.have.property(\"id\", 1);\n  expect(res.body.title).to.be.a(\"string\");\n});",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "c0LZkgSKmb3VahV0pX1wn",
+      "name": "Create post",
+      "type": "http-request",
+      "seq": 3,
+      "request": {
+        "url": "{{baseUrl}}/posts",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"title\": \"Halo\",\n  \"body\": \"Dibuat dari Ringan API\",\n  \"userId\": 1\n}",
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": "// simpan id untuk request berikutnya\nbru.setVar(\"newPostId\", res.body.id);"
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "test(\"created\", () => {\n  expect(res.status).to.equal(201);\n  expect(res.body.title).to.equal(\"Halo\");\n});",
+        "docs": ""
+      }
+    }
+  ],
+  "environments": [
+    {
+      "uid": "Y7YBd4OSH8IDPwHSnSd0D",
+      "name": "Public",
+      "variables": [
+        {
+          "uid": "uPEuJ8Y0QFxPdT42X19JW",
+          "name": "baseUrl",
+          "value": "https://jsonplaceholder.typicode.com",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "root": {
+    "request": {
+      "headers": [],
+      "auth": {
+        "mode": "none"
+      },
+      "vars": {
+        "req": []
+      },
+      "script": {
+        "req": "",
+        "res": ""
+      },
+      "tests": ""
+    }
+  },
+  "brunoConfig": {
+    "version": "1",
+    "name": "Contoh: JSONPlaceholder",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

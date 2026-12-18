@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Rounding" tests="2" failures="0" time="2.005">
+  <testsuite name="Rounding" tests="2" failures="0" time="2.005" timestamp="2026-06-30T23:59:59.999Z">
+    <testcase classname="Rounding.r" name="t" time="0.0025"/>
+    <testcase classname="Rounding.big" name="GET 200" time="1234.5678910000001"/>
+  </testsuite>
+</testsuites>

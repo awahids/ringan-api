@@ -1,0 +1,59 @@
+{
+  "bruno.json": {
+    "filename": "Toko API v2.bruno.json",
+    "warnings": [
+      "Nilai secret environment dikosongkan."
+    ]
+  },
+  "postman.json": {
+    "filename": "Toko API v2.postman_collection.json",
+    "warnings": [
+      "Nilai secret dari environment \"Dev\" dikosongkan.",
+      "Postman Collection tidak menyimpan environment; hanya environment aktif yang disertakan sebagai collection variables.",
+      "Folder \"Auth\": header tingkat folder tidak didukung Postman, tidak ikut di-export.",
+      "Request \"Upload avatar\": file multipart tidak ikut, pilih ulang file di Postman.",
+      "Request \"Raw JSON-ish\": script memakai API yang tidak ada padanannya di Postman, periksa manual."
+    ]
+  },
+  "openapi.json": {
+    "filename": "Toko API v2.openapi.json",
+    "warnings": [
+      "Variabel \"otherHost\" tidak punya nilai di environment aktif; server diisi placeholder.",
+      "Nilai server/contoh diambil dari environment aktif (\"Dev\").",
+      "Script, tests, dan assertion (4 request) tidak ada padanannya di OpenAPI dan tidak ikut di-export."
+    ]
+  },
+  "openapi.yaml": {
+    "filename": "Toko API v2.openapi.yaml",
+    "warnings": [
+      "Variabel \"otherHost\" tidak punya nilai di environment aktif; server diisi placeholder.",
+      "Nilai server/contoh diambil dari environment aktif (\"Dev\").",
+      "Script, tests, dan assertion (4 request) tidak ada padanannya di OpenAPI dan tidak ikut di-export."
+    ]
+  },
+  "docs.html": {
+    "filename": "Toko API v2.docs.html",
+    "warnings": [
+      "Belum ada response yang dikirim di sesi ini, jadi contoh response tidak ikut. Jalankan runner dulu agar dokumentasi berisi contoh response."
+    ]
+  },
+  "postman-noenv.json": {
+    "filename": "Toko API v2.postman_collection.json",
+    "warnings": [
+      "Postman Collection tidak menyimpan environment; hanya environment aktif yang disertakan sebagai collection variables.",
+      "Folder \"Auth\": header tingkat folder tidak didukung Postman, tidak ikut di-export.",
+      "Request \"Upload avatar\": file multipart tidak ikut, pilih ulang file di Postman.",
+      "Request \"Raw JSON-ish\": script memakai API yang tidak ada padanannya di Postman, periksa manual."
+    ]
+  },
+  "openapi-samples": {
+    "warnings": [
+      "Variabel \"otherHost\" tidak punya nilai di environment aktif; server diisi placeholder.",
+      "Nilai server/contoh diambil dari environment aktif (\"Dev\").",
+      "Script, tests, dan assertion (4 request) tidak ada padanannya di OpenAPI dan tidak ikut di-export."
+    ]
+  },
+  "docs-samples": {
+    "warnings": []
+  }
+}

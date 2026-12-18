@@ -1,0 +1,21 @@
+
+meta {
+  name: Single
+  seq: 4
+}
+
+get {
+  url: https://example.com/single/:id
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: */*
+}
+
+tests {
+  test("x", () => {
+    expect(1).to.equal(1);
+  });
+}

@@ -1,0 +1,385 @@
+{
+  "info": {
+    "_postman_id": "1447f95b-bd15-4060-997b-a04af66cbfbc",
+    "name": "Merge",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create order (basic)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{host}}/orders",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"item\": \"a\", \"qty\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create order (bulk)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Bulk",
+            "value": "yes"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{host}}/orders?bulk=1",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ],
+          "query": [
+            {
+              "key": "bulk",
+              "value": "1"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "[{\"item\": \"a\"}, {\"item\": \"b\"}]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create order (bulk)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/orders/",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "item",
+              "value": "c",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create order (no body)",
+      "request": {
+        "method": "post",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/orders",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/orders",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        },
+        "description": "List"
+      },
+      "response": []
+    },
+    {
+      "name": "List orders again",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/orders",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/orders",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Text order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/orders",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "plain",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unicode — naïve café",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/café/{{ id }}",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "café",
+            "{{ id }}"
+          ]
+        },
+        "description": "Line one that is quite long and keeps going for a while so that it exceeds the line width of one hundred and twenty characters for sure.\nsecond line"
+      },
+      "response": []
+    },
+    {
+      "name": "",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        },
+        "description": "yes"
+      },
+      "response": []
+    },
+    {
+      "name": "yes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{host}}/x",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "x"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"10\": \"ten\", \"2\": \"two\", \"b\": \"bee\", \"a\": 0.1, \"big\": 1e21, \"small\": 0.0000001, \"neg\": -5, \"str\": \"# not comment\", \"colon\": \"a: b\", \"lead\": \" space\", \"multi\": \"l1\\nl2\\n\", \"tab\": \"a\\tb\", \"empty\": \"\", \"nul\": \"null\", \"num\": \"123\", \"float\": \"1.5\", \"date\": \"2024-01-01\", \"bool\": \"true\", \"dash\": \"- x\", \"quote\": \"it's\", \"uni\": \"éè 😀\", \"ctrl\": \"\\u0001\", \"nbsp\": \"a b\", \"keep\": \"x\\n\\n\", \"folded\": \"word word word word word word word word word word word word word word word word word word word word word word word word word word word\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "12:30"
+      },
+      "response": []
+    },
+    {
+      "name": "Schemas & refs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/refs",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "refs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sample only",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/sample",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "sample"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sample with schema",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/sample2",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "sample2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create order (basic)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{host}}/orders",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"item\": \"z\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "host",
+      "value": "{{proto}}://api.example.com"
+    },
+    {
+      "key": "proto",
+      "value": "https"
+    },
+    {
+      "key": "id",
+      "value": "5"
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-Key ü",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "v",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  }
+}

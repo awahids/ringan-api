@@ -1,0 +1,458 @@
+{
+  "id": "col-merge",
+  "name": "Merge",
+  "items": [
+    {
+      "id": "m1",
+      "type": "request",
+      "name": "Create order (basic)",
+      "method": "POST",
+      "url": "{{host}}/orders",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "json",
+        "content": "{\"item\": \"a\", \"qty\": 1}",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "",
+      "responseSchemas": {
+        "201": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "id": "m2",
+      "type": "request",
+      "name": "Create order (bulk)",
+      "method": "POST",
+      "url": "{{host}}/orders?bulk=1",
+      "params": [],
+      "pathParams": [],
+      "headers": [
+        {
+          "key": "X-Bulk",
+          "value": "yes",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "mode": "json",
+        "content": "[{\"item\": \"a\"}, {\"item\": \"b\"}]",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "m3",
+      "type": "request",
+      "name": "Create order (bulk)",
+      "method": "POST",
+      "url": "{{host}}/orders/",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "form",
+        "content": "",
+        "form": [
+          {
+            "key": "item",
+            "value": "c",
+            "enabled": true
+          }
+        ]
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "m4",
+      "type": "request",
+      "name": "Create order (no body)",
+      "method": "post",
+      "url": "{{host}}/orders",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "m5",
+      "type": "request",
+      "name": "List orders",
+      "method": "GET",
+      "url": "{{host}}/orders",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "List"
+    },
+    {
+      "id": "m6",
+      "type": "request",
+      "name": "List orders again",
+      "method": "GET",
+      "url": "{{host}}/orders",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "",
+      "responseSchemas": {
+        "200": {
+          "type": "array"
+        },
+        "500": {
+          "description": "Error"
+        }
+      }
+    },
+    {
+      "id": "m7",
+      "type": "request",
+      "name": "List orders",
+      "method": "GET",
+      "url": "{{host}}/orders",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "m8",
+      "type": "request",
+      "name": "Text order",
+      "method": "POST",
+      "url": "{{host}}/orders",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "text",
+        "content": "plain",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "m9",
+      "type": "request",
+      "name": "Unicode — naïve café",
+      "method": "GET",
+      "url": "{{host}}/café/{{ id }}",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "Line one that is quite long and keeps going for a while so that it exceeds the line width of one hundred and twenty characters for sure.\nsecond line"
+    },
+    {
+      "id": "m10",
+      "type": "request",
+      "name": "",
+      "method": "GET",
+      "url": "",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "yes"
+    },
+    {
+      "id": "m11",
+      "type": "request",
+      "name": "yes",
+      "method": "GET",
+      "url": "{{host}}/x",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "json",
+        "content": "{\"10\": \"ten\", \"2\": \"two\", \"b\": \"bee\", \"a\": 0.1, \"big\": 1e21, \"small\": 0.0000001, \"neg\": -5, \"str\": \"# not comment\", \"colon\": \"a: b\", \"lead\": \" space\", \"multi\": \"l1\\nl2\\n\", \"tab\": \"a\\tb\", \"empty\": \"\", \"nul\": \"null\", \"num\": \"123\", \"float\": \"1.5\", \"date\": \"2024-01-01\", \"bool\": \"true\", \"dash\": \"- x\", \"quote\": \"it's\", \"uni\": \"éè 😀\", \"ctrl\": \"\\u0001\", \"nbsp\": \"a b\", \"keep\": \"x\\n\\n\", \"folded\": \"word word word word word word word word word word word word word word word word word word word word word word word word word word word\"}",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "12:30"
+    },
+    {
+      "id": "m12",
+      "type": "request",
+      "name": "Schemas & refs",
+      "method": "GET",
+      "url": "{{host}}/refs",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "",
+      "responseSchemas": {
+        "0": {
+          "type": "string"
+        },
+        "200": {
+          "$ref": "#/definitions/Order",
+          "description": "x"
+        }
+      }
+    },
+    {
+      "id": "m13",
+      "type": "request",
+      "name": "Sample only",
+      "method": "GET",
+      "url": "{{host}}/sample",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "m14",
+      "type": "request",
+      "name": "Sample with schema",
+      "method": "GET",
+      "url": "{{host}}/sample2",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": "",
+      "responseSchemas": {
+        "200": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "id": "m15",
+      "type": "request",
+      "name": "Create order (basic)",
+      "method": "POST",
+      "url": "{{host}}/orders",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "json",
+        "content": "{\"item\": \"z\"}",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    }
+  ],
+  "headers": [],
+  "auth": {
+    "type": "apikey",
+    "key": "X-Key ü",
+    "value": "v",
+    "in": "header"
+  },
+  "vars": [
+    {
+      "key": "host",
+      "value": "{{proto}}://api.example.com",
+      "enabled": true
+    },
+    {
+      "key": "proto",
+      "value": "https",
+      "enabled": true
+    },
+    {
+      "key": "id",
+      "value": "5",
+      "enabled": true
+    }
+  ],
+  "preScript": "",
+  "postScript": "",
+  "tests": "",
+  "docs": "",
+  "environments": [],
+  "activeEnvId": null,
+  "source": null,
+  "openapi": {
+    "components": {
+      "schemas": {
+        "7": {
+          "type": "string"
+        },
+        "Order": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "definitions": {
+      "User": {
+        "type": "object"
+      }
+    }
+  }
+}

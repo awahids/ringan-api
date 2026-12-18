@@ -1,0 +1,14 @@
+{
+  "collection": "Toko <API> & \"Co\"",
+  "env": "Dev's",
+  "startedAt": "2026-12-17T08:05:03.120Z",
+  "durationMs": 1125,
+  "results": [
+    { "name": "Login", "path": ["Auth"], "method": "POST", "url": "https://api.toko.id/auth/login", "status": 200, "timeMs": 123.5, "ok": true, "skipped": false, "error": null, "scriptError": null, "unresolved": [], "tests": [ { "name": "status 200", "passed": true, "error": null, "kind": "test" }, { "name": "res.status: eq 200", "passed": true, "kind": "assert" } ] },
+    { "name": "Get user", "path": ["Users", "Nested"], "method": "GET", "url": "https://api.toko.id/users/1?x=1&y=<2>", "status": 404, "timeMs": 45.49999, "ok": false, "skipped": false, "error": null, "scriptError": "ReferenceError: foo is not defined", "tests": [ { "name": "status 200", "passed": false, "error": "expected 404 to equal 200\u0001", "kind": "test" }, { "name": "no error msg", "passed": false } ] },
+    { "name": "Skipped one", "path": [], "method": "DELETE", "url": "{{baseUrl}}/x", "status": null, "timeMs": null, "ok": false, "skipped": true, "error": null, "tests": [] },
+    { "name": "Errored", "path": ["Auth"], "method": "GET", "url": "http://localhost:1/none", "status": null, "timeMs": 3, "ok": false, "skipped": false, "error": "connect ECONNREFUSED 127.0.0.1:1", "tests": [] },
+    { "name": "No tests", "path": ["A", null], "method": "PUT", "url": "http://x/y", "status": 204, "timeMs": 0, "ok": true, "skipped": false, "error": null, "tests": [] },
+    { "name": "Ünicode ✓", "path": ["Ä"], "method": "PATCH", "url": "http://x/ü", "status": 201, "timeMs": 0.5, "ok": true, "skipped": false, "tests": [ { "name": "π ≈ 3.14", "passed": true } ] }
+  ]
+}

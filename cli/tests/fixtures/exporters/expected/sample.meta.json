@@ -1,0 +1,44 @@
+{
+  "bruno.json": {
+    "filename": "Contoh JSONPlaceholder.bruno.json",
+    "warnings": []
+  },
+  "postman.json": {
+    "filename": "Contoh JSONPlaceholder.postman_collection.json",
+    "warnings": []
+  },
+  "openapi.json": {
+    "filename": "Contoh JSONPlaceholder.openapi.json",
+    "warnings": [
+      "Script, tests, dan assertion (3 request) tidak ada padanannya di OpenAPI dan tidak ikut di-export."
+    ]
+  },
+  "openapi.yaml": {
+    "filename": "Contoh JSONPlaceholder.openapi.yaml",
+    "warnings": [
+      "Script, tests, dan assertion (3 request) tidak ada padanannya di OpenAPI dan tidak ikut di-export."
+    ]
+  },
+  "docs.html": {
+    "filename": "Contoh JSONPlaceholder.docs.html",
+    "warnings": [
+      "Belum ada response yang dikirim di sesi ini, jadi contoh response tidak ikut. Jalankan runner dulu agar dokumentasi berisi contoh response."
+    ]
+  },
+  "postman-noenv.json": {
+    "filename": "Contoh JSONPlaceholder.postman_collection.json",
+    "warnings": [
+      "Postman Collection tidak menyimpan environment; hanya environment aktif yang disertakan sebagai collection variables."
+    ]
+  },
+  "openapi-samples": {
+    "warnings": [
+      "Script, tests, dan assertion (3 request) tidak ada padanannya di OpenAPI dan tidak ikut di-export."
+    ]
+  },
+  "docs-samples": {
+    "warnings": [
+      "Belum ada response yang dikirim di sesi ini, jadi contoh response tidak ikut. Jalankan runner dulu agar dokumentasi berisi contoh response."
+    ]
+  }
+}

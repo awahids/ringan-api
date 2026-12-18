@@ -1,0 +1,83 @@
+{
+  "name": "Bruno Export",
+  "version": "1",
+  "items": [
+    {
+      "type": "folder",
+      "name": "Auth",
+      "root": {
+        "meta": { "seq": 2 },
+        "request": {
+          "headers": [{ "name": "X-F", "value": "1", "enabled": true }, { "name": "X-G", "value": 2 }],
+          "auth": { "mode": "basic", "basic": { "username": "u", "password": "p" } },
+          "script": { "req": "// fpre", "res": "// fpost" },
+          "tests": "// ftests"
+        },
+        "docs": "Folder doc"
+      },
+      "items": [
+        {
+          "type": "http-request",
+          "name": "Login",
+          "seq": 2,
+          "request": {
+            "url": "{{base}}/login/:tenant",
+            "method": "post",
+            "headers": [],
+            "params": [{ "name": "a", "value": "1", "type": "query", "enabled": false }, { "name": "tenant", "value": "acme", "type": "path" }],
+            "body": { "mode": "formUrlEncoded", "formUrlEncoded": [{ "name": "u", "value": "x", "enabled": true }] },
+            "auth": { "mode": "apikey", "apikey": { "key": "k", "value": "v", "placement": "queryparams" } },
+            "vars": { "req": [{ "name": "v1", "value": "1", "enabled": true }], "res": [{ "name": "tok", "value": "res.body.token", "enabled": true }, { "name": "off", "value": "1", "enabled": false }] },
+            "script": { "req": "// pre", "res": "// post" },
+            "assertions": [{ "name": "res.status", "value": "eq 200", "enabled": true }],
+            "tests": "// tests",
+            "docs": "Login docs"
+          }
+        },
+        {
+          "type": "http-request",
+          "name": "Upload",
+          "seq": 1,
+          "request": {
+            "url": "{{base}}/up/:id",
+            "method": "PUT",
+            "body": { "mode": "multipartForm", "multipartForm": [
+              { "type": "file", "name": "f", "value": ["C:\\x\\y.png"], "enabled": true },
+              { "type": "file", "name": "g", "value": [] },
+              { "type": "file", "name": "h", "value": "/a/b.txt" },
+              { "type": "text", "name": "t", "value": "v", "enabled": false }
+            ] },
+            "auth": { "mode": "inherit" }
+          }
+        }
+      ]
+    },
+    { "type": "folder", "name": "Empty", "seq": 1, "items": [] },
+    {
+      "type": "graphql-request",
+      "name": "GQL",
+      "seq": 1,
+      "request": { "url": "{{base}}/gql", "method": "POST", "body": { "mode": "graphql", "graphql": { "query": "{ a }", "variables": "{\"x\":1}" } }, "auth": { "mode": "bearer", "bearer": { "token": "t" } } }
+    },
+    { "type": "http-request", "name": "Json", "seq": 3, "request": { "url": "u", "method": "GET", "body": { "mode": "json", "json": "{}" }, "auth": { "mode": "none" } } },
+    { "type": "http-request", "name": "Text", "seq": 3, "request": { "url": "u", "body": { "mode": "text", "text": "t" } } },
+    { "type": "http-request", "name": "xml", "seq": 3, "request": { "url": "u", "body": { "mode": "xml", "xml": "<a/>" } } },
+    { "type": "http-request", "name": "Bad gql", "seq": 4, "request": { "body": { "mode": "graphql", "graphql": { "variables": "nope" } } } },
+    { "type": "ws-request", "name": "Socket" },
+    { "type": "http-request", "name": "No request" }
+  ],
+  "environments": [
+    { "name": "Local", "variables": [{ "name": "base", "value": "http://localhost", "enabled": true }, { "name": "secretTok", "value": "s", "secret": true, "enabled": false }] },
+    { "variables": [] }
+  ],
+  "root": {
+    "request": {
+      "headers": [{ "name": "X-Root", "value": "r", "enabled": true }],
+      "auth": { "mode": "inherit" },
+      "vars": { "req": [{ "name": "rv", "value": "1" }] },
+      "script": { "req": "// rpre", "res": "// rpost" },
+      "tests": "// rtests"
+    }
+  },
+  "brunoConfig": { "version": "1", "name": "Bruno Export", "type": "collection" }
+}

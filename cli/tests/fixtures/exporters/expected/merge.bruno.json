@@ -1,0 +1,580 @@
+{
+  "name": "Merge",
+  "version": "1",
+  "items": [
+    {
+      "uid": "FeDzhHgN37g0JU3xzgd89",
+      "name": "Create order (basic)",
+      "type": "http-request",
+      "seq": 1,
+      "request": {
+        "url": "{{host}}/orders",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\"item\": \"a\", \"qty\": 1}",
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "i1ulWvrLdE2tCRoN6l8eM",
+      "name": "Create order (bulk)",
+      "type": "http-request",
+      "seq": 2,
+      "request": {
+        "url": "{{host}}/orders?bulk=1",
+        "method": "POST",
+        "headers": [
+          {
+            "uid": "l2QeBigvvoPNfXHIoyEZN",
+            "name": "X-Bulk",
+            "value": "yes",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "[{\"item\": \"a\"}, {\"item\": \"b\"}]",
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "9Hp3gO1Jb2ogsxafnx1aL",
+      "name": "Create order (bulk)",
+      "type": "http-request",
+      "seq": 3,
+      "request": {
+        "url": "{{host}}/orders/",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "formUrlEncoded",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [
+            {
+              "uid": "SksBteyzSFCaEF0N0xCmw",
+              "name": "item",
+              "value": "c",
+              "enabled": true
+            }
+          ],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "LtQWChlnQluquQIsyE49s",
+      "name": "Create order (no body)",
+      "type": "http-request",
+      "seq": 4,
+      "request": {
+        "url": "{{host}}/orders",
+        "method": "post",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "none"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "KQpGYhEPktFcARrSfI9bT",
+      "name": "List orders",
+      "type": "http-request",
+      "seq": 5,
+      "request": {
+        "url": "{{host}}/orders",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": "List"
+      }
+    },
+    {
+      "uid": "O0LjnjFD1Ic4Xiuoe2vZR",
+      "name": "List orders again",
+      "type": "http-request",
+      "seq": 6,
+      "request": {
+        "url": "{{host}}/orders",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "TTFloVZuhFJUgtBWdYk73",
+      "name": "List orders",
+      "type": "http-request",
+      "seq": 7,
+      "request": {
+        "url": "{{host}}/orders",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "4qk40IsVzSHcTOMQQZWv5",
+      "name": "Text order",
+      "type": "http-request",
+      "seq": 8,
+      "request": {
+        "url": "{{host}}/orders",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "text",
+          "json": null,
+          "text": "plain",
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "m4G4jBn5cIkfQdM2ZOjL5",
+      "name": "Unicode — naïve café",
+      "type": "http-request",
+      "seq": 9,
+      "request": {
+        "url": "{{host}}/café/{{ id }}",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": "Line one that is quite long and keeps going for a while so that it exceeds the line width of one hundred and twenty characters for sure.\nsecond line"
+      }
+    },
+    {
+      "uid": "gbuenBzgZKXuQN7loTxgk",
+      "name": "",
+      "type": "http-request",
+      "seq": 10,
+      "request": {
+        "url": "",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": "yes"
+      }
+    },
+    {
+      "uid": "8axkMBXUzcN8bhlqdDHjY",
+      "name": "yes",
+      "type": "http-request",
+      "seq": 11,
+      "request": {
+        "url": "{{host}}/x",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\"10\": \"ten\", \"2\": \"two\", \"b\": \"bee\", \"a\": 0.1, \"big\": 1e21, \"small\": 0.0000001, \"neg\": -5, \"str\": \"# not comment\", \"colon\": \"a: b\", \"lead\": \" space\", \"multi\": \"l1\\nl2\\n\", \"tab\": \"a\\tb\", \"empty\": \"\", \"nul\": \"null\", \"num\": \"123\", \"float\": \"1.5\", \"date\": \"2024-01-01\", \"bool\": \"true\", \"dash\": \"- x\", \"quote\": \"it's\", \"uni\": \"éè 😀\", \"ctrl\": \"\\u0001\", \"nbsp\": \"a b\", \"keep\": \"x\\n\\n\", \"folded\": \"word word word word word word word word word word word word word word word word word word word word word word word word word word word\"}",
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": "12:30"
+      }
+    },
+    {
+      "uid": "VUxnvrZoU4P8PbnVtkT7L",
+      "name": "Schemas & refs",
+      "type": "http-request",
+      "seq": 12,
+      "request": {
+        "url": "{{host}}/refs",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "gwF2JufZeWnjGjbmvkIgY",
+      "name": "Sample only",
+      "type": "http-request",
+      "seq": 13,
+      "request": {
+        "url": "{{host}}/sample",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "pF0qXb2doobNGLtpprcAZ",
+      "name": "Sample with schema",
+      "type": "http-request",
+      "seq": 14,
+      "request": {
+        "url": "{{host}}/sample2",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    },
+    {
+      "uid": "P2Y1ckoYlus4xeZUHUIfL",
+      "name": "Create order (basic)",
+      "type": "http-request",
+      "seq": 15,
+      "request": {
+        "url": "{{host}}/orders",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\"item\": \"z\"}",
+          "text": null,
+          "xml": null,
+          "formUrlEncoded": [],
+          "multipartForm": []
+        },
+        "auth": {
+          "mode": "inherit"
+        },
+        "script": {
+          "req": "",
+          "res": ""
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      }
+    }
+  ],
+  "environments": [],
+  "root": {
+    "request": {
+      "headers": [],
+      "auth": {
+        "mode": "apikey",
+        "apikey": {
+          "key": "X-Key ü",
+          "value": "v",
+          "placement": "header"
+        }
+      },
+      "vars": {
+        "req": [
+          {
+            "uid": "hZnqm3ZPiiZgm2dq5OCjm",
+            "name": "host",
+            "value": "{{proto}}://api.example.com",
+            "enabled": true
+          },
+          {
+            "uid": "NFUB7j5qNkMKgi1af3AvQ",
+            "name": "proto",
+            "value": "https",
+            "enabled": true
+          },
+          {
+            "uid": "AAb2WhBAMERtolbn91fQn",
+            "name": "id",
+            "value": "5",
+            "enabled": true
+          }
+        ]
+      },
+      "script": {
+        "req": "",
+        "res": ""
+      },
+      "tests": ""
+    }
+  },
+  "brunoConfig": {
+    "version": "1",
+    "name": "Merge",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

@@ -1,0 +1,1061 @@
+{
+  "collections": [
+    {
+      "id": "6dc40644-064f-4b3e-b08c-5bd8ab3e1a7d",
+      "name": "Contoh: JSONPlaceholder",
+      "items": [
+        {
+          "id": "ad035cfd-ae3c-4171-87c8-d372ac636fb7",
+          "type": "folder",
+          "name": "Users: Admin",
+          "items": [
+            {
+              "id": "568b0065-f012-4540-aa9a-7c426d75bcbe",
+              "type": "folder",
+              "name": "Nested",
+              "items": [
+                {
+                  "id": "edca4ea6-9ae5-4b11-9b3b-19a67b7240bb",
+                  "type": "request",
+                  "name": "Upload avatar",
+                  "method": "POST",
+                  "url": "{{baseUrl}}/users/:id/avatar",
+                  "params": [],
+                  "pathParams": [
+                    {
+                      "key": "id",
+                      "value": "7",
+                      "enabled": true
+                    }
+                  ],
+                  "headers": [],
+                  "body": {
+                    "mode": "multipart",
+                    "content": "",
+                    "form": [
+                      {
+                        "key": "file",
+                        "value": "",
+                        "enabled": true,
+                        "type": "file",
+                        "fileName": "avatar.png"
+                      },
+                      {
+                        "key": "note",
+                        "value": "hello",
+                        "enabled": true,
+                        "type": "text"
+                      },
+                      {
+                        "key": "skip",
+                        "value": "x",
+                        "enabled": false,
+                        "type": "text"
+                      }
+                    ]
+                  },
+                  "auth": {
+                    "type": "apikey",
+                    "key": "X-API-Key",
+                    "value": "{{apiKey}}",
+                    "in": "query"
+                  },
+                  "vars": [],
+                  "preScript": "",
+                  "postScript": "",
+                  "tests": "",
+                  "asserts": [],
+                  "docs": "",
+                  "fsRel": "Users- Admin/Nested/Upload avatar.bru"
+                }
+              ],
+              "headers": [],
+              "auth": {
+                "type": "inherit"
+              },
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "docs": "",
+              "fsRel": "Users- Admin/Nested"
+            },
+            {
+              "id": "06d93c65-b539-413a-aa39-4f6e206e5a7b",
+              "type": "request",
+              "name": "Login form",
+              "method": "POST",
+              "url": "{{baseUrl}}/login?next=/home&debug",
+              "params": [
+                {
+                  "key": "next",
+                  "value": "/home",
+                  "enabled": true
+                },
+                {
+                  "key": "debug",
+                  "value": "",
+                  "enabled": true
+                }
+              ],
+              "pathParams": [],
+              "headers": [
+                {
+                  "key": "Accept",
+                  "value": "text/html",
+                  "enabled": true
+                },
+                {
+                  "key": "\"key",
+                  "value": "with colon\": v",
+                  "enabled": true
+                },
+                {
+                  "key": "~tilde",
+                  "value": "t",
+                  "enabled": true
+                }
+              ],
+              "body": {
+                "mode": "form",
+                "content": "",
+                "form": [
+                  {
+                    "key": "user",
+                    "value": "a b",
+                    "enabled": true
+                  },
+                  {
+                    "key": "pass",
+                    "value": "multi\nline",
+                    "enabled": true
+                  }
+                ]
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [
+                {
+                  "key": "localVar",
+                  "value": "1",
+                  "enabled": true
+                }
+              ],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "fsRel": "Users- Admin/Login form.bru"
+            },
+            {
+              "id": "dc54bc30-3b3d-4806-96fb-134308b23653",
+              "type": "request",
+              "name": "XML ping",
+              "method": "PUT",
+              "url": "{{baseUrl}}/ping",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "xml",
+                "content": "<ping>\n  <a>1</a>\n</ping>",
+                "form": []
+              },
+              "auth": {
+                "type": "none"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "fsRel": "Users- Admin/XML ping.bru"
+            },
+            {
+              "id": "eb58113d-3cf7-4a18-8218-21a1a4df62a8",
+              "type": "request",
+              "name": "Text note",
+              "method": "PATCH",
+              "url": "{{baseUrl}}/note",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "text",
+                "content": "plain text",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "# Note\n\n  indented",
+              "fsRel": "Users- Admin/Text note.bru"
+            }
+          ],
+          "headers": [
+            {
+              "key": "X-Folder",
+              "value": "yes",
+              "enabled": true
+            }
+          ],
+          "auth": {
+            "type": "basic",
+            "username": "u",
+            "password": "p:w"
+          },
+          "preScript": "// folder pre",
+          "postScript": "// folder post",
+          "tests": "",
+          "docs": "Folder docs",
+          "fsRel": "Users- Admin"
+        },
+        {
+          "id": "32b08792-93e1-414f-910d-f2b2b11ee0c0",
+          "type": "request",
+          "name": "List posts",
+          "method": "GET",
+          "url": "{{baseUrl}}/posts?_limit=5",
+          "params": [
+            {
+              "key": "_limit",
+              "value": "5",
+              "enabled": true
+            }
+          ],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [
+            {
+              "key": "res.status",
+              "value": "eq 200",
+              "enabled": true
+            },
+            {
+              "key": "res.body",
+              "value": "isArray",
+              "enabled": true
+            },
+            {
+              "key": "res.body.length",
+              "value": "eq 5",
+              "enabled": true
+            },
+            {
+              "key": "res.responseTime",
+              "value": "lt 5000",
+              "enabled": true
+            }
+          ],
+          "docs": "Contoh assertion tanpa kode di tab Assert.",
+          "fsRel": "List posts.bru"
+        },
+        {
+          "id": "e6b4a54c-0e3b-49ca-bc03-6d915ed8abca",
+          "type": "request",
+          "name": "Get post by id",
+          "method": "GET",
+          "url": "{{baseUrl}}/posts/:id",
+          "params": [],
+          "pathParams": [
+            {
+              "key": "id",
+              "value": "1",
+              "enabled": true
+            }
+          ],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "test(\"status 200\", () => {\n  expect(res.status).to.equal(200);\n});\n\ntest(\"punya field wajib\", () => {\n  expect(res.body).to.have.property(\"id\", 1);\n  expect(res.body.title).to.be.a(\"string\");\n});",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "Get post by id.bru"
+        },
+        {
+          "id": "a50eb056-0b32-4618-8fe6-55ec1e835a52",
+          "type": "request",
+          "name": "Create post",
+          "method": "POST",
+          "url": "{{baseUrl}}/posts",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "json",
+            "content": "{\n  \"title\": \"Halo\",\n  \"body\": \"Dibuat dari Ringan API\",\n  \"userId\": 1\n}",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "// simpan id untuk request berikutnya\nbru.setVar(\"newPostId\", res.body.id);",
+          "tests": "test(\"created\", () => {\n  expect(res.status).to.equal(201);\n  expect(res.body.title).to.equal(\"Halo\");\n});",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "Create post.bru"
+        },
+        {
+          "id": "8d6562a6-e7ef-4511-95d0-60a8fe14f4b2",
+          "type": "request",
+          "name": "Delete post",
+          "method": "DELETE",
+          "url": "{{baseUrl}}/posts/:id",
+          "params": [],
+          "pathParams": [
+            {
+              "key": "id",
+              "value": "",
+              "enabled": true
+            }
+          ],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [
+            {
+              "key": "res.status",
+              "value": "eq 200",
+              "enabled": true
+            },
+            {
+              "key": "res.body",
+              "value": "isJson",
+              "enabled": false
+            }
+          ],
+          "docs": "",
+          "fsRel": "Delete post.bru"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Col",
+          "value": "1",
+          "enabled": true
+        },
+        {
+          "key": "X-Off",
+          "value": "0",
+          "enabled": false
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "token": "{{token}}"
+      },
+      "vars": [
+        {
+          "key": "token",
+          "value": "abc",
+          "enabled": true
+        }
+      ],
+      "preScript": "console.log(\"col pre\");",
+      "postScript": "",
+      "tests": "test(\"col\", ()=>{});",
+      "docs": "Koleksi contoh\nbaris 2",
+      "environments": [
+        {
+          "id": "baf11518-e947-478b-860c-3409d7e821ed",
+          "name": "Public",
+          "vars": [
+            {
+              "key": "baseUrl",
+              "value": "https://jsonplaceholder.typicode.com",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "3775d00b-0bd1-42b3-82f1-7913d3e7e429",
+          "name": "Staging",
+          "vars": [
+            {
+              "key": "baseUrl",
+              "value": "https://staging.example.com",
+              "enabled": true
+            },
+            {
+              "key": "apiKey",
+              "value": "",
+              "enabled": true,
+              "secret": true
+            },
+            {
+              "key": "old",
+              "value": "",
+              "enabled": false,
+              "secret": true
+            }
+          ]
+        }
+      ],
+      "activeEnvId": "baf11518-e947-478b-860c-3409d7e821ed",
+      "source": null,
+      "scenarios": [
+        {
+          "id": "s1",
+          "name": "Alur utama",
+          "stopOnFail": false,
+          "steps": [
+            {
+              "id": "a",
+              "reqPath": "List posts.bru",
+              "reqId": "32b08792-93e1-414f-910d-f2b2b11ee0c0",
+              "expectStatus": "200",
+              "delayMs": 5,
+              "enabled": true,
+              "extract": [
+                {
+                  "from": "body",
+                  "path": "0.id",
+                  "var": "pid",
+                  "scope": "env"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "reqPath": "Users- Admin/Login form.bru",
+              "reqId": "06d93c65-b539-413a-aa39-4f6e206e5a7b",
+              "expectStatus": "",
+              "delayMs": 0,
+              "enabled": true,
+              "extract": []
+            },
+            {
+              "id": "c",
+              "reqPath": "nope.bru",
+              "reqId": null,
+              "expectStatus": "",
+              "delayMs": 0,
+              "enabled": false,
+              "extract": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Contoh: JSONPlaceholder",
+      "version": "1",
+      "items": [
+        {
+          "uid": "YsmWIbsbe6CiEOlN7ndhs",
+          "name": "Users: Admin",
+          "type": "folder",
+          "seq": 1,
+          "root": {
+            "request": {
+              "headers": [
+                {
+                  "uid": "aKQrE3sgQT7rFl8vQFZHY",
+                  "name": "X-Folder",
+                  "value": "yes",
+                  "enabled": true
+                }
+              ],
+              "auth": {
+                "mode": "basic",
+                "basic": {
+                  "username": "u",
+                  "password": "p:w"
+                }
+              },
+              "script": {
+                "req": "// folder pre",
+                "res": "// folder post"
+              },
+              "tests": ""
+            },
+            "docs": "Folder docs"
+          },
+          "items": [
+            {
+              "uid": "LRdUhAaC9g1jpoyhF6Zlv",
+              "name": "Nested",
+              "type": "folder",
+              "seq": 1,
+              "root": {
+                "request": {
+                  "headers": [],
+                  "auth": {
+                    "mode": "inherit"
+                  },
+                  "script": {
+                    "req": "",
+                    "res": ""
+                  },
+                  "tests": ""
+                },
+                "docs": ""
+              },
+              "items": [
+                {
+                  "uid": "1IOdS0Ha790UguAwauwTb",
+                  "name": "Upload avatar",
+                  "type": "http-request",
+                  "seq": 1,
+                  "request": {
+                    "url": "{{baseUrl}}/users/:id/avatar",
+                    "method": "POST",
+                    "headers": [],
+                    "params": [
+                      {
+                        "uid": "5jyLMBjPZkeTjU5UNue4N",
+                        "name": "id",
+                        "value": "7",
+                        "enabled": true,
+                        "type": "path"
+                      }
+                    ],
+                    "body": {
+                      "mode": "multipartForm",
+                      "json": null,
+                      "text": null,
+                      "xml": null,
+                      "formUrlEncoded": [],
+                      "multipartForm": [
+                        {
+                          "uid": "0CBVrTcMhUpZkXbEo22Od",
+                          "type": "file",
+                          "name": "file",
+                          "value": [],
+                          "enabled": true
+                        },
+                        {
+                          "uid": "IMPSziCYbfXOIERnrgwbO",
+                          "type": "text",
+                          "name": "note",
+                          "value": "hello",
+                          "enabled": true
+                        },
+                        {
+                          "uid": "nCBqnVkW64wuMx5R2Tga1",
+                          "type": "text",
+                          "name": "skip",
+                          "value": "x",
+                          "enabled": false
+                        }
+                      ]
+                    },
+                    "auth": {
+                      "mode": "apikey",
+                      "apikey": {
+                        "key": "X-API-Key",
+                        "value": "{{apiKey}}",
+                        "placement": "queryparams"
+                      }
+                    },
+                    "script": {
+                      "req": "",
+                      "res": ""
+                    },
+                    "vars": {
+                      "req": [],
+                      "res": []
+                    },
+                    "assertions": [],
+                    "tests": "",
+                    "docs": ""
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "eeuyVpnGW9h0lMc244ga5",
+              "name": "Login form",
+              "type": "http-request",
+              "seq": 2,
+              "request": {
+                "url": "{{baseUrl}}/login?next=/home&debug",
+                "method": "POST",
+                "headers": [
+                  {
+                    "uid": "6zuQQSb0SzTSJbZTlh3K6",
+                    "name": "Accept",
+                    "value": "text/html",
+                    "enabled": true
+                  },
+                  {
+                    "uid": "9e0VELGyusF02WcvOiWSv",
+                    "name": "\"key",
+                    "value": "with colon\": v",
+                    "enabled": true
+                  },
+                  {
+                    "uid": "UUaeZm8678zzAasHZ9KtZ",
+                    "name": "~tilde",
+                    "value": "t",
+                    "enabled": true
+                  }
+                ],
+                "params": [
+                  {
+                    "uid": "NRRFEwgAEbOvd45g17WmS",
+                    "name": "next",
+                    "value": "/home",
+                    "enabled": true,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "asNIeZwfv6WKNChRb2LhB",
+                    "name": "debug",
+                    "value": "",
+                    "enabled": true,
+                    "type": "query"
+                  }
+                ],
+                "body": {
+                  "mode": "formUrlEncoded",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [
+                    {
+                      "uid": "SpfJIMPzI8adlsV7CI5oa",
+                      "name": "user",
+                      "value": "a b",
+                      "enabled": true
+                    },
+                    {
+                      "uid": "nhiY2ug9izE2IVeOrJTw5",
+                      "name": "pass",
+                      "value": "multi\nline",
+                      "enabled": true
+                    }
+                  ],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [
+                    {
+                      "uid": "xY6sZAXZbtPXbglXvtmvm",
+                      "name": "localVar",
+                      "value": "1",
+                      "enabled": true
+                    }
+                  ],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            },
+            {
+              "uid": "vDd0Qmil0mt7dmtwJRonk",
+              "name": "XML ping",
+              "type": "http-request",
+              "seq": 3,
+              "request": {
+                "url": "{{baseUrl}}/ping",
+                "method": "PUT",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "xml",
+                  "json": null,
+                  "text": null,
+                  "xml": "<ping>\n  <a>1</a>\n</ping>",
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "none"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            },
+            {
+              "uid": "krcpBFK5ibo21qVWazNye",
+              "name": "Text note",
+              "type": "http-request",
+              "seq": 4,
+              "request": {
+                "url": "{{baseUrl}}/note",
+                "method": "PATCH",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "text",
+                  "json": null,
+                  "text": "plain text",
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": "# Note\n\n  indented"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "JzwrRaVZdRZ2uIMSJzIMG",
+          "name": "List posts",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "{{baseUrl}}/posts?_limit=5",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "uid": "92zcnRAe6hYSmTCaHYodL",
+                "name": "_limit",
+                "value": "5",
+                "enabled": true,
+                "type": "query"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [
+              {
+                "uid": "zd8quUhrMqlF12wxPlnJt",
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true
+              },
+              {
+                "uid": "iATFimEiuoCYSWKVKwFPT",
+                "name": "res.body",
+                "value": "isArray",
+                "enabled": true
+              },
+              {
+                "uid": "s4QIEXIL4XwTn6deJDUNg",
+                "name": "res.body.length",
+                "value": "eq 5",
+                "enabled": true
+              },
+              {
+                "uid": "HATBy8PNBXLvkrp82wb07",
+                "name": "res.responseTime",
+                "value": "lt 5000",
+                "enabled": true
+              }
+            ],
+            "tests": "",
+            "docs": "Contoh assertion tanpa kode di tab Assert."
+          }
+        },
+        {
+          "uid": "twiVuwE2Pr68XONAW2Kau",
+          "name": "Get post by id",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "{{baseUrl}}/posts/:id",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "uid": "0RT177FP7dmkjgWSN9xWV",
+                "name": "id",
+                "value": "1",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "test(\"status 200\", () => {\n  expect(res.status).to.equal(200);\n});\n\ntest(\"punya field wajib\", () => {\n  expect(res.body).to.have.property(\"id\", 1);\n  expect(res.body.title).to.be.a(\"string\");\n});",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "OrbVqNij6cjlVUD0j1okA",
+          "name": "Create post",
+          "type": "http-request",
+          "seq": 4,
+          "request": {
+            "url": "{{baseUrl}}/posts",
+            "method": "POST",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"title\": \"Halo\",\n  \"body\": \"Dibuat dari Ringan API\",\n  \"userId\": 1\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": "// simpan id untuk request berikutnya\nbru.setVar(\"newPostId\", res.body.id);"
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "test(\"created\", () => {\n  expect(res.status).to.equal(201);\n  expect(res.body.title).to.equal(\"Halo\");\n});",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "CFLdY5eNece8YMETBXMFJ",
+          "name": "Delete post",
+          "type": "http-request",
+          "seq": 5,
+          "request": {
+            "url": "{{baseUrl}}/posts/:id",
+            "method": "DELETE",
+            "headers": [],
+            "params": [
+              {
+                "uid": "vi8KpUyuAbqYcf9i4qYVL",
+                "name": "id",
+                "value": "",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [
+              {
+                "uid": "Q5rdlDbEYgt0Ov0UMS1Qf",
+                "name": "res.status",
+                "value": "eq 200",
+                "enabled": true
+              },
+              {
+                "uid": "7fwg3EpqzBFKgIayx7II5",
+                "name": "res.body",
+                "value": "isJson",
+                "enabled": false
+              }
+            ],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [
+        {
+          "uid": "0ZeZQeLYzm8gveT6giRGo",
+          "name": "Public",
+          "variables": [
+            {
+              "uid": "iizBkSDSfGaM0k1bGnhyL",
+              "name": "baseUrl",
+              "value": "https://jsonplaceholder.typicode.com",
+              "enabled": true,
+              "secret": false,
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "uid": "b2OMLZ3DqofdM1KN7tWV0",
+          "name": "Staging",
+          "variables": [
+            {
+              "uid": "ANQJ0TbJlzR4Oq42TShOj",
+              "name": "baseUrl",
+              "value": "https://staging.example.com",
+              "enabled": true,
+              "secret": false,
+              "type": "text"
+            },
+            {
+              "uid": "yVibEzMqfyzc1ujsPdFd3",
+              "name": "apiKey",
+              "value": "",
+              "enabled": true,
+              "secret": true,
+              "type": "text"
+            },
+            {
+              "uid": "rWMJs4KwNsz1achtiQdlS",
+              "name": "old",
+              "value": "",
+              "enabled": false,
+              "secret": true,
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "root": {
+        "request": {
+          "headers": [
+            {
+              "uid": "7XcvhLTQUiTQMQjwuQILl",
+              "name": "X-Col",
+              "value": "1",
+              "enabled": true
+            },
+            {
+              "uid": "eMgi1f5LiWOOvfhoyIApl",
+              "name": "X-Off",
+              "value": "0",
+              "enabled": false
+            }
+          ],
+          "auth": {
+            "mode": "bearer",
+            "bearer": {
+              "token": "{{token}}"
+            }
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "rmahNctGhgj95DUUsILvU",
+                "name": "token",
+                "value": "abc",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "console.log(\"col pre\");",
+            "res": ""
+          },
+          "tests": "test(\"col\", ()=>{});"
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Contoh: JSONPlaceholder",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

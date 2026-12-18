@@ -1,0 +1,4 @@
+curl ^"https://example.com/api?a=1^&b=2^" ^
+  -H ^"accept: application/json^" ^
+  --data-raw ^"^{^\^"k^\^":1^}^" ^
+  --compressed

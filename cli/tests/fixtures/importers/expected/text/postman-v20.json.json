@@ -1,0 +1,261 @@
+{
+  "collections": [
+    {
+      "id": "ab7ab3ca-fc20-4d6d-8e47-896f4779a8bb",
+      "name": "Lama v2.0",
+      "items": [
+        {
+          "id": "1da8d4d9-d868-42e8-aec4-eba7d6774397",
+          "type": "request",
+          "name": "Bearer obj",
+          "method": "POST",
+          "url": "https://example.com/v2",
+          "params": [],
+          "pathParams": [],
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/plain",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "mode": "text",
+            "content": "plain",
+            "form": []
+          },
+          "auth": {
+            "type": "bearer",
+            "token": "tok"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        },
+        {
+          "id": "0464cef9-3e42-4c73-b426-01116ec7d1c3",
+          "type": "request",
+          "name": "Apikey obj",
+          "method": "GET",
+          "url": "https://example.com/k",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "apikey",
+            "key": "k",
+            "value": "v",
+            "in": "header"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        },
+        {
+          "id": "f21ab6c7-3b2d-4465-88e3-da18d31adb35",
+          "type": "request",
+          "name": "Weird url object",
+          "method": "GET",
+          "url": "example.com/a/b",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "basic",
+        "username": "u",
+        "password": "p"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Lama v2.0",
+      "version": "1",
+      "items": [
+        {
+          "uid": "EapvFaRpcqYeJdrTWux8d",
+          "name": "Bearer obj",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "https://example.com/v2",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "YsEIGmUjNgukXLNq2p8OT",
+                "name": "Content-Type",
+                "value": "text/plain",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "text",
+              "json": null,
+              "text": "plain",
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "bearer",
+              "bearer": {
+                "token": "tok"
+              }
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "xxj1GSqTRrCHwn7ipANaX",
+          "name": "Apikey obj",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "https://example.com/k",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "apikey",
+              "apikey": {
+                "key": "k",
+                "value": "v",
+                "placement": "header"
+              }
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "Q3bMAAqBEP1cnww9K2TBE",
+          "name": "Weird url object",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "example.com/a/b",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "basic",
+            "basic": {
+              "username": "u",
+              "password": "p"
+            }
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Lama v2.0",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "collections": [
+    {
+      "id": "46216f46-057e-44dc-822e-421f70881507",
+      "name": "YAML Basic",
+      "items": [
+        {
+          "id": "54a31688-8fe2-47f6-be97-a8cfc73c36be",
+          "type": "request",
+          "name": "Get item",
+          "method": "GET",
+          "url": "{{baseUrl}}/items/:id?expand=[\"a\",\"b\"]",
+          "params": [
+            {
+              "key": "expand",
+              "value": "[\"a\",\"b\"]",
+              "enabled": true
+            }
+          ],
+          "pathParams": [
+            {
+              "key": "id",
+              "value": "3",
+              "enabled": true
+            }
+          ],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "responseSchemas": {
+            "200": {
+              "$ref": "#/components/schemas/Item"
+            }
+          },
+          "schemaCheck": true,
+          "specKey": "GET /items/{id}",
+          "specName": "Get item",
+          "specDocs": "",
+          "specBodyHash": "5b0e7b861bb78ddc",
+          "specParamKeys": [
+            "expand"
+          ]
+        },
+        {
+          "id": "5929c2fb-5497-4436-82ed-59acb1451141",
+          "type": "request",
+          "name": "POST /items/{id}",
+          "method": "POST",
+          "url": "{{baseUrl}}/items/:id",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "json",
+            "content": "{\n  \"id\": 1,\n  \"ratio\": 0.5,\n  \"big\": 1e+21,\n  \"tiny\": 1e-7,\n  \"yes\": \"yes\",\n  \"list\": [\n    \"a\"\n  ]\n}",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "responseSchemas": {
+            "201": {
+              "description": "tanpa body"
+            }
+          },
+          "schemaCheck": true,
+          "specKey": "POST /items/{id}",
+          "specName": "POST /items/{id}",
+          "specDocs": "",
+          "specBodyHash": "dded8f009984162a",
+          "specParamKeys": []
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "basic",
+        "username": "{{username}}",
+        "password": "{{password}}"
+      },
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "http://localhost:{port}",
+          "enabled": true
+        },
+        {
+          "key": "username",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "password",
+          "value": "",
+          "enabled": true
+        }
+      ],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null,
+      "openapi": {
+        "components": {
+          "schemas": {
+            "Item": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "ratio": {
+                  "type": "number",
+                  "example": 0.5
+                },
+                "big": {
+                  "type": "integer",
+                  "example": 1e+21
+                },
+                "tiny": {
+                  "type": "number",
+                  "example": 1e-7
+                },
+                "yes": {
+                  "type": "string",
+                  "example": "yes"
+                },
+                "list": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "a",
+                      "b"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "definitions": {}
+      }
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "YAML Basic",
+      "version": "1",
+      "items": [
+        {
+          "uid": "zQcuLUkHuqUebSdwV4YL3",
+          "name": "Get item",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{baseUrl}}/items/:id?expand=[\"a\",\"b\"]",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "uid": "1q6QUcuWGWc83tY5JvLQV",
+                "name": "expand",
+                "value": "[\"a\",\"b\"]",
+                "enabled": true,
+                "type": "query"
+              },
+              {
+                "uid": "OcVmMkpCVbsUzpcarM2PK",
+                "name": "id",
+                "value": "3",
+                "enabled": true,
+                "type": "path"
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "LSaucVHbzFVS3s9BE2cVh",
+          "name": "POST /items/{id}",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "{{baseUrl}}/items/:id",
+            "method": "POST",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "json",
+              "json": "{\n  \"id\": 1,\n  \"ratio\": 0.5,\n  \"big\": 1e+21,\n  \"tiny\": 1e-7,\n  \"yes\": \"yes\",\n  \"list\": [\n    \"a\"\n  ]\n}",
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "basic",
+            "basic": {
+              "username": "{{username}}",
+              "password": "{{password}}"
+            }
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "xlLmUwllq6ooucjN8JpKz",
+                "name": "baseUrl",
+                "value": "http://localhost:{port}",
+                "enabled": true
+              },
+              {
+                "uid": "uAW6u6hwuWjBbQnhUjhJy",
+                "name": "username",
+                "value": "",
+                "enabled": true
+              },
+              {
+                "uid": "NeQq0mIVZKdfxg1x2vVkf",
+                "name": "password",
+                "value": "",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "YAML Basic",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

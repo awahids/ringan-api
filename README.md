@@ -32,30 +32,30 @@ Ini cukup dilakukan sekali. Jika muncul pesan **"Ringan API is damaged and can't
 xattr -cr "/Applications/Ringan API.app"
 ```
 
-## Aplikasi desktop (Electron)
+## Aplikasi desktop (Tauri)
 
-Installer yang dibangun sendiri (lihat *Build sendiri* di bawah) ada di folder `dist/`:
+Aplikasi desktop memakai [Tauri](https://tauri.app): jendela native dengan WebView bawaan sistem (WebView2 di Windows 10/11, WebKit di macOS), dan server lokal yang sama dengan versi Node (dijalankan oleh Node yang dibundel di dalam aplikasi).
 
 | File | Keterangan |
 |---|---|
-| `RinganAPI-Setup-<versi>.exe` | Installer Windows (bisa pilih folder, buat shortcut Desktop & Start Menu). |
-| `RinganAPI-Portable-<versi>.exe` | Satu file, langsung jalan tanpa install. |
-| `RinganAPI-<versi>-x64.dmg` / `-arm64.dmg` | macOS Intel / Apple Silicon (di-build di Mac atau GitHub Actions). |
+| `RinganAPI-Setup-<versi>.exe` | Installer Windows (per pengguna, shortcut Start Menu & Desktop). |
+| `RinganAPI-Portable-<versi>-win-x64.zip` | Ekstrak, lalu jalankan `Ringan API.exe`. Tanpa install. |
+| `RinganAPI-<versi>-x64.dmg` / `-arm64.dmg` | macOS Intel / Apple Silicon. |
 
 Data versi desktop tersimpan di folder data pengguna (menu **Help → Buka folder data**):
 Windows `%APPDATA%\Ringan API\data\store.json`, macOS `~/Library/Application Support/Ringan API/data/store.json`.
 
-Build sendiri:
+Build sendiri (butuh Node.js 18+ dan [Rust](https://rustup.rs)):
 
 ```
 npm install
-node node_modules/electron/install.js   # hanya jika npm 11 melewati install script Electron
-npm run desktop                          # jalankan versi desktop dari source
-npm run dist:win                         # installer Windows -> dist/
-npm run dist:mac                         # installer macOS (harus di Mac)
+npm run desktop        # jalankan versi desktop dari source (mode dev)
+npm run dist:desktop   # installer untuk sistem ini -> desktop/target/release/bundle/
 ```
 
-**macOS lewat GitHub Actions:** push folder ini ke repo GitHub, buka tab *Actions* → *Desktop build* → *Run workflow* (atau push tag `v1.0.0`). Hasil `.dmg` (Intel & Apple Silicon) dan `.exe` muncul sebagai *artifact*.
+`scripts/stage-desktop.js` menyalin `server.js`, `lib/`, `public/`, dependency produksi, dan Node runtime ke `desktop/` sebelum build. Kode shell desktop ada di `desktop/src/main.rs`.
+
+**Lewat GitHub Actions:** tab *Actions* → *Desktop build* → *Run workflow* (atau push tag `v1.4.0`). Installer Windows & macOS (Intel dan Apple Silicon) serta binary CLI muncul sebagai *artifact*.
 Build belum ditandatangani: di macOS buka pertama kali lewat klik kanan → *Open*; di Windows SmartScreen pilih *More info → Run anyway*.
 
 ## Update & riwayat perubahan
@@ -133,9 +133,11 @@ Build belum ditandatangani: di macOS buka pertama kali lewat klik kanan → *Ope
 
 ## CLI runner (untuk CI/CD)
 
+`ringan` adalah satu file executable (Rust, ~5 MB) tanpa perlu Node.js. Unduh dari [halaman rilis](https://github.com/awahids/ringan-api/releases) (`ringan-<versi>-windows-x64.exe`, `-macos-arm64`, `-macos-x64`, `-linux-x64`) atau build sendiri: `cd cli && cargo build --release` → `cli/target/release/ringan`.
+
 ```
-node bin/ringan.js run <sumber> [opsi]
-node bin/ringan.js list
+ringan run <sumber> [opsi]
+ringan list
 ```
 
 `<sumber>` bisa berupa folder koleksi `.bru`, file JSON/YAML (Bruno, Postman, OpenAPI), link, atau nama koleksi yang tersimpan di aplikasi.
@@ -152,8 +154,8 @@ node bin/ringan.js list
 Export dari terminal:
 
 ```
-node bin/ringan.js export ./api-tests -t openapi-yaml -o openapi.yaml
-node bin/ringan.js export "Nama Koleksi" -t postman -o ./exports
+ringan export ./api-tests -t openapi-yaml -o openapi.yaml
+ringan export "Nama Koleksi" -t postman -o ./exports
 ```
 
 Format: `postman`, `openapi`, `openapi-yaml`, `bruno`, `html` (dokumentasi).
@@ -161,13 +163,18 @@ Format: `postman`, `openapi`, `openapi-yaml`, `bruno`, `html` (dokumentasi).
 Exit code `0` jika semua lulus, `1` jika ada yang gagal, jadi pipeline otomatis merah. Contoh GitHub Actions:
 
 ```yaml
-- run: node ringan-api/bin/ringan.js run ./api-tests --env staging --env-var token=${{ secrets.API_TOKEN }} -r cli,junit,html -o reports
+- run: |
+    curl -fsSL -o ringan https://github.com/awahids/ringan-api/releases/download/v1.4.0/ringan-1.4.0-linux-x64
+    chmod +x ringan
+    ./ringan run ./api-tests --env staging --env-var token=${{ secrets.API_TOKEN }} -r cli,junit,html -o reports
 - uses: actions/upload-artifact@v4
   if: always()
   with: { name: api-test-report, path: reports }
 ```
 
-Catatan: script koleksi di CLI berjalan di vm terpisah tanpa `require`/akses file/jaringan, tapi itu bukan batas keamanan penuh. Jalankan hanya koleksi yang Anda percaya.
+Catatan: script koleksi di CLI berjalan di QuickJS (mesin JavaScript terpisah) tanpa `require`, akses file, atau jaringan langsung (selain `pm.sendRequest`), dengan batas waktu dan memori. Tetap jalankan hanya koleksi yang Anda percaya.
+
+Kode CLI ada di `cli/` (`cargo test` menjalankan test, termasuk perbandingan hasil import/export dengan versi JavaScript).
 
 ## Keamanan
 

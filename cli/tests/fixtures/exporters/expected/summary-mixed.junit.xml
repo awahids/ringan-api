@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Toko &lt;API&gt; &amp; &quot;Co&quot;" tests="9" failures="4" time="1.125">
+  <testsuite name="Toko &lt;API&gt; &amp; &quot;Co&quot; [Dev&apos;s]" tests="9" failures="4" time="1.125" timestamp="2026-12-17T08:05:03.120Z">
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;.Auth.Login" name="status 200" time="0.1235"/>
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;.Auth.Login" name="res.status: eq 200" time="0.1235"/>
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;.Users.Nested.Get user" name="status 200" time="0.04549999"><failure message="expected 404 to equal 200">GET https://api.toko.id/users/1?x=1&amp;y=&lt;2&gt; -&gt; 404
+expected 404 to equal 200</failure></testcase>
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;.Users.Nested.Get user" name="no error msg" time="0.04549999"><failure message="failed">GET https://api.toko.id/users/1?x=1&amp;y=&lt;2&gt; -&gt; 404
+</failure></testcase>
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;.Users.Nested.Get user" name="script" time="0"><failure message="ReferenceError: foo is not defined"/></testcase>
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;" name="Skipped one" time="0"><skipped/></testcase>
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;.Auth" name="Errored" time="0.003"><failure message="connect ECONNREFUSED 127.0.0.1:1">GET http://localhost:1/none
+connect ECONNREFUSED 127.0.0.1:1</failure></testcase>
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;.A..No tests" name="PUT 204" time="0"/>
+    <testcase classname="Toko &lt;API&gt; &amp; &quot;Co&quot;.Ä.Ünicode ✓" name="π ≈ 3.14" time="0.0005"/>
+  </testsuite>
+</testsuites>

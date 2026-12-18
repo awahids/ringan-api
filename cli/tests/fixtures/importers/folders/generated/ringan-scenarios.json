@@ -1,0 +1,36 @@
+{
+  "ringan": 1,
+  "scenarios": [
+    {
+      "id": "s1",
+      "name": "Alur utama",
+      "stopOnFail": false,
+      "steps": [
+        {
+          "id": "a",
+          "request": "List posts.bru",
+          "expectStatus": "200",
+          "delayMs": 5,
+          "enabled": true,
+          "extract": [
+            {
+              "from": "body",
+              "path": "0.id",
+              "var": "pid",
+              "scope": "env"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "request": "Users- Admin/Login form.bru"
+        },
+        {
+          "id": "c",
+          "request": "nope.bru",
+          "enabled": false
+        }
+      ]
+    }
+  ]
+}

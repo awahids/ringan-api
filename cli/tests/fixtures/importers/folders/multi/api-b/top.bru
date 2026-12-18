@@ -1,0 +1,13 @@
+meta {
+  name: Top
+  seq: 0
+}
+get {
+  url: {{base}}/top
+}
+script:post-response {
+  bru.setVar("x", 1);
+}
+vars:post-response {
+  y: res.body.y
+}

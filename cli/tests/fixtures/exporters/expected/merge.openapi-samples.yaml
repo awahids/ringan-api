@@ -1,0 +1,307 @@
+openapi: 3.0.3
+info:
+  title: Merge
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+paths:
+  /orders:
+    post:
+      summary: Create order (basic)
+      description: >-
+        Variasi request di koleksi: Create order (basic), Create order (bulk), Create order (bulk), Create order (no
+        body), Text order, Create order (basic)
+      operationId: createOrderBasic
+      parameters:
+        - name: bulk
+          in: query
+          required: false
+          schema:
+            type: integer
+          example: 1
+        - name: X-Bulk
+          in: header
+          required: false
+          schema:
+            type: string
+          example: 'yes'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item:
+                  type: string
+                qty:
+                  type: integer
+            examples:
+              Create_order_basic:
+                summary: Create order (basic)
+                value:
+                  item: a
+                  qty: 1
+              Create_order_bulk:
+                summary: Create order (bulk)
+                value:
+                  - item: a
+                  - item: b
+              Create_order_basic_2:
+                summary: Create order (basic)
+                value:
+                  item: z
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                item:
+                  type: string
+            examples:
+              Create_order_bulk:
+                summary: Create order (bulk)
+                value:
+                  item: c
+          text/plain:
+            schema:
+              type: string
+            examples:
+              Text_order:
+                summary: Text order
+                value: plain
+      responses:
+        '200':
+          description: OK
+        '201':
+          description: Status 201
+          content:
+            application/json:
+              schema:
+                type: object
+      x-ringan-requests:
+        - Create order (basic)
+        - Create order (bulk)
+        - Create order (bulk)
+        - Create order (no body)
+        - Text order
+        - Create order (basic)
+    get:
+      summary: List orders
+      description: |-
+        List
+
+        Variasi request di koleksi: List orders, List orders again
+
+        Variasi request di koleksi: List orders, List orders again, List orders
+      operationId: listOrders
+      responses:
+        '200':
+          description: Status 200
+          content:
+            application/json:
+              schema:
+                type: array
+        '404':
+          description: Contoh dari response terakhir (status 404)
+        '500':
+          description: Error
+      x-ringan-requests:
+        - List orders
+        - List orders again
+        - List orders
+  /café/{id}:
+    get:
+      summary: Unicode — naïve café
+      description: >-
+        Line one that is quite long and keeps going for a while so that it exceeds the line width of one hundred and
+        twenty characters for sure.
+
+        second line
+      operationId: unicodeNaiVeCafe
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 5
+      responses:
+        '201':
+          description: Contoh dari response terakhir (status 201)
+  /:
+    get:
+      summary: ''
+      description: 'yes'
+      operationId: operation
+      responses:
+        '200':
+          description: OK
+  /x:
+    get:
+      summary: 'yes'
+      description: '12:30'
+      operationId: 'yes'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                '2':
+                  type: string
+                '10':
+                  type: string
+                b:
+                  type: string
+                a:
+                  type: number
+                big:
+                  type: integer
+                small:
+                  type: number
+                neg:
+                  type: integer
+                str:
+                  type: string
+                colon:
+                  type: string
+                lead:
+                  type: string
+                multi:
+                  type: string
+                tab:
+                  type: string
+                empty:
+                  type: string
+                nul:
+                  type: string
+                num:
+                  type: string
+                float:
+                  type: string
+                date:
+                  type: string
+                bool:
+                  type: string
+                dash:
+                  type: string
+                quote:
+                  type: string
+                uni:
+                  type: string
+                ctrl:
+                  type: string
+                nbsp:
+                  type: string
+                keep:
+                  type: string
+                folded:
+                  type: string
+            example:
+              '2': two
+              '10': ten
+              b: bee
+              a: 0.1
+              big: 1e+21
+              small: 1.e-7
+              neg: -5
+              str: '# not comment'
+              colon: 'a: b'
+              lead: ' space'
+              multi: |
+                l1
+                l2
+              tab: "a\tb"
+              empty: ''
+              nul: 'null'
+              num: '123'
+              float: '1.5'
+              date: '2024-01-01'
+              bool: 'true'
+              dash: '- x'
+              quote: it's
+              uni: éè 😀
+              ctrl: "\x01"
+              nbsp: "a\_b"
+              keep: |+
+                x
+
+              folded: >-
+                word word word word word word word word word word word word word word word word word word word word word
+                word word word word word word
+      responses:
+        '200':
+          description: OK
+  /refs:
+    get:
+      summary: Schemas & refs
+      operationId: schemasRefs
+      responses:
+        '0':
+          description: Status 0
+          content:
+            application/json:
+              schema:
+                type: string
+        '200':
+          description: Status 200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+                description: x
+  /sample:
+    get:
+      summary: Sample only
+      operationId: sampleOnly
+      responses:
+        '200':
+          description: Contoh dari response terakhir (status 200)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+              example:
+                ok: true
+                items:
+                  - id: 1
+  /sample2:
+    get:
+      summary: Sample with schema
+      operationId: sampleWithSchema
+      responses:
+        '200':
+          description: Status 200
+          content:
+            application/json:
+              schema:
+                type: object
+components:
+  schemas:
+    '7':
+      type: string
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+    User:
+      type: object
+  securitySchemes:
+    apiKey_X-Key__:
+      type: apiKey
+      in: header
+      name: X-Key ü
+security:
+  - apiKey_X-Key__: []

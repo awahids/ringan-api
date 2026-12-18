@@ -1,0 +1,169 @@
+{
+  "collections": [
+    {
+      "id": "70056468-e2ce-42f7-a613-4291dcdb73cf",
+      "name": "cURL Import",
+      "items": [
+        {
+          "id": "25992edd-c72d-4c29-914c-1e23cd4e2108",
+          "type": "request",
+          "name": "POST /upload",
+          "method": "POST",
+          "url": "https://example.com/upload",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "multipart",
+            "content": "",
+            "form": [
+              {
+                "key": "file",
+                "value": "",
+                "enabled": true,
+                "type": "file",
+                "fileName": "photo.jpg"
+              },
+              {
+                "key": "note",
+                "value": "hello",
+                "enabled": true,
+                "type": "text"
+              },
+              {
+                "key": "raw",
+                "value": "@notafile",
+                "enabled": true,
+                "type": "text"
+              },
+              {
+                "key": "flag",
+                "value": "",
+                "enabled": true,
+                "type": "text"
+              }
+            ]
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "cURL Import",
+      "version": "1",
+      "items": [
+        {
+          "uid": "GWq7x7FUaAI3vD2tMpzMw",
+          "name": "POST /upload",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "https://example.com/upload",
+            "method": "POST",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "multipartForm",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": [
+                {
+                  "uid": "jeYqVMl5JTc9IzLl2IWOv",
+                  "type": "file",
+                  "name": "file",
+                  "value": [],
+                  "enabled": true
+                },
+                {
+                  "uid": "HbcdmpYsHFE04zoEYfW39",
+                  "type": "text",
+                  "name": "note",
+                  "value": "hello",
+                  "enabled": true
+                },
+                {
+                  "uid": "PgbVxaRjGFncexwEo1LCj",
+                  "type": "text",
+                  "name": "raw",
+                  "value": "@notafile",
+                  "enabled": true
+                },
+                {
+                  "uid": "KQe3eW7nfI0TkLVgSrMsx",
+                  "type": "text",
+                  "name": "flag",
+                  "value": "",
+                  "enabled": true
+                }
+              ]
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "cURL Import",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1103 @@
+{
+  "collections": [
+    {
+      "id": "de0f471b-6379-4289-88e4-2fa5aca605c7",
+      "name": "API A",
+      "items": [
+        {
+          "id": "510e1a57-ef13-46ed-bb19-8489f3fc3803",
+          "type": "folder",
+          "name": "Pengguna",
+          "items": [
+            {
+              "id": "811dc7b6-ca00-4d77-904e-ecf79e5c339b",
+              "type": "request",
+              "name": "Graph",
+              "method": "POST",
+              "url": "{{host}}/graphql",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "json",
+                "content": "{\n  \"query\": \"query { users { id } }\",\n  \"variables\": {\n    \"first\": 10,\n    \"f\": 1,\n    \"big\": 12345678901234567000\n  }\n}",
+                "form": []
+              },
+              "auth": {
+                "type": "none"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "fsRel": "users/graph.bru"
+            },
+            {
+              "id": "9829124d-19e6-4797-82e3-59b53d2acd47",
+              "type": "request",
+              "name": "List users",
+              "method": "GET",
+              "url": "{{host}}/users",
+              "params": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "enabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "enabled": false
+                }
+              ],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "none",
+                "content": "",
+                "form": []
+              },
+              "auth": {
+                "type": "basic",
+                "username": "admin",
+                "password": "s3cret"
+              },
+              "vars": [
+                {
+                  "key": "quoted key",
+                  "value": "value with: colon",
+                  "enabled": true
+                }
+              ],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "Multi\nline",
+              "fsRel": "users/list.bru"
+            },
+            {
+              "id": "9b82a3a9-22e9-4106-ae44-7e4e8a80be10",
+              "type": "request",
+              "name": "Create user",
+              "method": "POST",
+              "url": "{{host}}/users/:org/members?role=admin&x",
+              "params": [],
+              "pathParams": [
+                {
+                  "key": "org",
+                  "value": "acme",
+                  "enabled": true
+                }
+              ],
+              "headers": [],
+              "body": {
+                "mode": "json",
+                "content": "{\n  \"name\": \"Budi\"\n}",
+                "form": []
+              },
+              "auth": {
+                "type": "bearer",
+                "token": "{{token}}"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [
+                {
+                  "key": "res.status",
+                  "value": "eq 201",
+                  "enabled": true
+                },
+                {
+                  "key": "res.body.id",
+                  "value": "isDefined",
+                  "enabled": false
+                }
+              ],
+              "docs": "",
+              "fsRel": "users/create.bru"
+            }
+          ],
+          "headers": [],
+          "auth": {
+            "type": "apikey",
+            "key": "X-Key",
+            "value": "{{key}}",
+            "in": "query"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": "",
+          "fsRel": "users"
+        },
+        {
+          "id": "0c002fe4-0611-4416-b74d-7fc23ed5f2be",
+          "type": "request",
+          "name": "a-req",
+          "method": "HEAD",
+          "url": "https://example.com/a",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "none"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "a-req.bru"
+        },
+        {
+          "id": "89331cdf-bddc-477e-9010-cca52c9bd64a",
+          "type": "request",
+          "name": "b-req",
+          "method": "GET",
+          "url": "https://example.com/b",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "b-req.bru"
+        },
+        {
+          "id": "867ff386-d7f5-4d4b-8c64-afd2aa629bd8",
+          "type": "request",
+          "name": "zed",
+          "method": "OPTIONS",
+          "url": "https://example.com/z",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "form",
+            "content": "",
+            "form": [
+              {
+                "key": "a",
+                "value": "1",
+                "enabled": true
+              },
+              {
+                "key": "b",
+                "value": "2",
+                "enabled": false
+              }
+            ]
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "Zed.bru"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Trace",
+          "value": "on",
+          "enabled": true
+        },
+        {
+          "key": "X-Debug",
+          "value": "1",
+          "enabled": false
+        }
+      ],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [
+        {
+          "key": "host",
+          "value": "localhost",
+          "enabled": true
+        },
+        {
+          "key": "unused",
+          "value": "1",
+          "enabled": false
+        }
+      ],
+      "preScript": "req.setHeader(\"a\", \"b\");\n  deeper();",
+      "postScript": "bru.setVar(\"saved\", (() => { try { return res.body.id; } catch (e) { return undefined; } })());\nconsole.log(\"done\");",
+      "tests": "test(\"ok\", function() {});",
+      "docs": "Collection **docs**",
+      "environments": [
+        {
+          "id": "49910e33-ec86-4b27-a3da-ecaebcd739f7",
+          "name": "dev",
+          "vars": []
+        },
+        {
+          "id": "b27d3422-92b3-402c-a52b-db79e28cd28f",
+          "name": "local",
+          "vars": [
+            {
+              "key": "host",
+              "value": "http://localhost:3000",
+              "enabled": true
+            },
+            {
+              "key": "off",
+              "value": "no",
+              "enabled": false
+            },
+            {
+              "key": "token",
+              "value": "",
+              "enabled": true,
+              "secret": true
+            },
+            {
+              "key": "password",
+              "value": "",
+              "enabled": false,
+              "secret": true
+            },
+            {
+              "key": "apiSecret",
+              "value": "",
+              "enabled": true,
+              "secret": true
+            }
+          ]
+        }
+      ],
+      "activeEnvId": "49910e33-ec86-4b27-a3da-ecaebcd739f7",
+      "source": null,
+      "seq": 3,
+      "scenarios": [
+        {
+          "id": "scn1",
+          "name": "Buat lalu list",
+          "stopOnFail": true,
+          "steps": [
+            {
+              "id": "s1",
+              "reqPath": "users/create.bru",
+              "reqId": "9b82a3a9-22e9-4106-ae44-7e4e8a80be10",
+              "expectStatus": "201",
+              "delayMs": 250,
+              "enabled": true,
+              "extract": [
+                {
+                  "from": "body",
+                  "path": "id",
+                  "var": "uid",
+                  "scope": "runtime"
+                },
+                {
+                  "from": "header",
+                  "path": "x-id",
+                  "var": "h",
+                  "scope": "env"
+                }
+              ]
+            },
+            {
+              "id": "st0_1",
+              "reqPath": "users/list.bru",
+              "reqId": "9829124d-19e6-4797-82e3-59b53d2acd47",
+              "expectStatus": "",
+              "delayMs": 0,
+              "enabled": false,
+              "extract": []
+            },
+            {
+              "id": "s3",
+              "reqPath": "missing.bru",
+              "reqId": null,
+              "expectStatus": "null",
+              "delayMs": 0,
+              "enabled": true,
+              "extract": []
+            }
+          ]
+        },
+        {
+          "id": "42",
+          "name": "Skenario 2",
+          "stopOnFail": true,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": "fbbea021-9265-4160-b1f9-eeb0e0d8c12b",
+      "name": "api-b",
+      "items": [
+        {
+          "id": "47ef88e9-4be6-4767-a7ec-3e8896634731",
+          "type": "folder",
+          "name": "alpha",
+          "items": [
+            {
+              "id": "19945e75-0854-422e-803e-dfb405d00df5",
+              "type": "request",
+              "name": "alpha request",
+              "method": "PUT",
+              "url": "{{base}}/x",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "none",
+                "content": "",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "fsRel": "alpha/two.bru"
+            },
+            {
+              "id": "4a5c38da-9afa-4461-8fd3-e673c5464e50",
+              "type": "request",
+              "name": "Beta request",
+              "method": "DELETE",
+              "url": "{{base}}/items/:itemId/sub/:sub_id",
+              "params": [],
+              "pathParams": [
+                {
+                  "key": "itemId",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "key": "sub_id",
+                  "value": "",
+                  "enabled": true
+                }
+              ],
+              "headers": [],
+              "body": {
+                "mode": "xml",
+                "content": "<a/>",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "fsRel": "alpha/one.bru"
+            }
+          ],
+          "headers": [
+            {
+              "key": "X-A",
+              "value": "1",
+              "enabled": true
+            }
+          ],
+          "auth": {
+            "type": "inherit"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": "",
+          "fsRel": "alpha"
+        },
+        {
+          "id": "43344cb9-31fd-436e-b567-ce042499b37f",
+          "type": "folder",
+          "name": "Zeta",
+          "items": [],
+          "headers": [],
+          "auth": {
+            "type": "inherit"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": "",
+          "fsRel": "zeta"
+        },
+        {
+          "id": "7e9e48a5-8538-440c-af0e-784b9b32b29a",
+          "type": "request",
+          "name": "Top",
+          "method": "GET",
+          "url": "{{base}}/top",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "bru.setVar(\"y\", (() => { try { return res.body.y; } catch (e) { return undefined; } })());\nbru.setVar(\"x\", 1);",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "top.bru"
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "API A",
+      "version": "1",
+      "items": [
+        {
+          "uid": "6VImcVCrzZpKNkbnTSfj8",
+          "name": "Pengguna",
+          "type": "folder",
+          "seq": 1,
+          "root": {
+            "request": {
+              "headers": [],
+              "auth": {
+                "mode": "apikey",
+                "apikey": {
+                  "key": "X-Key",
+                  "value": "{{key}}",
+                  "placement": "queryparams"
+                }
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": [
+            {
+              "uid": "r1TcJDYYAzw8exPePdPtV",
+              "name": "Graph",
+              "type": "http-request",
+              "seq": 1,
+              "request": {
+                "url": "{{host}}/graphql",
+                "method": "POST",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "json",
+                  "json": "{\n  \"query\": \"query { users { id } }\",\n  \"variables\": {\n    \"first\": 10,\n    \"f\": 1,\n    \"big\": 12345678901234567000\n  }\n}",
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "none"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            },
+            {
+              "uid": "289K5zEUzeYzYY7NWSXWs",
+              "name": "List users",
+              "type": "http-request",
+              "seq": 2,
+              "request": {
+                "url": "{{host}}/users",
+                "method": "GET",
+                "headers": [],
+                "params": [
+                  {
+                    "uid": "2u9QLu7oBkPzjdtYqdpyO",
+                    "name": "page",
+                    "value": "1",
+                    "enabled": true,
+                    "type": "query"
+                  },
+                  {
+                    "uid": "jSEIC9S2jieDixA5ydaBX",
+                    "name": "limit",
+                    "value": "10",
+                    "enabled": false,
+                    "type": "query"
+                  }
+                ],
+                "body": {
+                  "mode": "none",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "basic",
+                  "basic": {
+                    "username": "admin",
+                    "password": "s3cret"
+                  }
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [
+                    {
+                      "uid": "qzDbTphmXhs1xZvkqyf5r",
+                      "name": "quoted key",
+                      "value": "value with: colon",
+                      "enabled": true
+                    }
+                  ],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": "Multi\nline"
+              }
+            },
+            {
+              "uid": "agGA2frrODhPOrBtlyucf",
+              "name": "Create user",
+              "type": "http-request",
+              "seq": 3,
+              "request": {
+                "url": "{{host}}/users/:org/members?role=admin&x",
+                "method": "POST",
+                "headers": [],
+                "params": [
+                  {
+                    "uid": "P71avRrIU0kdzz7VhibLr",
+                    "name": "org",
+                    "value": "acme",
+                    "enabled": true,
+                    "type": "path"
+                  }
+                ],
+                "body": {
+                  "mode": "json",
+                  "json": "{\n  \"name\": \"Budi\"\n}",
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "bearer",
+                  "bearer": {
+                    "token": "{{token}}"
+                  }
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [
+                  {
+                    "uid": "DFzw3RGrux0cMZuMgf7Wc",
+                    "name": "res.status",
+                    "value": "eq 201",
+                    "enabled": true
+                  },
+                  {
+                    "uid": "UxF74tJr9KG9iIgzPR0pS",
+                    "name": "res.body.id",
+                    "value": "isDefined",
+                    "enabled": false
+                  }
+                ],
+                "tests": "",
+                "docs": ""
+              }
+            }
+          ]
+        },
+        {
+          "uid": "RFxcf0DLd0IfDrTtN2sRX",
+          "name": "a-req",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "https://example.com/a",
+            "method": "HEAD",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "none"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "0D7LkdHCFcpKv89CgDhge",
+          "name": "b-req",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "https://example.com/b",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        },
+        {
+          "uid": "QAKAGlcYG1HafoDP5hujP",
+          "name": "zed",
+          "type": "http-request",
+          "seq": 4,
+          "request": {
+            "url": "https://example.com/z",
+            "method": "OPTIONS",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "formUrlEncoded",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [
+                {
+                  "uid": "togENUlNk7ynikmYLpH7d",
+                  "name": "a",
+                  "value": "1",
+                  "enabled": true
+                },
+                {
+                  "uid": "AzMuKD57vDtmlgqh5A7h8",
+                  "name": "b",
+                  "value": "2",
+                  "enabled": false
+                }
+              ],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [
+        {
+          "uid": "NeSlrFiZgBVr9lD1emeZx",
+          "name": "dev",
+          "variables": []
+        },
+        {
+          "uid": "xP9o7OasnryDAzCq1mPDD",
+          "name": "local",
+          "variables": [
+            {
+              "uid": "fPwcBZqDd5KWTl2CoEVku",
+              "name": "host",
+              "value": "http://localhost:3000",
+              "enabled": true,
+              "secret": false,
+              "type": "text"
+            },
+            {
+              "uid": "MRgLJJhQ750withELfJMp",
+              "name": "off",
+              "value": "no",
+              "enabled": false,
+              "secret": false,
+              "type": "text"
+            },
+            {
+              "uid": "YZa9T2mBxhCmYgRrupngg",
+              "name": "token",
+              "value": "",
+              "enabled": true,
+              "secret": true,
+              "type": "text"
+            },
+            {
+              "uid": "aG81Ga6gOfdKuIqvYJdDf",
+              "name": "password",
+              "value": "",
+              "enabled": false,
+              "secret": true,
+              "type": "text"
+            },
+            {
+              "uid": "GdUPNYBubjyzwCgUBRSid",
+              "name": "apiSecret",
+              "value": "",
+              "enabled": true,
+              "secret": true,
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "root": {
+        "request": {
+          "headers": [
+            {
+              "uid": "EHc4ljR8Jhmw2oQ7EAbwg",
+              "name": "X-Trace",
+              "value": "on",
+              "enabled": true
+            },
+            {
+              "uid": "74YrHgpyctQ2CttbAcpOu",
+              "name": "X-Debug",
+              "value": "1",
+              "enabled": false
+            }
+          ],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "boAckvcuIN4JWnmtkceTU",
+                "name": "host",
+                "value": "localhost",
+                "enabled": true
+              },
+              {
+                "uid": "LeH0JuxQI3Vit29TzifUM",
+                "name": "unused",
+                "value": "1",
+                "enabled": false
+              }
+            ]
+          },
+          "script": {
+            "req": "req.setHeader(\"a\", \"b\");\n  deeper();",
+            "res": "bru.setVar(\"saved\", (() => { try { return res.body.id; } catch (e) { return undefined; } })());\nconsole.log(\"done\");"
+          },
+          "tests": "test(\"ok\", function() {});"
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "API A",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    },
+    {
+      "name": "api-b",
+      "version": "1",
+      "items": [
+        {
+          "uid": "6tkoOZDh5NVcsFE4KkPZY",
+          "name": "alpha",
+          "type": "folder",
+          "seq": 1,
+          "root": {
+            "request": {
+              "headers": [
+                {
+                  "uid": "TdhOf8jdPreFCVYu7uLi7",
+                  "name": "X-A",
+                  "value": "1",
+                  "enabled": true
+                }
+              ],
+              "auth": {
+                "mode": "inherit"
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": [
+            {
+              "uid": "ezmZwRC6bSABMyryeBaXG",
+              "name": "alpha request",
+              "type": "http-request",
+              "seq": 1,
+              "request": {
+                "url": "{{base}}/x",
+                "method": "PUT",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "none",
+                  "json": null,
+                  "text": null,
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            },
+            {
+              "uid": "4G34Arr3aSqvgHFJ2c1z1",
+              "name": "Beta request",
+              "type": "http-request",
+              "seq": 2,
+              "request": {
+                "url": "{{base}}/items/:itemId/sub/:sub_id",
+                "method": "DELETE",
+                "headers": [],
+                "params": [
+                  {
+                    "uid": "mwUWdsljJ38UDHlUYcJ4I",
+                    "name": "itemId",
+                    "value": "",
+                    "enabled": true,
+                    "type": "path"
+                  },
+                  {
+                    "uid": "gtdsX71vgUMKI2mWaGqNs",
+                    "name": "sub_id",
+                    "value": "",
+                    "enabled": true,
+                    "type": "path"
+                  }
+                ],
+                "body": {
+                  "mode": "xml",
+                  "json": null,
+                  "text": null,
+                  "xml": "<a/>",
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            }
+          ]
+        },
+        {
+          "uid": "k0t3TVL9qnodB01g4EfhY",
+          "name": "Zeta",
+          "type": "folder",
+          "seq": 2,
+          "root": {
+            "request": {
+              "headers": [],
+              "auth": {
+                "mode": "inherit"
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": []
+        },
+        {
+          "uid": "PUCDhGOL66ddKVeffhNWm",
+          "name": "Top",
+          "type": "http-request",
+          "seq": 3,
+          "request": {
+            "url": "{{base}}/top",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": "bru.setVar(\"y\", (() => { try { return res.body.y; } catch (e) { return undefined; } })());\nbru.setVar(\"x\", 1);"
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "api-b",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

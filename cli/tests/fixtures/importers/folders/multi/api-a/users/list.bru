@@ -1,0 +1,38 @@
+meta {
+  name: List users
+  seq: 1
+}
+
+get {
+  url: {{host}}/users
+  body: none
+  auth: basic
+}
+
+query {
+  page: 1
+  ~limit: 10
+}
+
+auth:basic {
+  username: admin
+  password: s3cret
+}
+
+vars:pre-request {
+  "quoted key": value with: colon
+}
+
+body:multipart-form {
+  file: @file(C:\tmp\a.txt|other.txt)
+  ~meta: '''
+    {
+      "a": 1
+    }
+  '''
+}
+
+docs {
+  Multi
+  line
+}

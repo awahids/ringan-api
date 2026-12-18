@@ -1,0 +1,141 @@
+{
+  "id": "col-vars",
+  "name": "Server vars",
+  "items": [
+    {
+      "id": "v1",
+      "type": "request",
+      "name": "A",
+      "method": "GET",
+      "url": "{{api}}/a",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "v2",
+      "type": "request",
+      "name": "B",
+      "method": "GET",
+      "url": "{{ api }}/b",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "v3",
+      "type": "request",
+      "name": "C",
+      "method": "GET",
+      "url": "{{empty}}/c",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "v4",
+      "type": "request",
+      "name": "D",
+      "method": "POST",
+      "url": "https://x.io",
+      "params": [],
+      "pathParams": [],
+      "headers": [],
+      "body": {
+        "mode": "none",
+        "content": "",
+        "form": []
+      },
+      "auth": {
+        "type": "inherit"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "asserts": [],
+      "docs": ""
+    },
+    {
+      "id": "vf",
+      "type": "folder",
+      "name": "Empty folder",
+      "items": [],
+      "headers": [],
+      "auth": {
+        "type": "inherit"
+      },
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": ""
+    }
+  ],
+  "auth": {
+    "type": "inherit"
+  },
+  "vars": [
+    {
+      "key": "empty",
+      "value": "",
+      "enabled": true
+    }
+  ],
+  "environments": [
+    {
+      "id": "e1",
+      "name": "Only",
+      "vars": [
+        {
+          "key": "s",
+          "value": "v",
+          "enabled": true,
+          "secret": true
+        }
+      ]
+    }
+  ],
+  "activeEnvId": "nope"
+}

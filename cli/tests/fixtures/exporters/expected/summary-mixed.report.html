@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Toko &lt;API&gt; &amp; &quot;Co&quot;</title>
+<style>
+:root{--bg:#fff;--fg:#1c2026;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#dc2626;--soft:#f6f7f9}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--fg:#e5e7eb;--mut:#9aa3b2;--line:#2c313b;--ok:#4ade80;--bad:#f87171;--soft:#1b1e24}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px}
+h1{font-size:20px;margin:0 0 4px}.mut{color:var(--mut)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.st{border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--soft)}.st b{display:block;font-size:20px}
+.ok b,.r.ok .ic{color:var(--ok)}.fail b,.r.fail .ic{color:var(--bad)}
+details.r{border-bottom:1px solid var(--line)}summary{display:grid;grid-template-columns:20px 64px 1fr 50px 70px 50px;gap:8px;padding:8px 4px;cursor:pointer;align-items:center}
+.m{font-weight:700;font-size:12px}.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s,.t,.c{color:var(--mut);text-align:right}
+.d{padding:0 8px 12px 32px}.u{font-family:Consolas,monospace;font-size:12px;color:var(--mut);word-break:break-all}.e{color:var(--bad);font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap}
+ul{list-style:none;padding:0;margin:8px 0 0}li{padding:3px 0}li.ok{color:var(--ok)}li.fail{color:var(--bad)}
+@media (max-width:600px){summary{grid-template-columns:20px 50px 1fr 40px}.t,.c{display:none}}
+</style></head><body><main>
+<h1>Toko &lt;API&gt; &amp; &quot;Co&quot;</h1>
+<div class="mut">Environment: Dev&apos;s · 17/12/2026, 15.05.03 · durasi 1.13 s</div>
+<div class="stats"><div class="st ok"><b>3</b>request lulus</div><div class="st fail"><b>2</b>request gagal</div><div class="st"><b>3/5</b>test lulus</div></div>
+
+    <details class="r ok">
+      <summary><span class="ic">✓</span><span class="m">POST</span><span class="n">Auth / Login</span><span class="s">200</span><span class="t">124 ms</span><span class="c">2/2</span></summary>
+      <div class="d">
+        <div class="u">POST https://api.toko.id/auth/login</div>
+        
+        
+        <ul><li class="ok">✓ status 200</li><li class="ok">✓ res.status: eq 200</li></ul>
+      </div>
+    </details>
+    <details class="r fail" open>
+      <summary><span class="ic">✗</span><span class="m">GET</span><span class="n">Users / Nested / Get user</span><span class="s">404</span><span class="t">45 ms</span><span class="c">0/2</span></summary>
+      <div class="d">
+        <div class="u">GET https://api.toko.id/users/1?x=1&amp;y=&lt;2&gt;</div>
+        
+        <div class="e">ReferenceError: foo is not defined</div>
+        <ul><li class="fail">✗ status 200<div class="e">expected 404 to equal 200</div></li><li class="fail">✗ no error msg</li></ul>
+      </div>
+    </details>
+    <details class="r skip" open>
+      <summary><span class="ic">–</span><span class="m">DELETE</span><span class="n">Skipped one</span><span class="s"></span><span class="t"></span><span class="c"></span></summary>
+      <div class="d">
+        <div class="u">DELETE {{baseUrl}}/x</div>
+        
+        
+        <ul></ul>
+      </div>
+    </details>
+    <details class="r fail" open>
+      <summary><span class="ic">✗</span><span class="m">GET</span><span class="n">Auth / Errored</span><span class="s"></span><span class="t">3 ms</span><span class="c"></span></summary>
+      <div class="d">
+        <div class="u">GET http://localhost:1/none</div>
+        <div class="e">connect ECONNREFUSED 127.0.0.1:1</div>
+        
+        <ul></ul>
+      </div>
+    </details>
+    <details class="r ok">
+      <summary><span class="ic">✓</span><span class="m">PUT</span><span class="n">A /  / No tests</span><span class="s">204</span><span class="t">0 ms</span><span class="c"></span></summary>
+      <div class="d">
+        <div class="u">PUT http://x/y</div>
+        
+        
+        <ul></ul>
+      </div>
+    </details>
+    <details class="r ok">
+      <summary><span class="ic">✓</span><span class="m">PATCH</span><span class="n">Ä / Ünicode ✓</span><span class="s">201</span><span class="t">1 ms</span><span class="c">1/1</span></summary>
+      <div class="d">
+        <div class="u">PATCH http://x/ü</div>
+        
+        
+        <ul><li class="ok">✓ π ≈ 3.14</li></ul>
+      </div>
+    </details>
+</main></body></html>

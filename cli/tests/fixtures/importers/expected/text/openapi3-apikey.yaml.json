@@ -1,0 +1,92 @@
+{
+  "collections": [
+    {
+      "id": "b89e33ed-c5c7-44d9-9ac2-c3f4a4016a66",
+      "name": "Key API",
+      "items": [],
+      "headers": [],
+      "auth": {
+        "type": "apikey",
+        "key": "api_key",
+        "value": "{{apiKey}}",
+        "in": "query"
+      },
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "apiKey",
+          "value": "",
+          "enabled": true
+        }
+      ],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null,
+      "openapi": {
+        "components": {
+          "schemas": {}
+        },
+        "definitions": {}
+      }
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "Key API",
+      "version": "1",
+      "items": [],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "apikey",
+            "apikey": {
+              "key": "api_key",
+              "value": "{{apiKey}}",
+              "placement": "queryparams"
+            }
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "Je7MzC7lZY5c8qvQHjBoh",
+                "name": "baseUrl",
+                "value": "",
+                "enabled": true
+              },
+              {
+                "uid": "SONnaqn79GNB3NOXd70Mw",
+                "name": "apiKey",
+                "value": "",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "Key API",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

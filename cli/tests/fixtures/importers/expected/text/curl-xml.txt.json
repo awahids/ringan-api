@@ -1,0 +1,127 @@
+{
+  "collections": [
+    {
+      "id": "a1faa0bd-ea33-4925-900b-1555ae50b8ab",
+      "name": "cURL Import",
+      "items": [
+        {
+          "id": "32527b69-beba-4c74-947b-f403ab98f628",
+          "type": "request",
+          "name": "POST {{baseUrl}}/xml",
+          "method": "POST",
+          "url": "{{baseUrl}}/xml",
+          "params": [],
+          "pathParams": [],
+          "headers": [
+            {
+              "key": "content-type",
+              "value": "application/xml",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "mode": "xml",
+            "content": "<a>1</a>&<b/>",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": ""
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "cURL Import",
+      "version": "1",
+      "items": [
+        {
+          "uid": "tQZmmp22rmbcl0mQnGaz2",
+          "name": "POST {{baseUrl}}/xml",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{baseUrl}}/xml",
+            "method": "POST",
+            "headers": [
+              {
+                "uid": "8ttOOAuMrc2EvGV5iFczs",
+                "name": "content-type",
+                "value": "application/xml",
+                "enabled": true
+              }
+            ],
+            "params": [],
+            "body": {
+              "mode": "xml",
+              "json": null,
+              "text": null,
+              "xml": "<a>1</a>&<b/>",
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "none"
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "cURL Import",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

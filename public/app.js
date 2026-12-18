@@ -3155,6 +3155,12 @@
 
   // ================================================================ folder sync (.bru files, Git-friendly)
   async function pickFolder(title) {
+    // Desktop app (Tauri): native folder picker.
+    const dlg = window.__TAURI__ && window.__TAURI__.dialog;
+    if (dlg && dlg.open) {
+      const dir = await dlg.open({ directory: true, title });
+      return Array.isArray(dir) ? dir[0] || null : dir || null;
+    }
     const r = await api('/api/fs/pick', { title });
     if (!r.unsupported) return r.dir;
     return promptDialog(title, '', 'Path folder (absolut), mis. C:\\projects\\api-tests atau /Users/nama/api-tests');

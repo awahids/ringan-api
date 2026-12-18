@@ -1,0 +1,6 @@
+openapi: 3.0.0
+info: {title: Key API}
+components:
+  securitySchemes:
+    k: {type: apiKey, in: query, name: api_key}
+paths: {}

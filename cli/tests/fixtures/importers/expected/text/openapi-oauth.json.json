@@ -1,0 +1,153 @@
+{
+  "collections": [
+    {
+      "id": "24118e7a-db89-4bf5-8c09-5784bf378a72",
+      "name": "OAuth",
+      "items": [
+        {
+          "id": "ae83abf3-d83b-4594-a2fa-e5543f47fba0",
+          "type": "request",
+          "name": "GET /a",
+          "method": "GET",
+          "url": "{{baseUrl}}/a",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "specKey": "GET /a",
+          "specName": "GET /a",
+          "specDocs": "",
+          "specBodyHash": "5b0e7b861bb78ddc",
+          "specParamKeys": []
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "token": "{{token}}"
+      },
+      "vars": [
+        {
+          "key": "baseUrl",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "token",
+          "value": "",
+          "enabled": true
+        }
+      ],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null,
+      "openapi": {
+        "components": {
+          "schemas": {}
+        },
+        "definitions": {}
+      }
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "OAuth",
+      "version": "1",
+      "items": [
+        {
+          "uid": "QgJA7yKAdhB9eX9W7Woix",
+          "name": "GET /a",
+          "type": "http-request",
+          "seq": 1,
+          "request": {
+            "url": "{{baseUrl}}/a",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "bearer",
+            "bearer": {
+              "token": "{{token}}"
+            }
+          },
+          "vars": {
+            "req": [
+              {
+                "uid": "EDzs5Ia7IaGP6oyCIddI4",
+                "name": "baseUrl",
+                "value": "",
+                "enabled": true
+              },
+              {
+                "uid": "UiisYl128Hx0WNuavP2Uv",
+                "name": "token",
+                "value": "",
+                "enabled": true
+              }
+            ]
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "OAuth",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

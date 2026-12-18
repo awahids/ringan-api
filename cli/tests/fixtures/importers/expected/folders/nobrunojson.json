@@ -1,0 +1,218 @@
+{
+  "collections": [
+    {
+      "id": "837da032-db9c-479d-a9e2-9d66d8ec3f62",
+      "name": "reqs",
+      "items": [
+        {
+          "id": "faf2578d-bc4d-4f44-be5b-dfe6416e0763",
+          "type": "folder",
+          "name": "sub",
+          "items": [
+            {
+              "id": "2aef21b9-644d-45ae-a66e-aecef48e2017",
+              "type": "request",
+              "name": "Two",
+              "method": "POST",
+              "url": "http://two",
+              "params": [],
+              "pathParams": [],
+              "headers": [],
+              "body": {
+                "mode": "text",
+                "content": "hi",
+                "form": []
+              },
+              "auth": {
+                "type": "inherit"
+              },
+              "vars": [],
+              "preScript": "",
+              "postScript": "",
+              "tests": "",
+              "asserts": [],
+              "docs": "",
+              "fsRel": "sub/two.bru"
+            }
+          ],
+          "headers": [],
+          "auth": {
+            "type": "inherit"
+          },
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "docs": "",
+          "fsRel": "sub"
+        },
+        {
+          "id": "a344ec2d-8b81-4772-a610-8bc307eec707",
+          "type": "request",
+          "name": "One",
+          "method": "GET",
+          "url": "http://one",
+          "params": [],
+          "pathParams": [],
+          "headers": [],
+          "body": {
+            "mode": "none",
+            "content": "",
+            "form": []
+          },
+          "auth": {
+            "type": "inherit"
+          },
+          "vars": [],
+          "preScript": "",
+          "postScript": "",
+          "tests": "",
+          "asserts": [],
+          "docs": "",
+          "fsRel": "one.bru"
+        }
+      ],
+      "headers": [],
+      "auth": {
+        "type": "basic",
+        "username": "u",
+        "password": ""
+      },
+      "vars": [],
+      "preScript": "",
+      "postScript": "",
+      "tests": "",
+      "docs": "",
+      "environments": [],
+      "activeEnvId": null,
+      "source": null
+    }
+  ],
+  "brunoJson": [
+    {
+      "name": "reqs",
+      "version": "1",
+      "items": [
+        {
+          "uid": "LKPSHDxtdW4K9zc44HCEH",
+          "name": "sub",
+          "type": "folder",
+          "seq": 1,
+          "root": {
+            "request": {
+              "headers": [],
+              "auth": {
+                "mode": "inherit"
+              },
+              "script": {
+                "req": "",
+                "res": ""
+              },
+              "tests": ""
+            },
+            "docs": ""
+          },
+          "items": [
+            {
+              "uid": "kJTzhfTpGyI97bwWWTD2p",
+              "name": "Two",
+              "type": "http-request",
+              "seq": 1,
+              "request": {
+                "url": "http://two",
+                "method": "POST",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "text",
+                  "json": null,
+                  "text": "hi",
+                  "xml": null,
+                  "formUrlEncoded": [],
+                  "multipartForm": []
+                },
+                "auth": {
+                  "mode": "inherit"
+                },
+                "script": {
+                  "req": "",
+                  "res": ""
+                },
+                "vars": {
+                  "req": [],
+                  "res": []
+                },
+                "assertions": [],
+                "tests": "",
+                "docs": ""
+              }
+            }
+          ]
+        },
+        {
+          "uid": "Iqzm4UAxhKHaeIQqXxz6d",
+          "name": "One",
+          "type": "http-request",
+          "seq": 2,
+          "request": {
+            "url": "http://one",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "json": null,
+              "text": null,
+              "xml": null,
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "inherit"
+            },
+            "script": {
+              "req": "",
+              "res": ""
+            },
+            "vars": {
+              "req": [],
+              "res": []
+            },
+            "assertions": [],
+            "tests": "",
+            "docs": ""
+          }
+        }
+      ],
+      "environments": [],
+      "root": {
+        "request": {
+          "headers": [],
+          "auth": {
+            "mode": "basic",
+            "basic": {
+              "username": "u",
+              "password": ""
+            }
+          },
+          "vars": {
+            "req": []
+          },
+          "script": {
+            "req": "",
+            "res": ""
+          },
+          "tests": ""
+        }
+      },
+      "brunoConfig": {
+        "version": "1",
+        "name": "reqs",
+        "type": "collection",
+        "ignore": [
+          "node_modules",
+          ".git"
+        ]
+      }
+    }
+  ]
+}

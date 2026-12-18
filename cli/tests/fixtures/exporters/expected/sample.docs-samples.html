@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Ringan API">
+<title>Contoh: JSONPlaceholder — Dokumentasi API</title>
+<style>
+:root{--bg:#fff;--fg:#1d2330;--mut:#667085;--line:#e4e7ec;--panel:#f7f8fa;--acc:#0e9f6e;--code:#f2f4f7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8eb;--mut:#98a2b3;--line:#2a2f37;--panel:#1b1f25;--acc:#34d399;--code:#1f242c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:16px 10px}
+nav h1{font-size:16px;margin:0 6px 10px}nav input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);margin-bottom:10px}
+.nf{padding:6px 6px 2px calc(6px + var(--d,0)*12px);color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.nr{display:flex;gap:8px;align-items:center;padding:4px 6px 4px calc(6px + var(--d,0)*12px);border-radius:6px;color:var(--fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr:hover{background:var(--code)}
+main{padding:28px 36px;max-width:1000px}
+.m{display:inline-block;min-width:44px;font:700 11px/1.8 ui-monospace,Consolas,monospace;text-align:center;border-radius:4px;padding:0 4px;color:#fff;background:#667085}
+.m-GET{background:#0e9f6e}.m-POST{background:#d97706}.m-PUT{background:#2563eb}.m-PATCH{background:#7c3aed}.m-DELETE{background:#dc2626}.m-S{background:#0891b2}
+h2.folder{margin-top:40px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.ep{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.ep h3{margin:2px 0 8px;display:flex;gap:10px;align-items:center}.crumb{color:var(--mut);font-size:12px}
+.url code{display:block;padding:8px 10px;background:var(--code);border-radius:6px;word-break:break-all}
+h4{margin:16px 0 6px;font-size:13px}h4 small{color:var(--mut);font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;word-break:break-word}th{background:var(--panel)}
+pre{position:relative;background:var(--code);padding:10px 12px;border-radius:7px;overflow:auto;max-height:420px;font:12.5px/1.5 ui-monospace,Consolas,monospace}
+code{font-family:ui-monospace,Consolas,monospace}p code,td code,li code{background:var(--code);padding:1px 4px;border-radius:4px}
+.cp{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:5px;font-size:11px;padding:2px 8px;cursor:pointer}
+.st{padding:1px 7px;border-radius:9px;font-size:12px}.st.ok{background:#d1fae5;color:#065f46}.st.bad{background:#fee2e2;color:#991b1b}
+.meta{color:var(--mut)}.doc{margin:8px 0}.scn{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:12px 0}.scn a{color:inherit;text-decoration:none}.ex{color:var(--mut);font-size:12px}
+details summary{cursor:pointer;color:var(--mut);margin-top:10px}
+.hide{display:none!important}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;height:auto;max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px 16px}}
+@media print{nav{display:none}.wrap{display:block}.cp{display:none}pre{max-height:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<h1>Contoh: JSONPlaceholder</h1>
+<input id="q" type="search" placeholder="Cari endpoint…" aria-label="Cari endpoint">
+<a class="nr" style="--d:0" href="#list-posts" data-k="get list posts {{baseurl}}/posts?_limit=5"><span class="m m-GET">GET</span>List posts</a>
+<a class="nr" style="--d:0" href="#get-post-by-id" data-k="get get post by id {{baseurl}}/posts/:id"><span class="m m-GET">GET</span>Get post by id</a>
+<a class="nr" style="--d:0" href="#create-post" data-k="post create post {{baseurl}}/posts"><span class="m m-POST">POST</span>Create post</a>
+</nav>
+<main>
+<h1>Contoh: JSONPlaceholder</h1>
+<p class="meta">3 endpoint · environment: Public · dibuat 2026-12-17 08:30 UTC dengan Ringan API</p>
+
+<h4>Auth koleksi</h4><p>Tanpa auth</p>
+<h4>Variabel</h4><table><thead><tr><th>Nama</th><th>Nilai</th><th>Sumber</th></tr></thead><tbody><tr><td><code>baseUrl</code></td><td>https://jsonplaceholder.typicode.com</td><td>env: Public</td></tr></tbody></table>
+<section class="ep" id="list-posts" data-k="get list posts {{baseurl}}/posts?_limit=5">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> List posts</h3>
+<div class="url"><code>{{baseUrl}}/posts?_limit=5</code></div>
+<div class="doc"><p>Contoh assertion tanpa kode di tab Assert.</p></div>
+<h4>Query parameter</h4><table><thead><tr><th>Nama</th><th>Contoh</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>_limit</code></td><td>5</td><td></td></tr></tbody></table>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{baseUrl}}/posts?_limit=5&#39;</code></pre>
+</section>
+<section class="ep" id="get-post-by-id" data-k="get get post by id {{baseurl}}/posts/:id">
+<div class="crumb"></div>
+<h3><span class="m m-GET">GET</span> Get post by id</h3>
+<div class="url"><code>{{baseUrl}}/posts/:id</code></div>
+<h4>Path parameter</h4><table><thead><tr><th>Nama</th><th>Contoh</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>id</code></td><td>1</td><td></td></tr></tbody></table>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X GET &#39;{{baseUrl}}/posts/1&#39;</code></pre>
+</section>
+<section class="ep" id="create-post" data-k="post create post {{baseurl}}/posts">
+<div class="crumb"></div>
+<h3><span class="m m-POST">POST</span> Create post</h3>
+<div class="url"><code>{{baseUrl}}/posts</code></div>
+<h4>Body <small>json</small></h4><pre><code>{
+  &quot;title&quot;: &quot;Halo&quot;,
+  &quot;body&quot;: &quot;Dibuat dari Ringan API&quot;,
+  &quot;userId&quot;: 1
+}</code></pre>
+<h4>Contoh cURL</h4><pre class="curl"><button class="cp" type="button">Salin</button><code>curl -X POST &#39;{{baseUrl}}/posts&#39; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data &#39;{
+  &quot;title&quot;: &quot;Halo&quot;,
+  &quot;body&quot;: &quot;Dibuat dari Ringan API&quot;,
+  &quot;userId&quot;: 1
+}&#39;</code></pre>
+</section>
+
+</main>
+</div>
+<script>
+document.getElementById('q').addEventListener('input',function(e){var v=e.target.value.toLowerCase().trim();document.querySelectorAll('[data-k]').forEach(function(el){el.classList.toggle('hide',!!v&&el.getAttribute('data-k').indexOf(v)<0)});});
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('code').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin'},1200)},function(){});});});
+</script>
+</body>
+</html>

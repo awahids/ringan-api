@@ -3,7 +3,7 @@
 /*
  * Prepares a release:  npm run release -- 1.1.0   (or: patch | minor | major)
  *   1. moves the "## [Unreleased]" section of CHANGELOG.md to "## [<version>] - <today>"
- *   2. sets the version in package.json and package-lock.json
+ *   2. sets the version in package.json, package-lock.json and the Rust crates (cli/, desktop/)
  *   3. commits "Rilis v<version>" and creates tag v<version>
  * Then push with:  git push && git push origin v<version>
  * The "Desktop build" workflow builds the installers for that tag and publishes the GitHub Release,
@@ -61,6 +61,23 @@ if (fs.existsSync(lockFile)) {
   fs.writeFileSync(lockFile, JSON.stringify(lock, null, 2) + '\n');
 }
 
+// The Rust crates (CLI and desktop shell) carry the same version; Cargo.lock follows.
+const cargoFiles = [];
+for (const dir of ['cli', 'desktop']) {
+  const toml = path.join(root, dir, 'Cargo.toml');
+  if (!fs.existsSync(toml)) continue;
+  const t = fs.readFileSync(toml, 'utf8');
+  fs.writeFileSync(toml, t.replace(/^version = "[^"]*"/m, `version = "${next}"`));
+  cargoFiles.push(path.join(dir, 'Cargo.toml'));
+  const lock = path.join(root, dir, 'Cargo.lock');
+  if (fs.existsSync(lock)) {
+    const name = /^name = "([^"]+)"/m.exec(t)[1];
+    const l = fs.readFileSync(lock, 'utf8');
+    fs.writeFileSync(lock, l.replace(new RegExp(`(name = "${name}"\r?\nversion = )"[^"]*"`), `$1"${next}"`));
+    cargoFiles.push(path.join(dir, 'Cargo.lock'));
+  }
+}
+
 // Download links in README.md point at the new version.
 const readmeFile = path.join(root, 'README.md');
 const downloads = require('./download-links');
@@ -73,7 +90,7 @@ if (fs.existsSync(readmeFile)) {
   }
 }
 
-git('add', 'CHANGELOG.md', 'package.json', 'package-lock.json', 'README.md');
+git('add', 'CHANGELOG.md', 'package.json', 'package-lock.json', 'README.md', ...cargoFiles);
 git('commit', '-m', `Rilis v${next}`);
 git('tag', '-a', `v${next}`, '-m', `Ringan API v${next}`);
 console.log(`Versi ${prev} -> ${next}. Commit dan tag v${next} dibuat.`);
