@@ -1,0 +1,2 @@
+# Test fixtures are compared byte for byte (some contain CRLF on purpose): never convert line endings.
+cli/tests/fixtures/** -text
