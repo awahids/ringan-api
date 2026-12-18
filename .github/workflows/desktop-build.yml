@@ -88,7 +88,7 @@ jobs:
             curl -fsSL "https://nodejs.org/dist/v$NODE_RUNTIME/$n.zip" -o "$RUNNER_TEMP/node.zip"
             curl -fsSL "https://nodejs.org/dist/v$NODE_RUNTIME/SHASUMS256.txt" -o "$RUNNER_TEMP/SHASUMS256.txt"
             (cd "$RUNNER_TEMP" && grep " $n.zip\$" SHASUMS256.txt | sed "s# $n.zip# node.zip#" | sha256sum -c -)
-            unzip -q "$RUNNER_TEMP/node.zip" -d "$RUNNER_TEMP"
+            7z x -y -bd "$RUNNER_TEMP/node.zip" -o"$RUNNER_TEMP" > /dev/null
             echo "bin=$RUNNER_TEMP/$n/node.exe" >> "$GITHUB_OUTPUT"
           fi
       - name: Stage app files
