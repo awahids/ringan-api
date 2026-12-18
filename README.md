@@ -6,16 +6,19 @@ Semua data tersimpan di `data/store.json` di komputer Anda.
 ## Unduh
 
 <!-- download:start -->
-**Versi terbaru: v1.3.0** · [catatan rilis](https://github.com/awahids/ringan-api/releases/tag/v1.3.0) · [semua versi](https://github.com/awahids/ringan-api/releases)
+**Versi terbaru: v1.4.0** · [catatan rilis](https://github.com/awahids/ringan-api/releases/tag/v1.4.0) · [semua versi](https://github.com/awahids/ringan-api/releases)
 
 | Sistem | Jenis | Unduh |
 |---|---|---|
-| Windows | Installer (disarankan) | [RinganAPI-Setup-1.3.0.exe](https://github.com/awahids/ringan-api/releases/download/v1.3.0/RinganAPI-Setup-1.3.0.exe) |
-| Windows | Portable, tanpa install | [RinganAPI-Portable-1.3.0.exe](https://github.com/awahids/ringan-api/releases/download/v1.3.0/RinganAPI-Portable-1.3.0.exe) |
-| macOS | Apple Silicon (M1/M2/M3/M4) | [RinganAPI-1.3.0-arm64.dmg](https://github.com/awahids/ringan-api/releases/download/v1.3.0/RinganAPI-1.3.0-arm64.dmg) |
-| macOS | Intel | [RinganAPI-1.3.0-x64.dmg](https://github.com/awahids/ringan-api/releases/download/v1.3.0/RinganAPI-1.3.0-x64.dmg) |
+| Windows | Installer (disarankan) | [RinganAPI-Setup-1.4.0.exe](https://github.com/awahids/ringan-api/releases/download/v1.4.0/RinganAPI-Setup-1.4.0.exe) |
+| Windows | Portable, tanpa install (ekstrak zip) | [RinganAPI-Portable-1.4.0-win-x64.zip](https://github.com/awahids/ringan-api/releases/download/v1.4.0/RinganAPI-Portable-1.4.0-win-x64.zip) |
+| macOS | Apple Silicon (M1/M2/M3/M4) | [RinganAPI-1.4.0-arm64.dmg](https://github.com/awahids/ringan-api/releases/download/v1.4.0/RinganAPI-1.4.0-arm64.dmg) |
+| macOS | Intel | [RinganAPI-1.4.0-x64.dmg](https://github.com/awahids/ringan-api/releases/download/v1.4.0/RinganAPI-1.4.0-x64.dmg) |
+| CLI | Windows x64 | [ringan-1.4.0-windows-x64.exe](https://github.com/awahids/ringan-api/releases/download/v1.4.0/ringan-1.4.0-windows-x64.exe) |
+| CLI | macOS Apple Silicon / Intel | [ringan-1.4.0-macos-arm64](https://github.com/awahids/ringan-api/releases/download/v1.4.0/ringan-1.4.0-macos-arm64) · [ringan-1.4.0-macos-x64](https://github.com/awahids/ringan-api/releases/download/v1.4.0/ringan-1.4.0-macos-x64) |
+| CLI | Linux x64 (untuk CI) | [ringan-1.4.0-linux-x64](https://github.com/awahids/ringan-api/releases/download/v1.4.0/ringan-1.4.0-linux-x64) |
 
-Arsip .zip untuk macOS juga tersedia di [halaman rilis](https://github.com/awahids/ringan-api/releases/tag/v1.3.0). Installer belum ditandatangani sertifikat developer: di Windows pilih *More info → Run anyway* saat SmartScreen muncul; di macOS lihat [cara membuka pertama kali](https://github.com/awahids/ringan-api#membuka-di-macos-pertama-kali).
+Arsip .zip untuk macOS juga tersedia di [halaman rilis](https://github.com/awahids/ringan-api/releases/tag/v1.4.0). Installer belum ditandatangani sertifikat developer: di Windows pilih *More info → Run anyway* saat SmartScreen muncul; di macOS lihat [cara membuka pertama kali](https://github.com/awahids/ringan-api#membuka-di-macos-pertama-kali).
 <!-- download:end -->
 
 ### Membuka di macOS pertama kali

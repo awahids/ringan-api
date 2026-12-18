@@ -7,6 +7,8 @@ Bagian **[Unreleased]** berisi perubahan yang sudah ada di kode tapi belum diril
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
 ### Diubah
 - **Aplikasi desktop pindah dari Electron ke Tauri.** Jendela memakai WebView bawaan sistem (WebView2 di Windows, WebKit di macOS), sehingga installer jauh lebih kecil dan aplikasi lebih hemat memori. Server lokal tetap sama (dijalankan oleh Node yang dibundel), dan data tetap di folder yang sama (`%APPDATA%\Ringan API\data`, `~/Library/Application Support/Ringan API/data`), jadi koleksi lama langsung terbaca.
 - **CLI `ringan` ditulis ulang dalam Rust**: satu file executable (~5 MB) tanpa perlu Node.js, tersedia untuk Windows, macOS, dan Linux di halaman rilis. Opsi, output, laporan (JSON/JUnit/HTML), export, dan exit code sama seperti sebelumnya; script koleksi (pm.*, bru.*, CryptoJS, `pm.sendRequest`) berjalan di QuickJS dengan batas waktu dan memori.
@@ -108,7 +110,8 @@ Rilis pertama.
 - CLI runner (`ringan run`, `ringan export`) dengan laporan JUnit/HTML/JSON untuk CI.
 - Aplikasi desktop Electron untuk Windows dan macOS; API key AI dienkripsi dengan keychain OS.
 
-[Unreleased]: https://github.com/awahids/ringan-api/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/awahids/ringan-api/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/awahids/ringan-api/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/awahids/ringan-api/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/awahids/ringan-api/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/awahids/ringan-api/compare/v1.1.0...v1.1.1
