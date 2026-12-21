@@ -7,6 +7,10 @@ Bagian **[Unreleased]** berisi perubahan yang sudah ada di kode tapi belum diril
 
 ## [Unreleased]
 
+### Diperbaiki
+- **macOS: aplikasi gagal dibuka dengan pesan "Server berhenti (kode None)".** macOS menghentikan Node bawaan aplikasi karena tanda tangannya tidak mengizinkan JIT. Kini aplikasi dibuka dan dicek langsung dari file `.dmg` di setiap build. Jika masih memakai 1.4.0 di Mac, unduh versi ini dari halaman rilis (notifikasi update tidak muncul karena aplikasi 1.4.0 tidak bisa jalan), atau jalankan sekali di Terminal: `codesign --force --deep --sign - "/Applications/Ringan API.app"`.
+- Layar error saat server gagal jalan kini menyebut penyebab penghentiannya.
+
 ## [1.4.0] - 2026-12-18
 
 ### Diubah
