@@ -118,30 +118,44 @@ jobs:
             echo "Ringan API portable" > "$p/.portable"
             (cd "$RUNNER_TEMP" && 7z a -tzip -mx=9 "$GITHUB_WORKSPACE/out/RinganAPI-Portable-$v-win-x64.zip" "RinganAPI-Portable-$v" > /dev/null)
           else
+            # Ship exactly what Tauri signed (the .dmg is built from it); the checks below run on the .dmg.
             app="$b/macos/Ringan API.app"
-            codesign --force --deep --sign - "$app"
             codesign --verify --deep --strict --verbose=2 "$app"
+            codesign -dv "$app/Contents/MacOS/node" 2>&1 | grep -E "flags|Signature"
             cp "$b"/dmg/*.dmg "out/RinganAPI-$v-${{ matrix.arch }}.dmg"
             ditto -c -k --keepParent "$app" "out/RinganAPI-$v-${{ matrix.arch }}-mac.zip"
           fi
           ls -la out
-      # The bundled Node must start the bundled server.
-      - name: Check bundled server starts
-        if: ${{ !matrix.cliOnly && matrix.target != 'x86_64-apple-darwin' }}
+      # The bundled Node must start the bundled server (Windows: the built files).
+      - name: Check bundled server starts (Windows)
+        if: ${{ matrix.platform == 'win' }}
         shell: bash
         run: |
           set -e
-          if [ "${{ matrix.platform }}" = "win" ]; then
-            node_bin="desktop/target/${{ matrix.target }}/release/node.exe"; app_dir="desktop/app"
-          else
-            c="desktop/target/${{ matrix.target }}/release/bundle/macos/Ringan API.app/Contents"
-            node_bin="$c/MacOS/node"; app_dir="$c/Resources/app"
-          fi
-          RINGAN_DATA="$RUNNER_TEMP/ringan-smoke" PORT=4999 "$node_bin" "$app_dir/server.js" --no-open > server.log 2>&1 &
+          RINGAN_DATA="$RUNNER_TEMP/ringan-smoke" PORT=4999 "desktop/target/${{ matrix.target }}/release/node.exe" desktop/app/server.js --no-open > server.log 2>&1 &
           for i in $(seq 1 30); do grep -q "berjalan di" server.log && break; sleep 1; done
           cat server.log
           curl -fsS http://127.0.0.1:4999/ | grep -q "ringan-token"
           kill %1 || true
+      # macOS: open the app from the published .dmg, as a user would, and check its server answers.
+      - name: Launch the app from the .dmg (macOS)
+        if: ${{ matrix.platform == 'mac' && matrix.target != 'x86_64-apple-darwin' }}
+        shell: bash
+        run: |
+          set -e
+          v=$(node -p "require('./package.json').version")
+          mnt="$RUNNER_TEMP/dmg"
+          hdiutil attach "out/RinganAPI-$v-${{ matrix.arch }}.dmg" -mountpoint "$mnt" -nobrowse -readonly
+          app="$mnt/Ringan API.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          RINGAN_DATA="$RUNNER_TEMP/ringan-smoke" PORT=4998 "$app/Contents/MacOS/ringan-desktop" > app.log 2>&1 &
+          ok=0
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:4998/ 2>/dev/null | grep -q "ringan-token" && { ok=1; break; }; sleep 1; done
+          cat app.log
+          kill %1 || true
+          sleep 2
+          hdiutil detach "$mnt" -force || true
+          [ "$ok" = 1 ] || { echo "Server di dalam aplikasi tidak menjawab"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: ringan-api-${{ matrix.target }}

@@ -129,7 +129,17 @@ fn start_server(app: &AppHandle) -> Result<(), String> {
                 }
                 CommandEvent::Terminated(t) => {
                     if !ready {
-                        show_error(&app, &format!("Server berhenti (kode {:?}).\n\n{}", t.code, log.trim()));
+                        let how = match (t.code, t.signal) {
+                            (Some(c), _) => format!("kode {c}"),
+                            (None, Some(s)) => format!("dihentikan sistem, sinyal {s}"),
+                            _ => "tanpa kode".into(),
+                        };
+                        let hint = if cfg!(target_os = "macos") && t.code.is_none() {
+                            "\n\nmacOS menghentikan Node bawaan aplikasi. Unduh versi terbaru dari halaman rilis, atau jalankan di Terminal:\ncodesign --force --deep --sign - \"/Applications/Ringan API.app\""
+                        } else {
+                            ""
+                        };
+                        show_error(&app, &format!("Server berhenti ({how}).{hint}\n\n{}", log.trim()).trim_end().to_string());
                     }
                     break;
                 }
