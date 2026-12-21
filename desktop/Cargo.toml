@@ -1,6 +1,6 @@
 [package]
 name = "ringan-desktop"
-version = "1.4.0"
+version = "1.4.1"
 edition = "2021"
 description = "Ringan API desktop app (Tauri shell around the local Node server)"
 license = "MIT"

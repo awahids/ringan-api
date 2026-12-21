@@ -7,6 +7,8 @@ Bagian **[Unreleased]** berisi perubahan yang sudah ada di kode tapi belum diril
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-21
+
 ### Diperbaiki
 - **macOS: aplikasi gagal dibuka dengan pesan "Server berhenti (kode None)".** macOS menghentikan Node bawaan aplikasi karena tanda tangannya tidak mengizinkan JIT. Kini aplikasi dibuka dan dicek langsung dari file `.dmg` di setiap build. Jika masih memakai 1.4.0 di Mac, unduh versi ini dari halaman rilis (notifikasi update tidak muncul karena aplikasi 1.4.0 tidak bisa jalan), atau jalankan sekali di Terminal: `codesign --force --deep --sign - "/Applications/Ringan API.app"`.
 - Layar error saat server gagal jalan kini menyebut penyebab penghentiannya.
@@ -114,7 +116,8 @@ Rilis pertama.
 - CLI runner (`ringan run`, `ringan export`) dengan laporan JUnit/HTML/JSON untuk CI.
 - Aplikasi desktop Electron untuk Windows dan macOS; API key AI dienkripsi dengan keychain OS.
 
-[Unreleased]: https://github.com/awahids/ringan-api/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/awahids/ringan-api/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/awahids/ringan-api/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/awahids/ringan-api/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/awahids/ringan-api/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/awahids/ringan-api/compare/v1.1.1...v1.2.0
